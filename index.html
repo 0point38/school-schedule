@@ -1,22 +1,29 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4f8fb"><title>總課表｜學校學不到的事</title><style>
 :root{color-scheme:light;--ink:#263b4c;--muted:#526878;--blue:#245e89;--bg:#f4f8fb;--white:#fff;--line:#087842;--edge:#e1e9f0;--header:100px;--bottom:72px;--radius:16px}
-*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(var(--bottom) + 18px + env(safe-area-inset-bottom,0px))}a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{font:inherit}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}a:focus-visible{outline:3px solid #286b9c;outline-offset:2px} .wrap{width:min(100% - 24px,880px);margin-inline:auto}.top{position:sticky;top:0;z-index:20;background:#f4f8fb;box-shadow:0 3px 12px #28435b0b;padding:7px 0 8px}.brand{display:flex;align-items:center;gap:8px;min-height:35px}.avatar{height:32px;width:32px;object-fit:contain;border-radius:9px;background:#dcecf8}.brand strong{font-size:15px;font-weight:850}.brand small{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e6edf3;border-radius:12px;padding:3px;margin-top:6px}.tabs a{display:grid;place-items:center;min-height:44px;border-radius:9px;font-size:14px;font-weight:750;color:#4d6275}.tabs a[aria-current=page]{background:#fff;color:var(--blue);box-shadow:0 1px 5px #234c6611}.page-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px;flex-wrap:wrap}.page-head h1{font-size:21px;line-height:1.3;font-weight:850}.muted{color:var(--muted);font-size:12px}.month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}.month-head h2{font-size:16px;font-weight:850}.month-count{font-size:12px;color:var(--muted)}.free{font-size:11px;font-weight:800;background:#e3f4e9;color:#166246;padding:3px 7px;border-radius:7px;white-space:nowrap;display:inline-block}.blue{--accent:#245e89;--soft:#e2f0fb}.violet{--accent:#644987;--soft:#efeafb}.rose{--accent:#99425b;--soft:#fbe9ee}.green{--accent:#236b55;--soft:#e0f4e9}.peach{--accent:#945127;--soft:#fcece2}.brand-banner{margin:20px auto 12px;max-width:440px;text-align:center}.brand-banner img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#e4f0f9;border-radius:16px}.footer{text-align:center;color:var(--muted);font-size:12px;margin:14px 0}.footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--blue)}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fffffffa;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 18px #28435b12}.bottom .wrap{display:flex;gap:12px;align-items:center;justify-content:center}.line-btn{background:var(--line);color:#fff;display:flex;gap:9px;align-items:center;justify-content:center;min-height:48px;width:100%;border-radius:13px;font-weight:800;font-size:15px}.line-mark{background:white;color:var(--line);font:800 10px/1 system-ui;padding:7px 4px;border-radius:8px}.skip{position:absolute;left:10px;top:-100px;background:white;padding:12px;z-index:50}.skip:focus{top:5px}.target-note{display:none}.empty-note{padding:16px;color:var(--muted)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(var(--bottom) + 18px + env(safe-area-inset-bottom,0px))}a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{font:inherit}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}a:focus-visible{outline:3px solid #286b9c;outline-offset:2px} .wrap{width:min(100% - 24px,880px);margin-inline:auto}.top{position:sticky;top:0;z-index:20;background:#f4f8fb;box-shadow:0 3px 12px #28435b0b;padding:7px 0 8px}.brand{display:flex;align-items:center;gap:8px;min-height:35px}.avatar{height:32px;width:32px;object-fit:contain;border-radius:9px;background:#dcecf8}.brand strong{font-size:15px;font-weight:850}.brand small{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e6edf3;border-radius:12px;padding:3px;margin-top:6px}.tabs a{display:grid;place-items:center;min-height:44px;border-radius:9px;font-size:14px;font-weight:750;color:#4d6275}.tabs a[aria-current=page]{background:#fff;color:var(--blue);box-shadow:0 1px 5px #234c6611}.page-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px;flex-wrap:wrap}.page-head h1{font-size:21px;line-height:1.3;font-weight:850}.muted{color:var(--muted);font-size:12px}.month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}.month-head h2{font-size:16px;font-weight:850}.month-count{font-size:12px;color:var(--muted)}.free{font-size:11px;font-weight:800;background:#e3f4e9;color:#166246;padding:3px 7px;border-radius:7px;white-space:nowrap;display:inline-block}.blue{--accent:#245e89;--soft:#e2f0fb}.violet{--accent:#644987;--soft:#efeafb}.rose{--accent:#99425b;--soft:#fbe9ee}.green{--accent:#236b55;--soft:#e0f4e9}.peach{--accent:#945127;--soft:#fcece2}.brand-banner{margin:20px auto 12px;max-width:440px;text-align:center}.brand-banner img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#e4f0f9;border-radius:16px}.footer{text-align:center;color:var(--muted);font-size:12px;margin:14px 0}.footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--blue)}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fffffffa;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 18px #28435b12}.bottom .wrap{display:flex;gap:12px;align-items:center;justify-content:center}.line-btn{background:var(--line);color:#fff;display:flex;gap:9px;align-items:center;justify-content:center;min-height:48px;width:100%;border-radius:13px;font-weight:800;font-size:15px}.line-mark{background:white;color:var(--line);font:800 10px/1 system-ui;padding:7px 4px;border-radius:8px}.skip{position:absolute;left:10px;top:-100px;background:white;padding:12px;z-index:50}.skip:focus{top:5px}.target-note{display:none}.empty-note{padding:16px;color:var(--muted)}
 @media(min-width:700px){.wrap{width:min(100% - 48px,880px)}.brand strong{font-size:18px}.brand small{font-size:13px}.top{padding:10px 0}.page-head{margin:17px 0 12px}.page-head h1{font-size:25px}.line-btn{max-width:430px}.brand-banner{max-width:400px}}
 @media(prefers-reduced-motion:no-preference){a{transition:background-color .15s,box-shadow .15s}}@media(hover:hover){.line-btn:hover{background:#086638}.tabs a:hover{background:#f8fbfd}}
 
 .calendars{display:grid;gap:12px}.calendar{padding:12px 9px 10px;background:white;border:1px solid var(--edge);border-radius:var(--radius)}.calendar .month-head{padding-inline:3px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.weekday{text-align:center;font-size:11px;font-weight:750;color:var(--muted);padding:3px 0 4px}.weekday.weekend{color:#8c5360}.day{min-width:0;min-height:49px;border-radius:8px;background:#f5f7fa;padding:4px 2px;display:flex;flex-direction:column;align-items:stretch;gap:2px}.day.empty{background:transparent}.day.has-course{background:#e4f1fb;box-shadow:inset 0 0 0 1px #b4d2e8;padding:3px 1px}.day-number{font-size:13px;font-weight:700;text-align:center;line-height:1.25}.has-course .day-number{color:var(--blue)}.day-link{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border-radius:6px;background:var(--soft);color:var(--accent);font-size:11px;font-weight:850;line-height:1.15;text-align:center;overflow-wrap:anywhere;word-break:break-word;padding:2px 1px}.day-link .day-number{font-size:13px;margin-bottom:3px;color:inherit}.day-link:hover{box-shadow:inset 0 0 0 2px var(--accent)}.calendar-note{font-size:12px;color:var(--muted);margin:8px 2px 0}.list-section{margin-top:21px}.list-section>h2{font-size:20px;margin-bottom:10px}.month-list{margin-bottom:17px}.list-stack{display:grid;gap:6px}.list-item{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:8px;align-items:center;background:white;padding:10px 9px;border-radius:12px;border:1px solid var(--edge);min-height:74px}.list-item:hover{background:var(--soft)}.list-date{font-size:16px;color:var(--accent);font-weight:850;line-height:1.2;white-space:nowrap}.list-time{font-size:10.5px;color:var(--muted);white-space:nowrap;margin-top:5px}.list-title{font-size:14px;font-weight:800;line-height:1.4}.list-teacher{font-size:12px;color:var(--muted);margin-top:4px}.list-right{display:grid;gap:5px;justify-items:center;color:var(--blue)}.chev{font-size:18px;line-height:1}.list-item:target{outline:2px solid var(--blue);outline-offset:2px}.list-item:target .target-note{display:block;color:var(--blue);font-size:10px;font-weight:700}
 @media(max-width:350px){.wrap{width:calc(100% - 16px)}.calendar{padding-inline:6px}.calendar-grid{gap:2px}.day-link{font-size:10px}.list-item{grid-template-columns:68px minmax(0,1fr) auto;gap:5px;padding:8px 6px}.list-time{font-size:10px}.list-title{font-size:13px}}
 @media(min-width:700px){.calendars{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}.calendar{padding:15px}.day{min-height:54px}.day-link{font-size:12px}.list-item{grid-template-columns:115px minmax(0,1fr) auto;padding:12px 16px}.list-title{font-size:16px}.list-time{font-size:12px}.list-right{display:flex;gap:12px}}
-</style><link rel="icon" href="favicon.png"><meta property="og:image" content="https://0point38.github.io/school-schedule/og-share.png"></head>
-<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="課表分頁"><a href="index.html?v=6" aria-current="page">總課表</a><a href="courses.html?v=6" >課程詳情</a></nav></div></header>
-<main class="wrap" id="main"><div class="page-head"><h1>近期課表</h1><span class="muted">點選課程色塊看詳情</span></div><div id="calendars" class="calendars" aria-label="月份月曆"></div><p class="calendar-note">課程日期以主題色塊標示，時間皆為臺灣時間。</p><section class="list-section" aria-label="課程清單"><h2>課程快速清單</h2><div id="schedule-list"></div></section><noscript><p class="empty-note">請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript><div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div><footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>活動資訊及報名規則以活動通頁面為準。</p></footer></main>
+
+.tabs a{white-space:nowrap;font-size:clamp(12px,3.7vw,15px)}
+.day.has-course.is-past{background:#e8ebed;box-shadow:inset 0 0 0 1px #cdd2d7}
+.day-link.is-past,.list-item.is-past{--accent:#505961;--soft:#e5e8eb;color:#505961;background:var(--soft)}
+.list-item.is-past{border-color:#d5d9dd}.list-item.is-past .list-right,.list-item.is-past .list-title{color:#505961}
+.ended{font-size:10px;font-weight:800;background:#d8dde1;color:#424b54;padding:3px 5px;border-radius:6px;white-space:nowrap}.day-link .ended{font-size:9px;padding:1px 2px;margin-top:2px;background:transparent}
+@media(max-width:350px){.brand small{display:none}.list-item{gap:4px}}
+</style><link rel="icon" href="favicon.png"></head>
+<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="課表分頁"><a href="index.html?v=8" aria-current="page">總課表</a><a href="courses.html?v=8">課程詳情</a><a href="archive.html?v=8">過去開課</a></nav></div></header>
+<main class="wrap" id="main"><div class="page-head"><h1>近期課表</h1><span class="muted">點選課程色塊看詳情</span></div><div id="calendars" class="calendars" aria-label="月份月曆"></div><p class="calendar-note">彩色：近期課程　灰色：已結束。時間皆為臺灣時間。</p><section class="list-section" aria-label="課程清單"><h2>課程快速清單</h2><div id="schedule-list"></div></section><noscript><p class="empty-note">請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript><div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div><footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>活動資訊及報名規則以活動通頁面為準。</p></footer></main>
 <aside class="bottom" aria-label="LINE 官方帳號"><div class="wrap"><a class="line-btn" href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer"><span class="line-mark" aria-hidden="true">LINE</span>加入 LINE・掌握最新課表</a></div></aside>
 <script>
-// 課程資料維護區：兩份 HTML 內的 COURSES 請保持一致。
-// 新增項目可只填 date（YYYY-MM-DD）、title、time；建議另填唯一 id、short（4字內）。
-// cover 留空或省略時，詳情頁會自動使用小黑貓主題預設圖；url 留空顯示報名即將開放。
-// free 預設 true；theme 可用 blue / violet / rose / green / peach。
+// 課程資料維護區：三份 HTML 的 COURSES 陣列請保持一致。
+// 新增課程：id 唯一、date 為 YYYY-MM-DD、time 為 HH:mm–HH:mm（臺灣時間）。
+// cover 留空即使用預設封面；url 留空顯示尚未開放報名。free 預設 true。
+// cardTitle 為小卡短標題，title 為完整名稱；short 為月曆與預設封面簡稱。
 const COURSES = [
   {
     "id": "course-1222",
@@ -29,7 +36,8 @@ const COURSES = [
     "url": "https://www.accupass.com/event/2612111434421853109308",
     "theme": "blue",
     "time": "19:30–21:00",
-    "free": true
+    "free": true,
+    "cardTitle": "AI員工與秘書"
   },
   {
     "id": "course-1228",
@@ -42,7 +50,8 @@ const COURSES = [
     "url": "https://www.accupass.com/event/2612111711371944518821",
     "theme": "violet",
     "time": "19:30–21:00",
-    "free": true
+    "free": true,
+    "cardTitle": "占星新手入門"
   },
   {
     "id": "course-1229",
@@ -55,7 +64,8 @@ const COURSES = [
     "url": "https://www.accupass.com/event/2612111720026268151010",
     "theme": "rose",
     "time": "19:30–21:00",
-    "free": true
+    "free": true,
+    "cardTitle": "個人品牌行銷"
   },
   {
     "id": "course-0104",
@@ -68,7 +78,8 @@ const COURSES = [
     "url": "https://www.accupass.com/event/2612111727107847303260",
     "theme": "green",
     "time": "19:30–21:00",
-    "free": true
+    "free": true,
+    "cardTitle": "接案創造第二收入"
   },
   {
     "id": "course-0111",
@@ -81,45 +92,50 @@ const COURSES = [
     "url": "https://www.accupass.com/event/2612111833551055339815",
     "theme": "peach",
     "time": "19:30–21:00",
-    "free": true
+    "free": true,
+    "cardTitle": "旺宅開運大揭密"
   }
 ];
-
 const $=(s,r=document)=>r.querySelector(s);
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 const days=['日','一','二','三','四','五','六'];
-function dateOf(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12);}
-function dateLabel(c){const d=dateOf(c.date);return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}（${days[d.getDay()]}）`;}
+function dateOf(s){return new Date(s+'T12:00:00+08:00');}
+function dateLabel(c){const d=new Date(c.date+'T00:00:00Z');return `${c.date.slice(5).replace('-','/')}（${days[d.getUTCDay()]}）`;}
+function safeId(c){return c.id||'course-'+c.date.replaceAll('-','');}
 function theme(c){return ['blue','violet','rose','green','peach'].includes(c.theme)?c.theme:'blue';}
 function short(c){return c.short||Array.from(c.title).slice(0,4).join('');}
 function link(href,cls,txt){const a=el('a',cls,txt);a.href=href;return a;}
-function groups(){const m=new Map([['2026-12',[]],['2027-01',[]]]);for(const c of [...COURSES].sort((a,b)=>a.date.localeCompare(b.date))){const k=c.date.slice(0,7);if(!m.has(k))m.set(k,[]);m.get(k).push(c);}return [...m].sort((a,b)=>a[0].localeCompare(b[0]));}
-function monthHead(key,cs){const [y,m]=key.split('-').map(Number);const h=el('div','month-head');h.append(el('h2','',`${y} 年 ${m} 月`),el('span','month-count',`${cs.length} 堂`));return h;}
-function addFree(c,parent){if(c.free!==false)parent.append(el('span','free','免費'));}
-function safeId(c){return c.id||'course-'+c.date.replaceAll('-','');}
-function fallbackImage(img){img.addEventListener('error',()=>{img.hidden=true;});}
+function endAt(c){const range=(c.time||'').match(/^\s*(\d{2}:\d{2})\s*[–—~～-]\s*(\d{2}:\d{2})\s*$/);if(!range)return Infinity;const start=Date.parse(c.date+'T'+range[1]+':00+08:00');let end=Date.parse(c.date+'T'+range[2]+':00+08:00');if(!Number.isFinite(start)||!Number.isFinite(end))return Infinity;if(end<start)end+=86400000;return end;}
+function past(c,now=Date.now()){return now>=endAt(c);}
+function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=8#'+safeId(c);}
+const sorted=[...COURSES].sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
 function adjustHeader(){document.documentElement.style.setProperty('--header',`${$('.top').offsetHeight}px`);}
 window.addEventListener('resize',adjustHeader);adjustHeader();
+// 保持開啟時，也在結束時間到達後重新分流；重新切回分頁時立即檢查。
+let state='',timer;
+function refresh(force=false){const now=Date.now();const nextState=sorted.map(c=>past(c,now)?'1':'0').join('');if(force||nextState!==state){state=nextState;render(now);}clearTimeout(timer);const next=Math.min(...sorted.map(endAt).filter(t=>t>now));timer=setTimeout(()=>refresh(),Math.min(30000,Math.max(1,next-now)));}
+window.addEventListener('focus',()=>refresh());window.addEventListener('pageshow',()=>refresh());document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 
+function groups(){const m=new Map([['2026-12',[]],['2027-01',[]]]);for(const c of sorted){const k=c.date.slice(0,7);if(!m.has(k))m.set(k,[]);m.get(k).push(c);}return [...m].sort((a,b)=>a[0].localeCompare(b[0]));}
+function monthHead(key,cs){const [y,m]=key.split('-').map(Number);const h=el('div','month-head');h.append(el('h2','',`${y} 年 ${m} 月`),el('span','month-count',`${cs.length} 堂`));return h;}
+function render(now){$('#calendars').replaceChildren();$('#schedule-list').replaceChildren();
 for(const [key,cs] of groups()){
- const [y,m]=key.split('-').map(Number);const first=new Date(y,m-1,1,12).getDay();const count=new Date(y,m,0,12).getDate();
+ const [y,m]=key.split('-').map(Number);const first=new Date(Date.UTC(y,m-1,1)).getUTCDay();const count=new Date(Date.UTC(y,m,0)).getUTCDate();
  const section=el('section','calendar');section.append(monthHead(key,cs));const grid=el('div','calendar-grid');
  days.forEach((d,i)=>grid.append(el('div','weekday'+(i===0||i===6?' weekend':''),d)));
  for(let i=0;i<first;i++){const n=el('div','day empty');n.setAttribute('aria-hidden','true');grid.append(n);}
  for(let n=1;n<=count;n++){
-  const date=`${key}-${String(n).padStart(2,'0')}`;const events=cs.filter(c=>c.date===date);const cell=el('div','day'+(events.length?' has-course':''));
+  const date=`${key}-${String(n).padStart(2,'0')}`;const events=cs.filter(c=>c.date===date);const cell=el('div','day'+(events.length?' has-course':'')+(events.length&&events.every(c=>past(c,now))?' is-past':''));cell.dataset.date=date;
   if(!events.length)cell.append(el('span','day-number',String(n)));
-  events.forEach((c,i)=>{const a=link('courses.html?v=6#'+safeId(c),'day-link '+theme(c));a.setAttribute('aria-label',`${dateLabel(c)} ${c.time||''} ${c.title}，查看課程詳情`);if(i===0)a.append(el('span','day-number',String(n)));a.append(el('span','',short(c)));cell.append(a);});grid.append(cell);
+  events.forEach((c,i)=>{const ended=past(c,now);const a=link(courseHref(c,now),'day-link '+theme(c)+(ended?' is-past':''));a.setAttribute('aria-label',`${dateLabel(c)} ${c.time||''} ${c.title}，${ended?'已結束，查看過去開課':'查看課程詳情'}`);if(i===0)a.append(el('span','day-number',String(n)));a.append(el('span','',short(c)));if(ended)a.append(el('span','ended','已結束'));cell.append(a);});grid.append(cell);
  }
  for(let i=0;i<(7-(first+count)%7)%7;i++){const n=el('div','day empty');n.setAttribute('aria-hidden','true');grid.append(n);}
  section.append(grid);$('#calendars').append(section);
  const list=el('section','month-list');list.append(monthHead(key,cs));const stack=el('div','list-stack');
- for(const c of cs){const a=link('courses.html?v=6#'+safeId(c),'list-item '+theme(c));a.id=safeId(c);const d=el('div','');d.append(el('div','list-date',dateLabel(c)),el('div','list-time',c.time||'時間待公布'));const t=el('div','');t.append(el('div','list-title',c.title),el('div','list-teacher',c.teacher?'講師：'+c.teacher:'講師待公布'));const r=el('div','list-right');addFree(c,r);const arrow=el('span','chev','›');arrow.setAttribute('aria-hidden','true');r.append(arrow);a.append(d,t,r);stack.append(a);}
+ for(const c of cs){const ended=past(c,now);const a=link(courseHref(c,now),'list-item '+theme(c)+(ended?' is-past':''));a.id=safeId(c);const d=el('div','');d.append(el('div','list-date',dateLabel(c)),el('div','list-time',c.time||'時間待公布'));const t=el('div','');t.append(el('div','list-title',c.title),el('div','list-teacher',c.teacher?'講師：'+c.teacher:'講師待公布'));const r=el('div','list-right');if(ended)r.append(el('span','ended','已結束'));else if(c.free!==false)r.append(el('span','free','免費'));const arrow=el('span','chev','›');arrow.setAttribute('aria-hidden','true');r.append(arrow);a.append(d,t,r);stack.append(a);}
  if(!cs.length)stack.append(el('p','empty-note','課程陸續公布中。'));list.append(stack);$('#schedule-list').append(list);
-}
-
-function locateHash(){if(!location.hash)return;const target=document.getElementById(location.hash.slice(1));if(target){adjustHeader();target.scrollIntoView({block:'start'});}}
-requestAnimationFrame(()=>requestAnimationFrame(locateHash));
-window.addEventListener('hashchange',locateHash);
+}}
+function locateHash(){const target=document.getElementById(location.hash.slice(1));if(target){adjustHeader();target.scrollIntoView({block:'start'});}}
+refresh(true);requestAnimationFrame(()=>requestAnimationFrame(locateHash));window.addEventListener('hashchange',locateHash);
 
 </script></body></html>
