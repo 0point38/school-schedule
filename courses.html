@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f8fb">
-<title>課程詳情｜學校學不到的事</title>
+<title>課程詳情｜免費講座・線上課程｜學校學不到的事</title>
+<meta name="description" content="學校學不到的事課程詳情：探索免費講座、線上課程、講師及上課資訊，找到適合自己的學習主題。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="課程詳情｜免費講座・線上課程｜學校學不到的事">
+<meta property="og:description" content="學校學不到的事課程詳情：探索免費講座、線上課程、講師及上課資訊，找到適合自己的學習主題。">
+<meta property="og:image" content="banner.png">
 
 <style>
 :root{color-scheme:light;--bg:#f4f8fb;--ink:#253b4e;--muted:#526779;--blue:#245e89;--green:#087842;--header:94px}
@@ -38,7 +44,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}a:f
 dialog{border:0;border-radius:16px;padding:14px;width:min(calc(100% - 28px),500px);max-height:85dvh;overflow:auto;color:var(--ink);background:#fff;box-shadow:0 12px 44px #152c4d33}dialog::backdrop{background:#1b304e80}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.dialog-head h2{font-size:17px}.close{border:0;background:#e5edf4;border-radius:8px;min-width:44px;min-height:44px;font:700 13px system-ui;color:#253b4e;cursor:pointer}.dialog-content .cover{width:100%;aspect-ratio:2/1;margin-bottom:10px}.dialog-content .placeholder img{width:70px;height:65px}.dialog-content .placeholder span{font-size:18px}.dialog-content p{margin-top:8px}.dialog-content .register{margin-top:12px}.dialog-content.archived .cover{filter:grayscale(1)}
 @media(min-width:600px){.button-pair{gap:8px}.button-pair>* , .button-pair .register{font-size:14px}}
 
-/* V9：手機三欄緊湊小卡，完整標題及介紹保留於詳情視窗。 */
+/* V11：手機三欄緊湊小卡，完整標題及介紹保留於詳情視窗。 */
 #course-list{gap:6px}
 #course-list .card{padding:5px;border-radius:10px}
 #course-list .cover{aspect-ratio:2.25/1;border-radius:6px}
@@ -60,29 +66,33 @@ dialog{border:0;border-radius:16px;padding:14px;width:min(calc(100% - 28px),500p
 @media(max-width:359px){#course-list{gap:5px}#course-list .card{padding:3px}#course-list .date{font-size:11px}#course-list .time{font-size:10px}#course-list .button-pair{gap:2px}}
 @media(min-width:600px){#course-list{gap:12px}#course-list .card{padding:10px;border-radius:14px}#course-list .card-title{font-size:18px;min-height:2.6em;margin:8px 0}#course-list .date{font-size:15px}#course-list .time{font-size:13px}#course-list .teacher,#course-list .description{font-size:14px}#course-list .description{margin:6px 0}#course-list .free,#course-list .ended{font-size:12px}#course-list .button-pair>*{font-size:14px}#course-list .placeholder{font-size:15px}#course-list .placeholder img{width:50px;height:45px}.page-head h1{font-size:23px}.count,.page-head .archive-count{font-size:13px}}
 
-/* V9：同排雙按鈕，手機窄欄可自然分為兩行。 */
+/* V11：同排雙按鈕，手機窄欄可自然分為兩行。 */
 .paid{align-self:flex-start;font-size:10px;font-weight:800;background:#fcece2;color:#945127;border-radius:5px;padding:2px 4px;line-height:1.2;white-space:nowrap}
 .card-hint{font-size:11px;color:var(--muted);margin:0 0 5px}
 .cover-open,.title-open{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer;min-width:0}.cover-open{flex:none;border-radius:6px}.title-open{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.cover-open:focus-visible,.title-open:focus-visible{outline:2px solid #245e89;outline-offset:2px}
 .button-pair .register{font-family:inherit;border:0;cursor:pointer;word-break:normal;overflow-wrap:normal}.button-pair .info-link{background:#245e89;color:white}.button-pair .meet-link{background:#087842;color:#fff}.button-pair .register.unavailable{background:#e5e8eb;color:#505961;cursor:default;opacity:1}.archived .button-pair .info-link{background:#626b73;color:#fff}.archived .button-pair .register.unavailable{background:#d8dde1;color:#424b54}.dialog-content .button-pair .register{margin-top:0}.dialog-content .button-pair{margin-top:10px}.dialog-content .button-pair>*{font-size:14px}
+/* V11 五頁共用導覽 */
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px}.tabs a{font-size:clamp(11px,3.45vw,15px);min-height:44px;white-space:nowrap;line-height:1.25;padding:0 1px;text-align:center}.tabs a[aria-current=page]{background:#fff;color:#245e89;box-shadow:0 1px 4px #28435b15}.line-btn{min-height:50px;padding:5px 10px;text-align:center;line-height:1.2}.line-copy{display:grid;gap:2px;min-width:0;font-size:14px}.line-copy small{font-size:11px;font-weight:600;color:#fff}.bottom{padding-block:6px calc(6px + env(safe-area-inset-bottom,0px))}body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}.brand-banner{margin:10px auto 4px}.brand-banner img{height:auto;aspect-ratio:auto}.footer{margin:0;padding:6px 0 8px}.access{background:#e4edf8;color:#245e89}.button-pair.single{grid-template-columns:minmax(0,1fr)}
+@media(max-width:350px){.brand small{display:none}.line-copy{font-size:13px}.tabs a{font-size:11px}}@media(min-width:700px){.tabs a{font-size:15px}.line-copy{font-size:15px}}
+
 </style>
 <link rel="icon" href="favicon.png"></head>
 <body data-page="courses">
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="top"><div class="wrap">
   <div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="30" height="30" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div>
-  <nav class="tabs" aria-label="課表分頁"><a href="index.html?v=10">總課表</a><a href="courses.html?v=10" aria-current="page">課程詳情</a><a href="archive.html?v=10">過去開課</a></nav>
+  <nav class="tabs" aria-label="網站分頁"><a href="index.html?v=11">總課表</a><a href="courses.html?v=11" aria-current="page">課程詳情</a><a href="archive.html?v=11">過去開課</a><a href="teachers.html?v=11">講師介紹</a><a href="wish.html?v=11">許願池</a></nav>
 </div></header>
 <main class="wrap" id="main">
-  <div class="page-head"><div><h1>近期課程詳情</h1><p class="count" id="count"></p></div><a class="back return-link" href="index.html?v=10">‹ 回到總課表</a></div>
+  <div class="page-head"><div><h1>近期課程詳情</h1><p class="count" id="count"></p></div><a class="back return-link" href="index.html?v=11">‹ 回到總課表</a></div>
   <p class="card-hint">點封面或主題可看完整課程介紹。</p><section class="course-grid" id="course-list" aria-label="課程清單"></section><section id="empty" class="empty-state" hidden></section>
   <noscript><p>請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript>
-  <div class="return-row"><a class="back return-link" href="index.html?v=10">‹ 回到總課表</a></div>
+  <div class="return-row"><a class="back return-link" href="index.html?v=11">‹ 回到總課表</a></div>
   <div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div>
   <footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>課程資訊以主辦方公告為準。</p></footer>
 </main>
 <dialog id="preview" aria-labelledby="preview-title"><div class="dialog-head"><h2 id="preview-title">課程資訊</h2><button class="close" type="button">關閉</button></div><div class="dialog-content"></div></dialog>
-<aside class="bottom" aria-label="LINE 官方帳號"><div class="wrap"><a class="line-btn" href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer"><span class="line-mark" aria-hidden="true">LINE</span>加入 LINE・掌握最新課表</a></div></aside>
+<aside class="bottom" aria-label="LINE 官方帳號"><div class="wrap"><a class="line-btn" href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer"><span class="line-mark" aria-hidden="true">LINE</span><span class="line-copy"><span>加入 LINE・掌握最新課表</span><small>想教課，也歡迎找我們</small></span></a></div></aside>
 <script>
 // 課程資料維護區：三份 HTML 的 COURSES 陣列請保持一致。
 // 新增課程：id 唯一、date 為 YYYY-MM-DD、time 為 HH:mm–HH:mm（臺灣時間）。
@@ -95,7 +105,7 @@ const COURSES = [
     "short": "理解生命",
     "title": "當我們願意理解，生命就有了不一樣的可能",
     "teacher": "采瑩老師",
-    "cover": "cover-1207.png",
+    "cover": "",
     "description": "從理解自己與他人的角度，探索生命的不同可能。",
     "url": "",
     "theme": "violet",
@@ -110,7 +120,7 @@ const COURSES = [
     "short": "耳穴營養",
     "title": "耳穴×營養，守護心血管健康",
     "teacher": "小葵",
-    "cover": "cover-1210.png",
+    "cover": "",
     "description": "認識耳穴與營養在日常心血管健康照護中的相關概念。",
     "url": "",
     "theme": "green",
@@ -140,9 +150,9 @@ const COURSES = [
     "short": "房產解密",
     "title": "看屋×驗屋×裝修避雷 房產大解密#37",
     "teacher": "0.38、廣澤",
-    "cover": "cover-1215.png",
+    "cover": "",
     "description": "一起討論看屋、驗屋與裝修時值得留意的重點。",
-    "url": "https://www.accupass.com/event/2611301517522001859250",
+    "url": "",
     "theme": "peach",
     "time": "19:30–21:00",
     "free": true,
@@ -155,9 +165,9 @@ const COURSES = [
     "short": "親密溝通",
     "title": "為什麼越親近的人，反而越難溝通",
     "teacher": "及凡",
-    "cover": "cover-1216.png",
+    "cover": "",
     "description": "探索親密關係中的溝通難題與彼此理解的方式。",
-    "url": "https://www.accupass.com/event/2612101248551966594586",
+    "url": "",
     "theme": "rose",
     "time": "19:30–21:00",
     "free": true,
@@ -175,9 +185,11 @@ const COURSES = [
     "url": "",
     "theme": "blue",
     "time": "19:30–21:00",
-    "free": true,
+    "free": false,
     "cardTitle": "房產直播(Hahow)",
-    "meet": "https://meet.google.com/dvx-xcpr-inm"
+    "meet": "",
+    "feeLabel": "好好專屬",
+    "noMeet": true
   },
   {
     "id": "course-1218",
@@ -185,9 +197,9 @@ const COURSES = [
     "short": "破框思考",
     "title": "破框思考的藝術",
     "teacher": "家琳",
-    "cover": "cover-1218.png",
+    "cover": "",
     "description": "探索不同的思考角度，認識打破慣性思維的方法。",
-    "url": "https://www.accupass.com/event/2612101319201443763590",
+    "url": "",
     "theme": "violet",
     "time": "19:30–21:00",
     "free": true,
@@ -200,15 +212,17 @@ const COURSES = [
     "short": "講師小聚",
     "title": "十二月講師交流小聚",
     "teacher": "0.38",
-    "cover": "cover-1221.png",
+    "cover": "",
     "description": "與講師夥伴交流教學、專業與合作想法。",
-    "url": "https://www.accupass.com/event/2612051249031122269892",
+    "url": "",
     "theme": "green",
     "time": "18:30–21:30",
     "free": false,
     "cardTitle": "十二月講師小聚",
-    "meet": "https://meet.google.com/ctk-bmjk-rfb",
-    "fee": 200
+    "meet": "",
+    "fee": 200,
+    "noMeet": true,
+    "mode": "實體"
   },
   {
     "id": "course-1222",
@@ -351,7 +365,7 @@ const COURSES = [
     "short": "房產解密",
     "title": "看屋×驗屋×裝修避雷 房產大解密#38",
     "teacher": "0.38、廣澤",
-    "cover": "cover-0112.png",
+    "cover": "",
     "description": "一起討論看屋、驗屋與裝修過程中的常見問題。",
     "url": "",
     "theme": "peach",
@@ -488,12 +502,12 @@ function dateOf(s){return new Date(s+'T12:00:00+08:00');}
 function dateLabel(c){const d=new Date(c.date+'T00:00:00Z');return `${c.date.slice(5).replace('-','/')}（${days[d.getUTCDay()]}）`;}
 function safeId(c){return c.id||'course-'+c.date.replaceAll('-','');}
 function theme(c){return ['blue','violet','rose','green','peach'].includes(c.theme)?c.theme:'blue';}
-function feeLabel(c){return c.free!==false?'免費':(c.fee!=null?'收費'+c.fee:'收費');}
+function feeLabel(c){return c.feeLabel||(c.free!==false?'免費':(c.fee!=null?'收費'+c.fee:'收費'))+(c.mode?' · '+c.mode:'');}
 function short(c){return c.short||Array.from(c.title).slice(0,4).join('');}
 function link(href,cls,txt){const a=el('a',cls,txt);a.href=href;return a;}
 function endAt(c){const range=(c.time||'').match(/^\s*(\d{2}:\d{2})\s*[–—~～-]\s*(\d{2}:\d{2})\s*$/);if(!range)return Infinity;const start=Date.parse(c.date+'T'+range[1]+':00+08:00');let end=Date.parse(c.date+'T'+range[2]+':00+08:00');if(!Number.isFinite(start)||!Number.isFinite(end))return Infinity;if(end<start)end+=86400000;return end;}
 function past(c,now=Date.now()){return now>=endAt(c);}
-function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=10#'+safeId(c);}
+function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=11#'+safeId(c);}
 const sorted=[...COURSES].sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
 function adjustHeader(){document.documentElement.style.setProperty('--header',`${$('.top').offsetHeight}px`);}
 window.addEventListener('resize',adjustHeader);adjustHeader();
@@ -511,17 +525,18 @@ function courseButtons(c,ended){
  function unavailable(label,reason){const b=el('button','register unavailable',label);b.type='button';b.disabled=true;b.title=reason;return b;}
  if(c.url){const a=external(c.url,'register info-link','課程資訊');a.setAttribute('aria-label','查看 '+c.title+' 課程資訊（新分頁）');pair.append(a);}else pair.append(unavailable('課程資訊','課程資訊尚未公布'));
  if(ended)pair.append(unavailable('已結束','課程已結束'));
+ else if(c.noMeet)pair.classList.add('single');
  else if(c.meet){const a=external(c.meet,'register meet-link','上課連結');a.setAttribute('aria-label','進入 '+c.title+' 上課連結（新分頁）');pair.append(a);}else pair.append(unavailable('上課連結','上課連結尚未公布'));
  return pair;
 }
 function openPreview(c){const ended=past(c),box=$('.dialog-content',preview);box.replaceChildren();box.className='dialog-content card '+theme(c)+(ended?' archived':'');const heading=el('h2','card-title',c.title);box.append(makeCover(c),heading,el('p','',`${c.date.slice(0,4)} ${dateLabel(c)} ${c.time||'時間待公布'}`),el('p','',c.teacher==='講師未定'?'講師未定':(c.teacher?'講師：'+c.teacher:'講師待公布')));if(c.description)box.append(el('p','',c.description));box.append(el('p','',ended?'已結束 · '+feeLabel(c):feeLabel(c)),courseButtons(c,ended));preview.showModal();}
-function render(now){if(preview.open)preview.close();const courses=sorted.filter(c=>past(c,now)===archive);$('#count').textContent=archive?`已累積 ${courses.length} 堂課程`:`共 ${courses.length} 堂課程`;$('#course-list').replaceChildren();const empty=$('#empty');empty.hidden=!!courses.length;empty.replaceChildren();if(!courses.length){const cat=el('img');cat.alt='小黑貓貓';cat.src='mascot.png';cat.addEventListener('error',()=>cat.hidden=true);empty.append(cat,el('h2','',archive?'每一次學習，都值得留下':'新課程陸續公布中'),el('p','',archive?'這裡會累積我們一起學過的課程。每堂課結束後，都會自動收錄在這裡，一起見證學習的足跡。':'歡迎回到總課表看看，或透過 LINE 掌握課程資訊。'),link(archive?'courses.html?v=10':'index.html?v=10','',archive?'探索近期課程':'回到總課表'));}
+function render(now){if(preview.open)preview.close();const courses=sorted.filter(c=>past(c,now)===archive);$('#count').textContent=archive?`已累積 ${courses.length} 堂課程`:`共 ${courses.length} 堂課程`;$('#course-list').replaceChildren();const empty=$('#empty');empty.hidden=!!courses.length;empty.replaceChildren();if(!courses.length){const cat=el('img');cat.alt='小黑貓貓';cat.src='mascot.png';cat.addEventListener('error',()=>cat.hidden=true);empty.append(cat,el('h2','',archive?'每一次學習，都值得留下':'新課程陸續公布中'),el('p','',archive?'這裡會累積我們一起學過的課程。每堂課結束後，都會自動收錄在這裡，一起見證學習的足跡。':'歡迎回到總課表看看，或透過 LINE 掌握課程資訊。'),link(archive?'courses.html?v=11':'index.html?v=11','',archive?'探索近期課程':'回到總課表'));}
 for(const c of courses){
  const id=safeId(c),card=el('article','card '+theme(c)+(archive?' archived':''));card.id=id;card.setAttribute('aria-labelledby',id+'-title');const title=el('h2','card-title');title.id=id+'-title';const titleButton=el('button','title-open',c.cardTitle||c.short||c.title);titleButton.type='button';titleButton.title=c.title;titleButton.setAttribute('aria-label','查看完整課名與介紹：'+c.title);titleButton.addEventListener('click',()=>openPreview(c));title.append(titleButton);const schedule=el('time','schedule');schedule.dateTime=c.date;const date=el('span','date',dateLabel(c));schedule.append(date,el('span','time',c.time||'時間待公布'));
- const cover=makeCover(c);const coverButton=el('button','cover-open');coverButton.type='button';coverButton.setAttribute('aria-label','查看完整課名與封面：'+c.title);coverButton.append(cover);coverButton.addEventListener('click',()=>openPreview(c));card.append(coverButton,title,schedule,el('p','teacher',c.teacher==='講師未定'?'講師未定':(c.teacher?'講師：'+c.teacher:'講師待公布')));if(c.description)card.append(el('p','description',c.description));const actions=el('div','card-actions');if(archive)actions.append(el('span','ended','已結束'));else actions.append(el('span',c.free!==false?'free':'paid',feeLabel(c)));
+ const cover=makeCover(c);const coverButton=el('button','cover-open');coverButton.type='button';coverButton.setAttribute('aria-label','查看完整課名與封面：'+c.title);coverButton.append(cover);coverButton.addEventListener('click',()=>openPreview(c));card.append(coverButton,title,schedule,el('p','teacher',c.teacher==='講師未定'?'講師未定':(c.teacher?'講師：'+c.teacher:'講師待公布')));if(c.description)card.append(el('p','description',c.description));const actions=el('div','card-actions');if(archive)actions.append(el('span','ended','已結束'));else actions.append(el('span',c.feeLabel?'free access':(c.free!==false?'free':'paid'),feeLabel(c)));
  actions.append(courseButtons(c,archive));card.append(actions,el('span','target-note','已選課程'));$('#course-list').append(card);
 }syncTarget(false);}
-function syncTarget(scroll=true){const id=location.hash.slice(1),course=sorted.find(c=>safeId(c)===id);if(course&&past(course)!==archive){location.replace(courseHref(course));return;}const target=document.getElementById(id);document.querySelectorAll('.return-link').forEach(a=>a.href='index.html?v=10'+(target&&target.classList.contains('card')?'#'+id:''));if(scroll&&target&&target.classList.contains('card')){adjustHeader();target.scrollIntoView({block:'start'});}}
+function syncTarget(scroll=true){const id=location.hash.slice(1),course=sorted.find(c=>safeId(c)===id);if(course&&past(course)!==archive){location.replace(courseHref(course));return;}const target=document.getElementById(id);document.querySelectorAll('.return-link').forEach(a=>a.href='index.html?v=11'+(target&&target.classList.contains('card')?'#'+id:''));if(scroll&&target&&target.classList.contains('card')){adjustHeader();target.scrollIntoView({block:'start'});}}
 refresh(true);requestAnimationFrame(()=>requestAnimationFrame(()=>syncTarget()));window.addEventListener('hashchange',()=>syncTarget());
 
 </script>
