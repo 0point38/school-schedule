@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5FAFF">
+  <meta name="description" content="學校學不到的事｜近期免費講座課表，一起學習、探索生活，培養學校學不到的能力。">
+  <title>近期課表｜學校學不到的事</title>
+
+  <style>
+    /* =========================
+       01｜全站基本設定
+       ========================= */
+
+    :root {
+      --background: #F5F9FC;
+      --white: #FFFFFF;
+      --text: #293B4D;
+      --muted: #5F7284;
+      --blue: #286B9C;
+      --blue-light: #E4F2FC;
+      --green: #087C59;
+      --green-light: #E5F6EE;
+      --pink-light: #FCEEF0;
+      --purple-light: #F0ECFA;
+      --orange-light: #FFF0E5;
+      --line-green: #087F42;
+      --radius: 24px;
+      --shadow: 0 6px 24px rgba(45, 79, 109, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        "Noto Sans TC",
+        "PingFang TC",
+        "Microsoft JhengHei",
+        sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-wrap: break-word;
+      padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 5px;
+    }
+
+    .container {
+      width: min(100% - 32px, 1000px);
+      margin-inline: auto;
+    }
+
+    /* =========================
+       02｜品牌導覽
+       ========================= */
+
+    .site-header {
+      padding: 19px 0 15px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 43px;
+      height: 43px;
+      border-radius: 15px;
+      background: var(--blue-light);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-caption {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .header-link {
+      flex-shrink: 0;
+      background: var(--white);
+      color: var(--blue);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* =========================
+       03｜小黑貓貓歡迎區
+       ========================= */
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #DDEFFC;
+      border-radius: 30px;
+      min-height: 245px;
+      padding: 25px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36%;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-greeting {
+      display: inline-block;
+      padding: 5px 11px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 30px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(27px, 6.5vw, 48px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.3;
+      color: #254E70;
+    }
+
+    .hero-description {
+      margin-top: 13px;
+      font-size: 14px;
+      line-height: 1.9;
+      color: #47647E;
+    }
+
+    .hero-mascot {
+      width: 100%;
+      align-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+      gap: 9px;
+    }
+
+    .hero-mascot img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: contain;
+      border-radius: 20px;
+      filter: drop-shadow(0 8px 12px rgba(35, 65, 85, 0.10));
+    }
+
+    .mascot-caption {
+      background: var(--white);
+      color: #47647E;
+      padding: 6px 10px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* =========================
+       04｜快速了解課表
+       ========================= */
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .quick-item {
+      background: var(--white);
+      border-radius: 17px;
+      padding: 15px 5px;
+      text-align: center;
+    }
+
+    .quick-value {
+      display: block;
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .quick-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    /* =========================
+       05｜課表標題與月份
+       ========================= */
+
+    .schedule {
+      margin-top: 35px;
+      scroll-margin-top: 20px;
+    }
+
+    .section-heading {
+      margin-bottom: 23px;
+    }
+
+    .section-eyebrow {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .section-heading h2 {
+      font-size: 28px;
+      line-height: 1.4;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .section-description {
+      margin-top: 7px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .month-group {
+      margin-bottom: 34px;
+    }
+
+    .month-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .month-title {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .month-title h3 {
+      color: #345775;
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .month-year {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .month-count {
+      background: #E7EFF5;
+      color: #536D83;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 5px 11px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    /* =========================
+       06｜課程卡片
+       ========================= */
+
+    .course-card {
+      --accent: #286B9C;
+      --soft: #E4F2FC;
+
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .course-card:active {
+      transform: scale(0.985);
+    }
+
+    .course-card.astrology {
+      --accent: #7053A0;
+      --soft: var(--purple-light);
+    }
+
+    .course-card.branding {
+      --accent: #A34D64;
+      --soft: var(--pink-light);
+    }
+
+    .course-card.freelance {
+      --accent: #26765D;
+      --soft: var(--green-light);
+    }
+
+    .course-card.fengshui {
+      --accent: #A35D2E;
+      --soft: var(--orange-light);
+    }
+
+    /* 每張卡片上方皆顯示完整日期時間 */
+
+    .course-date {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--soft);
+      color: var(--accent);
+    }
+
+    .date-main {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      column-gap: 7px;
+    }
+
+    .date-year {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .date-number {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-weekday {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .date-time {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 封面採活動通常見的 2:1 比例。
+       contain 可完整保留海報文字，不強制裁切。
+       圖片檔案與此 HTML 放在同一資料夾。 */
+
+    .course-cover {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      background: var(--soft);
+      overflow: hidden;
+    }
+
+    .course-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .course-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 19px 18px 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .tag-free {
+      color: var(--green);
+      background: var(--green-light);
+    }
+
+    .tag-topic {
+      color: var(--accent);
+      background: var(--soft);
+    }
+
+    .course-title {
+      font-size: 21px;
+      line-height: 1.5;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      color: var(--text);
+    }
+
+    .course-subtitle {
+      margin-top: 4px;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .course-info {
+      display: grid;
+      gap: 7px;
+      margin-top: 17px;
+      margin-bottom: 18px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .info-row strong {
+      color: #405369;
+      font-weight: 700;
+    }
+
+    .info-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      font-size: 15px;
+    }
+
+    .replay-available {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .register-button {
+      margin-top: auto;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 15px;
+      border-radius: 13px;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .register-arrow {
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    /* =========================
+       07｜近期首場講座
+       ========================= */
+
+    .featured {
+      box-shadow: 0 9px 30px rgba(46, 110, 160, 0.12);
+    }
+
+    .featured .course-date {
+      background: #D7EBFA;
+    }
+
+    .featured .course-content {
+      padding: 21px 19px 19px;
+    }
+
+    .featured .course-title {
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    .featured .register-button {
+      background: #286B9C;
+      color: var(--white);
+    }
+
+    .featured-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      margin-bottom: 12px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #255D87;
+      font-weight: 800;
+      background: #E4F2FC;
+    }
+
+    .replay-notice {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #EFF8F3;
+      padding: 11px 12px;
+      border-radius: 12px;
+      margin-top: 13px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* =========================
+       08｜LINE 官方帳號邀請區
+       ========================= */
+
+    .community {
+      margin-top: 12px;
+      padding: 24px 21px;
+      background: #E4F3EC;
+      border-radius: 25px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 76px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .community-label {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .community h2 {
+      margin-top: 7px;
+      font-size: 22px;
+      color: #295C49;
+      line-height: 1.5;
+      font-weight: 900;
+    }
+
+    .community p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #4D7464;
+      line-height: 1.8;
+    }
+
+    .community-mascot {
+      width: 100%;
+      border-radius: 18px;
+      object-fit: contain;
+    }
+
+    .community-button {
+      grid-column: 1 / -1;
+      min-height: 49px;
+      margin-top: 5px;
+      background: var(--line-green);
+      color: var(--white);
+      padding: 12px 15px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* =========================
+       09｜頁尾
+       ========================= */
+
+    .site-footer {
+      text-align: center;
+      padding: 32px 8px 20px;
+    }
+
+    .footer-brand {
+      color: #47647D;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .footer-message {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* =========================
+       10｜手機底部固定 LINE 按鈕
+       ========================= */
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      padding: 11px 16px
+        calc(11px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      box-shadow: 0 -5px 24px rgba(31, 58, 78, 0.07);
+    }
+
+    .bottom-inner {
+      max-width: 1000px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bottom-caption {
+      display: none;
+    }
+
+    .line-button {
+      min-height: 55px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--white);
+      background: var(--line-green);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(8, 127, 66, 0.15);
+      transition: background 0.2s ease;
+    }
+
+    .line-icon {
+      width: 27px;
+      height: 27px;
+      flex-shrink: 0;
+    }
+
+    /* =========================
+       11｜小尺寸手機調整
+       ========================= */
+
+    @media (max-width: 359px) {
+
+      .container {
+        width: calc(100% - 24px);
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 20px 15px;
+        grid-template-columns: minmax(0, 1fr) 32%;
+      }
+
+      .hero h1 {
+        font-size: 25px;
+      }
+
+      .hero-description {
+        font-size: 12px;
+      }
+
+      .mascot-caption {
+        font-size: 10px;
+        padding: 5px;
+      }
+
+      .date-number {
+        font-size: 23px;
+      }
+
+      .date-time {
+        font-size: 12px;
+      }
+
+      .date-year {
+        flex-basis: 100%;
+      }
+
+      .course-title {
+        font-size: 19px;
+      }
+
+      .quick-value {
+        font-size: 16px;
+      }
+    }
+
+    /* =========================
+       12｜平板與電腦版
+       ========================= */
+
+    @media (min-width: 700px) {
+
+      .container {
+        width: min(100% - 64px, 1000px);
+      }
+
+      .site-header {
+        padding: 24px 0;
+      }
+
+      .brand-name {
+        font-size: 19px;
+      }
+
+      .brand-avatar {
+        width: 48px;
+        height: 48px;
+      }
+
+      .hero {
+        min-height: 320px;
+        padding: 40px 45px;
+        grid-template-columns: minmax(0, 1fr) 35%;
+        gap: 30px;
+      }
+
+      .hero-description {
+        font-size: 17px;
+      }
+
+      .hero-mascot {
+        align-self: center;
+      }
+
+      .hero-mascot img {
+        max-height: 250px;
+      }
+
+      .mascot-caption {
+        font-size: 13px;
+      }
+
+      .quick-info {
+        gap: 15px;
+      }
+
+      .quick-item {
+        padding: 20px;
+      }
+
+      .quick-value {
+        font-size: 23px;
+      }
+
+      .quick-label {
+        font-size: 13px;
+      }
+
+      .schedule {
+        margin-top: 45px;
+      }
+
+      .section-heading h2 {
+        font-size: 34px;
+      }
+
+      .section-description {
+        font-size: 15px;
+      }
+
+      .course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .featured {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: stretch;
+      }
+
+      .featured .course-date {
+        grid-column: 1 / -1;
+        padding: 17px 23px;
+      }
+
+      .featured .course-cover {
+        height: 100%;
+        min-height: 260px;
+        aspect-ratio: auto;
+        display: flex;
+        align-items: center;
+      }
+
+      .featured .course-cover img {
+        height: auto;
+        max-height: 100%;
+        aspect-ratio: 2 / 1;
+      }
+
+      .featured .course-content {
+        padding: 25px;
+      }
+
+      .featured .course-title {
+        font-size: 28px;
+      }
+
+      .course-content {
+        padding: 23px;
+      }
+
+      .course-title {
+        font-size: 23px;
+      }
+
+      .course-date {
+        padding: 15px 20px;
+      }
+
+      .date-time {
+        font-size: 14px;
+      }
+
+      .community {
+        padding: 30px;
+        grid-template-columns: minmax(0, 1fr) 130px;
+        gap: 20px;
+      }
+
+      .community h2 {
+        font-size: 27px;
+      }
+
+      .community p {
+        font-size: 15px;
+      }
+
+      .community-button {
+        grid-column: 1 / 2;
+        width: fit-content;
+        min-width: 230px;
+      }
+
+      .bottom-caption {
+        display: block;
+        flex: 1;
+      }
+
+      .bottom-caption strong {
+        display: block;
+        font-size: 15px;
+        color: var(--text);
+      }
+
+      .bottom-caption span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .line-button {
+        width: auto;
+        min-width: 255px;
+      }
+    }
+
+    @media (hover: hover) {
+
+      .course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(40, 80, 110, 0.13);
+      }
+
+      .course-card:hover .register-button {
+        filter: brightness(0.97);
+      }
+
+      .line-button:hover,
+      .community-button:hover {
+        background: #076C39;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .course-card:hover,
+      .course-card:active {
+        transform: none;
+      }
+    }
+  </style>
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:title" content="學校學不到的事｜近期免費講座課表"><meta property="og:image" content="https://0point38.github.io/school-schedule/og-share.png"></head>
+
+<body>
+
+  <!-- =========================
+       品牌頁首
+       ========================= -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <div class="brand">
+        <img
+          class="brand-avatar"
+          src="mascot.png"
+          alt="小黑貓貓"
+          width="48"
+          height="48"
+        >
+
+        <div>
+          <div class="brand-name">學校學不到的事</div>
+          <div class="brand-caption">陪你一起學習與成長</div>
+        </div>
+      </div>
+
+      <a class="header-link" href="#schedule">
+        近期課表
+      </a>
+
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- =========================
+         小黑貓貓歡迎區
+         ========================= -->
+
+    <section class="hero" aria-labelledby="hero-title">
+
+      <div class="hero-content">
+
+        <div class="hero-greeting">
+          小黑貓貓的學習邀請
+        </div>
+
+        <h1 id="hero-title">
+          今天，<br>
+          想學點什麼？
+        </h1>
+
+        <p class="hero-description">
+          每一次學習，都是人生的新可能。<br>
+          一起探索學校學不到的事！
+        </p>
+
+      </div>
+
+      <div class="hero-mascot">
+
+        <img
+          src="mascot.png"
+          alt="小黑貓貓"
+          fetchpriority="high"
+        >
+
+        <div class="mascot-caption">
+          等你來上課 ♡
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 課表快速摘要 -->
+
+    <section class="quick-info" aria-label="近期講座摘要">
+
+      <div class="quick-item">
+        <span class="quick-value">5 場</span>
+        <span class="quick-label">近期精選講座</span>
+      </div>
+
+      <div class="quick-item">
+        <span class="quick-value">全免費</span>
+        <span class="quick-label">輕鬆探索新知</span>
+      </div>
+
+      <div class="quick-item">
+        <span class="quick-value">90 分鐘</span>
+        <span class="quick-label">每場學習時間</span>
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         近期課表
+         ========================= -->
+
+    <section id="schedule" class="schedule">
+
+      <div class="section-heading">
+
+        <div class="section-eyebrow">
+          LEARNING CALENDAR
+        </div>
+
+        <h2>近期免費講座</h2>
+
+        <p class="section-description">
+          找到你感興趣的主題，點選課程卡片即可報名。
+        </p>
+
+      </div>
+
+
+      <!-- =========================
+           2026 年 12 月
+           ========================= -->
+
+      <section class="month-group" aria-labelledby="december-title">
+
+        <div class="month-heading">
+
+          <div class="month-title">
+            <h3 id="december-title">12 月課表</h3>
+            <span class="month-year">2026 年</span>
+          </div>
+
+          <span class="month-count">3 場講座</span>
+
+        </div>
+
+        <div class="course-grid">
+
+
+          <!-- 課程 01｜12/22 AI 講座 -->
+
+          <a
+            class="course-card featured"
+            href="https://www.accupass.com/event/2612111434421853109308"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="報名 2026 年 12 月 22 日動口不動手！打造你的 AI 員工與 AI 秘書，新分頁開啟"
+          >
+
+            <div class="course-date">
+
+              <time class="date-main" datetime="2026-12-22T19:30:00+08:00">
+                <span class="date-year">2026</span>
+                <span class="date-number">12/22</span>
+                <span class="date-weekday">（二）</span>
+              </time>
+
+              <span class="date-time">19:30–21:00</span>
+
+            </div>
+
+            <div class="course-cover">
+
+              <img
+                src="cover-1222.png"
+                alt="動口不動手！打造你的 AI 員工與 AI 秘書講座封面"
+                width="1080"
+                height="540"
+                fetchpriority="high"
+              >
+
+            </div>
+
+            <div class="course-content">
+
+              <div class="featured-label">
+                ✦ 近期首場講座
+              </div>
+
+              <div class="tag-row">
+                <span class="tag tag-free">免費講座</span>
+                <span class="tag tag-topic">AI 新手限定</span>
+              </div>
+
+              <h3 class="course-title">
+                動口不動手！<br>
+                打造你的 AI 員工與 AI 秘書
+              </h3>
+
+              <p class="course-subtitle">
+                （新手限定）
+              </p>
+
+              <div class="replay-notice">
+                <span aria-hidden="true">🎬</span>
+                報名即享 2 週回放
+              </div>
+
+              <div class="course-info">
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">👤</span>
+                  <span>講師：<strong>0.38</strong></span>
+                </div>
+
+              </div>
+
+              <div class="register-button">
+                <span>立即免費報名</span>
+                <span class="register-arrow" aria-hidden="true">↗</span>
+              </div>
+
+            </div>
+
+          </a>
+
+
+          <!-- 課程 02｜12/28 占星講座 -->
+
+          <a
+            class="course-card astrology"
+            href="https://www.accupass.com/event/2612111711371944518821"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="報名 2026 年 12 月 28 日從星盤認識人生，新分頁開啟"
+          >
+
+            <div class="course-date">
+
+              <time class="date-main" datetime="2026-12-28T19:30:00+08:00">
+                <span class="date-year">2026</span>
+                <span class="date-number">12/28</span>
+                <span class="date-weekday">（一）</span>
+              </time>
+
+              <span class="date-time">19:30–21:00</span>
+
+            </div>
+
+            <div class="course-cover">
+
+              <img
+                src="cover-1228.png"
+                alt="從星盤認識人生｜占星新手入門分享講座封面"
+                width="1080"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="course-content">
+
+              <div class="tag-row">
+                <span class="tag tag-free">免費講座</span>
+                <span class="tag tag-topic">自我探索</span>
+              </div>
+
+              <h3 class="course-title">
+                從星盤認識人生
+              </h3>
+
+              <p class="course-subtitle">
+                占星新手入門分享
+              </p>
+
+              <div class="course-info">
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">👤</span>
+                  <span>講師：<strong>陳家庭</strong></span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">🎬</span>
+                  <span>沒有回放，請準時參加</span>
+                </div>
+
+              </div>
+
+              <div class="register-button">
+                <span>立即免費報名</span>
+                <span class="register-arrow" aria-hidden="true">↗</span>
+              </div>
+
+            </div>
+
+          </a>
+
+
+          <!-- 課程 03｜12/29 個人品牌講座 -->
+
+          <a
+            class="course-card branding"
+            href="https://www.accupass.com/event/2612111720026268151010"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="報名 2026 年 12 月 29 日個人品牌行銷，新分頁開啟"
+          >
+
+            <div class="course-date">
+
+              <time class="date-main" datetime="2026-12-29T19:30:00+08:00">
+                <span class="date-year">2026</span>
+                <span class="date-number">12/29</span>
+                <span class="date-weekday">（二）</span>
+              </time>
+
+              <span class="date-time">19:30–21:00</span>
+
+            </div>
+
+            <div class="course-cover">
+
+              <img
+                src="cover-1229.png"
+                alt="個人品牌行銷｜從默默無名到被看見講座封面"
+                width="1080"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="course-content">
+
+              <div class="tag-row">
+                <span class="tag tag-free">免費講座</span>
+                <span class="tag tag-topic">品牌經營</span>
+              </div>
+
+              <h3 class="course-title">
+                個人品牌行銷
+              </h3>
+
+              <p class="course-subtitle">
+                從默默無名到被看見
+              </p>
+
+              <div class="course-info">
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">👤</span>
+                  <span>講師：<strong>小樂</strong></span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">🎬</span>
+                  <span>沒有回放，請準時參加</span>
+                </div>
+
+              </div>
+
+              <div class="register-button">
+                <span>立即免費報名</span>
+                <span class="register-arrow" aria-hidden="true">↗</span>
+              </div>
+
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           2027 年 01 月
+           ========================= -->
+
+      <section class="month-group" aria-labelledby="january-title">
+
+        <div class="month-heading">
+
+          <div class="month-title">
+            <h3 id="january-title">01 月課表</h3>
+            <span class="month-year">2027 年</span>
+          </div>
+
+          <span class="month-count">2 場講座</span>
+
+        </div>
+
+        <div class="course-grid">
+
+
+          <!-- 課程 04｜01/04 接案講座 -->
+
+          <a
+            class="course-card freelance"
+            href="https://www.accupass.com/event/2612111727107847303260"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="報名 2027 年 1 月 4 日讓專長變現，新分頁開啟"
+          >
+
+            <div class="course-date">
+
+              <time class="date-main" datetime="2027-01-04T19:30:00+08:00">
+                <span class="date-year">2027</span>
+                <span class="date-number">01/04</span>
+                <span class="date-weekday">（一）</span>
+              </time>
+
+              <span class="date-time">19:30–21:00</span>
+
+            </div>
+
+            <div class="course-cover">
+
+              <img
+                src="cover-0104.png"
+                alt="讓專長變現：從接案開始創造第二收入講座封面"
+                width="1080"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="course-content">
+
+              <div class="tag-row">
+                <span class="tag tag-free">免費講座</span>
+                <span class="tag tag-topic">副業與接案</span>
+              </div>
+
+              <h3 class="course-title">
+                讓專長變現：
+              </h3>
+
+              <p class="course-subtitle">
+                從接案開始創造第二收入
+              </p>
+
+              <div class="course-info">
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">👤</span>
+                  <span>講師：<strong>閔之老師</strong></span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">🎬</span>
+                  <span>沒有回放，請準時參加</span>
+                </div>
+
+              </div>
+
+              <div class="register-button">
+                <span>立即免費報名</span>
+                <span class="register-arrow" aria-hidden="true">↗</span>
+              </div>
+
+            </div>
+
+          </a>
+
+
+          <!-- 課程 05｜01/11 旺宅開運講座 -->
+
+          <a
+            class="course-card fengshui"
+            href="https://www.accupass.com/event/2612111833551055339815"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="報名 2027 年 1 月 11 日 2027 旺宅開運大揭密，新分頁開啟"
+          >
+
+            <div class="course-date">
+
+              <time class="date-main" datetime="2027-01-11T19:30:00+08:00">
+                <span class="date-year">2027</span>
+                <span class="date-number">01/11</span>
+                <span class="date-weekday">（一）</span>
+              </time>
+
+              <span class="date-time">19:30–21:00</span>
+
+            </div>
+
+            <div class="course-cover">
+
+              <img
+                src="cover-0111.png"
+                alt="2027旺宅開運大揭密講座封面"
+                width="1080"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="course-content">
+
+              <div class="tag-row">
+                <span class="tag tag-free">免費講座</span>
+                <span class="tag tag-topic">居家生活</span>
+              </div>
+
+              <h3 class="course-title">
+                2027旺宅開運大揭密
+              </h3>
+
+              <div class="course-info">
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">👤</span>
+                  <span>講師：<strong>達特陳</strong></span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-icon" aria-hidden="true">🎬</span>
+                  <span>沒有回放，請準時參加</span>
+                </div>
+
+              </div>
+
+              <div class="register-button">
+                <span>立即免費報名</span>
+                <span class="register-arrow" aria-hidden="true">↗</span>
+              </div>
+
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <!-- =========================
+         LINE 官方帳號邀請
+         ========================= -->
+
+    <section class="community" aria-labelledby="community-title">
+
+      <div>
+
+        <div class="community-label">
+          與小黑貓貓保持聯繫
+        </div>
+
+        <h2 id="community-title">
+          不錯過下一場<br>
+          你感興趣的講座！
+        </h2>
+
+        <p>
+          加入 LINE 官方帳號，掌握最新課程、
+          免費講座與學習資訊。
+          讓學習成為生活中的一點小習慣。
+        </p>
+
+      </div>
+
+      <img
+        class="community-mascot"
+        src="mascot.png"
+        alt="小黑貓貓"
+        loading="lazy"
+      >
+
+      <a
+        class="community-button"
+        href="https://line.me/R/ti/p/@bmo9009b"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        加入 LINE 官方帳號 ↗
+      </a>
+
+    </section>
+
+
+    <!-- =========================
+         品牌頁尾
+         ========================= -->
+
+    <footer class="site-footer">
+
+      <div class="footer-brand">
+        學校學不到的事
+      </div>
+
+      <p class="footer-message">
+        讓學習不只在學校，讓成長發生在生活。
+      </p>
+
+      <p class="footer-note">
+        課程時間皆為臺灣時間。<br>
+        活動資訊與報名規則以 ACCUPASS 活動頁面為準。
+      </p>
+
+      <p class="footer-note">
+        © 2026–2027 學校學不到的事
+      </p>
+
+    </footer>
+
+  </main>
+
+
+  <!-- =========================
+       底部固定 LINE 快速加入按鈕
+       ========================= -->
+
+  <aside class="bottom-bar" aria-label="LINE 官方帳號快速入口">
+
+    <div class="bottom-inner">
+
+      <div class="bottom-caption">
+        <strong>一起學習，一起成長</strong>
+        <span>掌握最新免費講座與課程資訊</span>
+      </div>
+
+      <a
+        class="line-button"
+        href="https://line.me/R/ti/p/@bmo9009b"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="加入學校學不到的事 LINE 官方帳號，新分頁開啟"
+      >
+
+        <svg
+          class="line-icon"
+          viewBox="0 0 32 32"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M16 3C8.3 3 2 8.1 2 14.5C2 20.1 6.8 24.6 13.3 25.7L12.6 29L19.5 25.4C25.6 24 30 19.8 30 14.5C30 8.1 23.7 3 16 3Z"
+            fill="white"
+          />
+          <text
+            x="16"
+            y="17.5"
+            fill="#087F42"
+            font-size="8.5"
+            font-weight="900"
+            font-family="Arial, sans-serif"
+            text-anchor="middle"
+          >LINE</text>
+        </svg>
+
+        <span>加入 LINE・掌握最新課表</span>
+
+      </a>
+
+    </div>
+
+  </aside>
+
+  <!--
+    使用方式：
+    將本檔案儲存為 index.html。
+    以下六張圖片請與 HTML 放在同一個資料夾：
+
+    mascot.png
+    cover-1222.png
+    cover-1228.png
+    cover-1229.png
+    cover-0104.png
+    cover-0111.png
+
+    所有日期、星期、時間、講師、封面檔名、
+    回放資訊與報名網址皆依提供的資料逐項核對。
+
+    封面採 2:1 容器與 object-fit: contain，
+    優先完整呈現海報文字，避免裁切與拉伸。
+
+    報名網址依提供資料原樣填入，
+    未另外驗證活動通頁面的即時報名狀態。
+
+    本網站不需要 JavaScript、外部 CSS、
+    外部字型套件或其他框架即可使用。
+  -->
+
+</body>
+</html>
