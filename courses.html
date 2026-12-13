@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}a:f
 .cover{position:relative;isolation:isolate;aspect-ratio:2/1;background:var(--soft);border-radius:7px;overflow:hidden;flex:none}.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px;text-align:center;color:var(--accent);font-size:11px;font-weight:800;line-height:1.1}.placeholder img{width:30px;height:28px;object-fit:contain}.placeholder span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--soft);opacity:0;z-index:1}.cover-image.ready{opacity:1}
 .card-title{font-size:14px;line-height:1.36;font-weight:800;margin:7px 0 6px;word-break:normal;overflow-wrap:anywhere}
 .schedule{display:flex;flex-direction:column;gap:1px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.35}.date{font-size:12px;font-weight:800}.year{font-size:10px;font-weight:600;margin-right:2px}.time{font-size:11px;font-weight:700;white-space:nowrap}.teacher{font-size:12px;color:#4d6172;margin-top:6px;line-height:1.45}.description{font-size:12px;line-height:1.5;color:#405567;margin:6px 0 9px}
-.card-actions{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:5px}.free{align-self:flex-start;background:#e5f5ec;color:#166246;border-radius:5px;padding:2px 6px;font-size:11px;font-weight:800;line-height:1.4}.register{display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 2px;color:#fff;background:#245e89;border-radius:7px;font-weight:800;font-size:12px;line-height:1.2;text-align:center;white-space:normal}.register.unavailable{background:#e5edf4;color:#526779}.register:active{background:#184769}
+.card-actions{margin-top:auto;display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:5px}.card-actions .free{flex-basis:100%}.card-actions .register{flex:1}.free{align-self:flex-start;background:#e5f5ec;color:#166246;border-radius:5px;padding:2px 6px;font-size:11px;font-weight:800;line-height:1.4}.register{display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 2px;color:#fff;background:#245e89;border-radius:7px;font-weight:800;font-size:12px;line-height:1.2;text-align:center;white-space:normal}.register.unavailable{background:#e5edf4;color:#526779}.register:active{background:#184769}
 .return-row{display:flex;justify-content:flex-end;margin:5px 0 10px}.brand-banner{max-width:400px;margin:0 auto 10px}.brand-banner img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px}.footer{text-align:center;font-size:12px;color:var(--muted);padding:5px 0 12px}.footer a{display:inline-flex;min-height:44px;align-items:center;color:var(--blue);font-weight:750}
 .bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#fffffff5;box-shadow:0 -3px 18px #28435b12;padding:7px 0 calc(7px + env(safe-area-inset-bottom,0px))}.line-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:var(--green);color:white;font-size:15px;font-weight:800;border-radius:11px;max-width:420px;margin:auto}.line-mark{background:white;color:var(--green);padding:5px 4px;border-radius:5px;font:800 10px/1 system-ui}
 @media(max-width:359px){.brand small{display:none}.wrap{width:calc(100% - 12px)}.course-grid{gap:5px}.card{padding:4px}.card-title{font-size:13px}.date{font-size:11px}.time{font-size:10px}.register{font-size:11px}}
@@ -45,13 +45,13 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}a:f
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="top"><div class="wrap">
   <div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="30" height="30" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div>
-  <nav class="tabs" aria-label="課表分頁"><a href="index.html?v=5">總課表</a><a href="courses.html?v=5" aria-current="page">課程詳情</a></nav>
+  <nav class="tabs" aria-label="課表分頁"><a href="index.html?v=6">總課表</a><a href="courses.html?v=6" aria-current="page">課程詳情</a></nav>
 </div></header>
 <main class="wrap" id="main">
-  <div class="page-head"><div><h1>近期課程詳情</h1><p class="count" id="count"></p></div><a class="back return-link" href="index.html?v=5">‹ 回到總課表</a></div>
+  <div class="page-head"><div><h1>近期課程詳情</h1><p class="count" id="count"></p></div><a class="back return-link" href="index.html?v=6">‹ 回到總課表</a></div>
   <section class="course-grid" id="course-list" aria-label="課程清單"></section>
   <noscript><p>請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript>
-  <div class="return-row"><a class="back return-link" href="index.html?v=5">‹ 回到總課表</a></div>
+  <div class="return-row"><a class="back return-link" href="index.html?v=6">‹ 回到總課表</a></div>
   <div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div>
   <footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>活動資訊及報名規則以活動通頁面為準。</p></footer>
 </main>
@@ -155,7 +155,7 @@ for(const c of courses){
   if(c.description)card.append(el('p','description',c.description));
   card.append(actions,el('span','target-note','已選課程'));$('#course-list').append(card);
 }
-function syncTarget(){const id=location.hash.slice(1);const target=document.getElementById(id);document.querySelectorAll('.return-link').forEach(a=>a.href='index.html?v=5'+(target&&target.classList.contains('card')?'#'+id:''));if(target&&target.classList.contains('card')){adjustHeader();target.scrollIntoView({block:'start'});}}
+function syncTarget(){const id=location.hash.slice(1);const target=document.getElementById(id);document.querySelectorAll('.return-link').forEach(a=>a.href='index.html?v=6'+(target&&target.classList.contains('card')?'#'+id:''));if(target&&target.classList.contains('card')){adjustHeader();target.scrollIntoView({block:'start'});}}
 requestAnimationFrame(()=>requestAnimationFrame(syncTarget));window.addEventListener('hashchange',syncTarget);
 </script>
 </body>
