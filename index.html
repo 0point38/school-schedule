@@ -9,7 +9,7 @@
 @media(max-width:350px){.wrap{width:calc(100% - 16px)}.calendar{padding-inline:6px}.calendar-grid{gap:2px}.day-link{font-size:10px}.list-item{grid-template-columns:68px minmax(0,1fr) auto;gap:5px;padding:8px 6px}.list-time{font-size:10px}.list-title{font-size:13px}}
 @media(min-width:700px){.calendars{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}.calendar{padding:15px}.day{min-height:54px}.day-link{font-size:12px}.list-item{grid-template-columns:115px minmax(0,1fr) auto;padding:12px 16px}.list-title{font-size:16px}.list-time{font-size:12px}.list-right{display:flex;gap:12px}}
 </style><link rel="icon" href="favicon.png"><meta property="og:image" content="https://0point38.github.io/school-schedule/og-share.png"></head>
-<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="課表分頁"><a href="index.html?v=4" aria-current="page">總課表</a><a href="courses.html?v=4" >課程詳情</a></nav></div></header>
+<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="課表分頁"><a href="index.html?v=5" aria-current="page">總課表</a><a href="courses.html?v=5" >課程詳情</a></nav></div></header>
 <main class="wrap" id="main"><div class="page-head"><h1>近期課表</h1><span class="muted">點選課程色塊看詳情</span></div><div id="calendars" class="calendars" aria-label="月份月曆"></div><p class="calendar-note">課程日期以主題色塊標示，時間皆為臺灣時間。</p><section class="list-section" aria-label="課程清單"><h2>課程快速清單</h2><div id="schedule-list"></div></section><noscript><p class="empty-note">請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript><div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div><footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>活動資訊及報名規則以活動通頁面為準。</p></footer></main>
 <aside class="bottom" aria-label="LINE 官方帳號"><div class="wrap"><a class="line-btn" href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer"><span class="line-mark" aria-hidden="true">LINE</span>加入 LINE・掌握最新課表</a></div></aside>
 <script>
@@ -109,12 +109,12 @@ for(const [key,cs] of groups()){
  for(let n=1;n<=count;n++){
   const date=`${key}-${String(n).padStart(2,'0')}`;const events=cs.filter(c=>c.date===date);const cell=el('div','day'+(events.length?' has-course':''));
   if(!events.length)cell.append(el('span','day-number',String(n)));
-  events.forEach((c,i)=>{const a=link('courses.html?v=4#'+safeId(c),'day-link '+theme(c));a.setAttribute('aria-label',`${dateLabel(c)} ${c.time||''} ${c.title}，查看課程詳情`);if(i===0)a.append(el('span','day-number',String(n)));a.append(el('span','',short(c)));cell.append(a);});grid.append(cell);
+  events.forEach((c,i)=>{const a=link('courses.html?v=5#'+safeId(c),'day-link '+theme(c));a.setAttribute('aria-label',`${dateLabel(c)} ${c.time||''} ${c.title}，查看課程詳情`);if(i===0)a.append(el('span','day-number',String(n)));a.append(el('span','',short(c)));cell.append(a);});grid.append(cell);
  }
  for(let i=0;i<(7-(first+count)%7)%7;i++){const n=el('div','day empty');n.setAttribute('aria-hidden','true');grid.append(n);}
  section.append(grid);$('#calendars').append(section);
  const list=el('section','month-list');list.append(monthHead(key,cs));const stack=el('div','list-stack');
- for(const c of cs){const a=link('courses.html?v=4#'+safeId(c),'list-item '+theme(c));a.id=safeId(c);const d=el('div','');d.append(el('div','list-date',dateLabel(c)),el('div','list-time',c.time||'時間待公布'));const t=el('div','');t.append(el('div','list-title',c.title),el('div','list-teacher',c.teacher?'講師：'+c.teacher:'講師待公布'));const r=el('div','list-right');addFree(c,r);const arrow=el('span','chev','›');arrow.setAttribute('aria-hidden','true');r.append(arrow);a.append(d,t,r);stack.append(a);}
+ for(const c of cs){const a=link('courses.html?v=5#'+safeId(c),'list-item '+theme(c));a.id=safeId(c);const d=el('div','');d.append(el('div','list-date',dateLabel(c)),el('div','list-time',c.time||'時間待公布'));const t=el('div','');t.append(el('div','list-title',c.title),el('div','list-teacher',c.teacher?'講師：'+c.teacher:'講師待公布'));const r=el('div','list-right');addFree(c,r);const arrow=el('span','chev','›');arrow.setAttribute('aria-hidden','true');r.append(arrow);a.append(d,t,r);stack.append(a);}
  if(!cs.length)stack.append(el('p','empty-note','課程陸續公布中。'));list.append(stack);$('#schedule-list').append(list);
 }
 
