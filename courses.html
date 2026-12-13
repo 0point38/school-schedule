@@ -81,13 +81,13 @@ dialog{border:0;border-radius:16px;padding:14px;width:min(calc(100% - 28px),500p
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="top"><div class="wrap">
   <div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="30" height="30" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div>
-  <nav class="tabs" aria-label="網站分頁"><a href="index.html?v=12">總課表</a><a href="courses.html?v=12" aria-current="page">課程詳情</a><a href="archive.html?v=12">過去開課</a><a href="teachers.html?v=12">講師介紹</a><a href="wish.html?v=12">許願池</a></nav>
+  <nav class="tabs" aria-label="網站分頁"><a href="index.html?v=13">總課表</a><a href="courses.html?v=13" aria-current="page">課程詳情</a><a href="archive.html?v=13">過去開課</a><a href="teachers.html?v=13">講師介紹</a><a href="wish.html?v=13">許願池</a></nav>
 </div></header>
 <main class="wrap" id="main">
-  <div class="page-head"><div><h1>近期課程詳情</h1><p class="count" id="count"></p></div><a class="back return-link" href="index.html?v=12">‹ 回到總課表</a></div>
+  <div class="page-head"><div><h1>近期課程詳情</h1><p class="count" id="count"></p></div><a class="back return-link" href="index.html?v=13">‹ 回到總課表</a></div>
   <p class="card-hint">點封面或主題可看完整課程介紹。</p><section class="course-grid" id="course-list" aria-label="課程清單"></section><section id="empty" class="empty-state" hidden></section>
   <noscript><p>請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript>
-  <div class="return-row"><a class="back return-link" href="index.html?v=12">‹ 回到總課表</a></div>
+  <div class="return-row"><a class="back return-link" href="index.html?v=13">‹ 回到總課表</a></div>
   <div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div>
   <footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>課程資訊以主辦方公告為準。</p></footer>
 </main>
@@ -492,7 +492,7 @@ function short(c){return c.short||Array.from(c.title).slice(0,4).join('');}
 function link(href,cls,txt){const a=el('a',cls,txt);a.href=href;return a;}
 function endAt(c){const range=(c.time||'').match(/^\s*(\d{2}:\d{2})\s*[–—~～-]\s*(\d{2}:\d{2})\s*$/);if(!range)return Infinity;const start=Date.parse(c.date+'T'+range[1]+':00+08:00');let end=Date.parse(c.date+'T'+range[2]+':00+08:00');if(!Number.isFinite(start)||!Number.isFinite(end))return Infinity;if(end<start)end+=86400000;return end;}
 function past(c,now=Date.now()){return now>=endAt(c);}
-function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=12#'+safeId(c);}
+function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=13#'+safeId(c);}
 const sorted=[...COURSES].sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
 function adjustHeader(){document.documentElement.style.setProperty('--header',`${$('.top').offsetHeight}px`);}
 window.addEventListener('resize',adjustHeader);adjustHeader();
@@ -515,13 +515,13 @@ function courseButtons(c,ended){
  return pair;
 }
 function openPreview(c){const ended=past(c),box=$('.dialog-content',preview);box.replaceChildren();box.className='dialog-content card '+theme(c)+(ended?' archived':'');const heading=el('h2','card-title',c.title);box.append(makeCover(c),heading,el('p','',`${c.date.slice(0,4)} ${dateLabel(c)} ${c.time||'時間待公布'}`),el('p','',c.teacher==='講師未定'?'講師未定':(c.teacher?'講師：'+c.teacher:'講師待公布')));if(c.description)box.append(el('p','',c.description));box.append(el('p','',ended?'已結束 · '+feeLabel(c):feeLabel(c)),courseButtons(c,ended));preview.showModal();}
-function render(now){if(preview.open)preview.close();const courses=sorted.filter(c=>past(c,now)===archive);$('#count').textContent=archive?`已累積 ${courses.length} 堂課程`:`共 ${courses.length} 堂課程`;$('#course-list').replaceChildren();const empty=$('#empty');empty.hidden=!!courses.length;empty.replaceChildren();if(!courses.length){const cat=el('img');cat.alt='小黑貓貓';cat.src='mascot.png';cat.addEventListener('error',()=>cat.hidden=true);empty.append(cat,el('h2','',archive?'每一次學習，都值得留下':'新課程陸續公布中'),el('p','',archive?'這裡會累積我們一起學過的課程。每堂課結束後，都會自動收錄在這裡，一起見證學習的足跡。':'歡迎回到總課表看看，或透過 LINE 掌握課程資訊。'),link(archive?'courses.html?v=12':'index.html?v=12','',archive?'探索近期課程':'回到總課表'));}
+function render(now){if(preview.open)preview.close();const courses=sorted.filter(c=>past(c,now)===archive);$('#count').textContent=archive?`已累積 ${courses.length} 堂課程`:`共 ${courses.length} 堂課程`;$('#course-list').replaceChildren();const empty=$('#empty');empty.hidden=!!courses.length;empty.replaceChildren();if(!courses.length){const cat=el('img');cat.alt='小黑貓貓';cat.src='mascot.png';cat.addEventListener('error',()=>cat.hidden=true);empty.append(cat,el('h2','',archive?'每一次學習，都值得留下':'新課程陸續公布中'),el('p','',archive?'這裡會累積我們一起學過的課程。每堂課結束後，都會自動收錄在這裡，一起見證學習的足跡。':'歡迎回到總課表看看，或透過 LINE 掌握課程資訊。'),link(archive?'courses.html?v=13':'index.html?v=13','',archive?'探索近期課程':'回到總課表'));}
 for(const c of courses){
  const id=safeId(c),card=el('article','card '+theme(c)+(archive?' archived':''));card.id=id;card.setAttribute('aria-labelledby',id+'-title');const title=el('h2','card-title');title.id=id+'-title';const titleButton=el('button','title-open',c.cardTitle||c.short||c.title);titleButton.type='button';titleButton.title=c.title;titleButton.setAttribute('aria-label','查看完整課名與介紹：'+c.title);titleButton.addEventListener('click',()=>openPreview(c));title.append(titleButton);const schedule=el('time','schedule');schedule.dateTime=c.date;const date=el('span','date',dateLabel(c));schedule.append(date,el('span','time',c.time||'時間待公布'));
  const cover=makeCover(c);const coverButton=el('button','cover-open');coverButton.type='button';coverButton.setAttribute('aria-label','查看完整課名與封面：'+c.title);coverButton.append(cover);coverButton.addEventListener('click',()=>openPreview(c));card.append(coverButton,title,schedule,el('p','teacher',c.teacher==='講師未定'?'講師未定':(c.teacher?'講師：'+c.teacher:'講師待公布')));if(c.description)card.append(el('p','description',c.description));const actions=el('div','card-actions');if(archive)actions.append(el('span','ended','已結束'));else actions.append(el('span',c.feeLabel?'free access':(c.free!==false?'free':'paid'),feeLabel(c)));
  actions.append(courseButtons(c,archive));card.append(actions,el('span','target-note','已選課程'));$('#course-list').append(card);
 }syncTarget(false);}
-function syncTarget(scroll=true){const id=location.hash.slice(1),course=sorted.find(c=>safeId(c)===id);if(course&&past(course)!==archive){location.replace(courseHref(course));return;}const target=document.getElementById(id);document.querySelectorAll('.return-link').forEach(a=>a.href='index.html?v=12'+(target&&target.classList.contains('card')?'#'+id:''));if(scroll&&target&&target.classList.contains('card')){adjustHeader();target.scrollIntoView({block:'start'});}}
+function syncTarget(scroll=true){const id=location.hash.slice(1),course=sorted.find(c=>safeId(c)===id);if(course&&past(course)!==archive){location.replace(courseHref(course));return;}const target=document.getElementById(id);document.querySelectorAll('.return-link').forEach(a=>a.href='index.html?v=13'+(target&&target.classList.contains('card')?'#'+id:''));if(scroll&&target&&target.classList.contains('card')){adjustHeader();target.scrollIntoView({block:'start'});}}
 refresh(true);requestAnimationFrame(()=>requestAnimationFrame(()=>syncTarget()));window.addEventListener('hashchange',()=>syncTarget());
 
 </script>
