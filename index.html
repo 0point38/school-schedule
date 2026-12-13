@@ -5,7 +5,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="總課表｜免費講座・線上課程｜學校學不到的事">
 <meta property="og:description" content="學校學不到的事近期課表：依月份瀏覽免費講座、線上課程與交流活動，查詢日期及課程資訊。">
-<meta property="og:image" content="banner.png"><style>
+<meta property="og:image" content="https://0point38.github.io/school-schedule/og-share.png"><style>
 :root{color-scheme:light;--ink:#263b4c;--muted:#526878;--blue:#245e89;--bg:#f4f8fb;--white:#fff;--line:#087842;--edge:#e1e9f0;--header:100px;--bottom:72px;--radius:16px}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(var(--bottom) + 18px + env(safe-area-inset-bottom,0px))}a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{font:inherit}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}a:focus-visible{outline:3px solid #286b9c;outline-offset:2px} .wrap{width:min(100% - 24px,880px);margin-inline:auto}.top{position:sticky;top:0;z-index:20;background:#f4f8fb;box-shadow:0 3px 12px #28435b0b;padding:7px 0 8px}.brand{display:flex;align-items:center;gap:8px;min-height:35px}.avatar{height:32px;width:32px;object-fit:contain;border-radius:9px;background:#dcecf8}.brand strong{font-size:15px;font-weight:850}.brand small{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e6edf3;border-radius:12px;padding:3px;margin-top:6px}.tabs a{display:grid;place-items:center;min-height:44px;border-radius:9px;font-size:14px;font-weight:750;color:#4d6275}.tabs a[aria-current=page]{background:#fff;color:var(--blue);box-shadow:0 1px 5px #234c6611}.page-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px;flex-wrap:wrap}.page-head h1{font-size:21px;line-height:1.3;font-weight:850}.muted{color:var(--muted);font-size:12px}.month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}.month-head h2{font-size:16px;font-weight:850}.month-count{font-size:12px;color:var(--muted)}.free{font-size:11px;font-weight:800;background:#e3f4e9;color:#166246;padding:3px 7px;border-radius:7px;white-space:nowrap;display:inline-block}.blue{--accent:#245e89;--soft:#e2f0fb}.violet{--accent:#644987;--soft:#efeafb}.rose{--accent:#99425b;--soft:#fbe9ee}.green{--accent:#236b55;--soft:#e0f4e9}.peach{--accent:#945127;--soft:#fcece2}.brand-banner{margin:20px auto 12px;max-width:440px;text-align:center}.brand-banner img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}.footer{text-align:center;color:var(--muted);font-size:12px;margin:14px 0}.footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--blue)}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fffffffa;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 18px #28435b12}.bottom .wrap{display:flex;gap:12px;align-items:center;justify-content:center}.line-btn{background:var(--line);color:#fff;display:flex;gap:9px;align-items:center;justify-content:center;min-height:48px;width:100%;border-radius:13px;font-weight:800;font-size:15px}.line-mark{background:white;color:var(--line);font:800 10px/1 system-ui;padding:7px 4px;border-radius:8px}.skip{position:absolute;left:10px;top:-100px;background:white;padding:12px;z-index:50}.skip:focus{top:5px}.target-note{display:none}.empty-note{padding:16px;color:var(--muted)}
 @media(min-width:700px){.wrap{width:min(100% - 48px,880px)}.brand strong{font-size:18px}.brand small{font-size:13px}.top{padding:10px 0}.page-head{margin:17px 0 12px}.page-head h1{font-size:25px}.line-btn{max-width:430px}.brand-banner{max-width:400px}}
@@ -27,8 +27,8 @@
 @media(max-width:350px){.brand small{display:none}.line-copy{font-size:13px}.tabs a{font-size:11px}}@media(min-width:700px){.tabs a{font-size:15px}.line-copy{font-size:15px}}
 
 </style><link rel="icon" href="favicon.png"></head>
-<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png?v=15" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="網站分頁"><a href="index.html?v=15" aria-current="page">總課表</a><a href="courses.html?v=15">課程詳情</a><a href="archive.html?v=15">過去開課</a><a href="teachers.html?v=15">講師介紹</a><a href="wish.html?v=15">許願池</a></nav></div></header>
-<main class="wrap" id="main"><div class="page-head"><h1>近期課表</h1><span class="muted">點選課程色塊看詳情</span></div><div id="calendars" class="calendars" aria-label="月份月曆"></div><p class="calendar-note">彩色：近期課程　灰色：已結束。時間皆為臺灣時間。</p><section class="list-section" aria-label="課程清單"><h2>課程快速清單</h2><div id="schedule-list"></div></section><noscript><p class="empty-note">請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript><div class="brand-banner"><img src="banner.png?v=15" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div><footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>課程資訊以主辦方公告為準。</p></footer></main>
+<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png?v=17" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="網站分頁"><a href="index.html?v=17" aria-current="page">總課表</a><a href="courses.html?v=17">課程詳情</a><a href="archive.html?v=17">過去開課</a><a href="teachers.html?v=17">講師介紹</a><a href="wish.html?v=17">許願池</a></nav></div></header>
+<main class="wrap" id="main"><div class="page-head"><h1>近期課表</h1><span class="muted">點選課程色塊看詳情</span></div><div id="calendars" class="calendars" aria-label="月份月曆"></div><p class="calendar-note">彩色：近期課程　灰色：已結束。時間皆為臺灣時間。</p><section class="list-section" aria-label="課程清單"><h2>課程快速清單</h2><div id="schedule-list"></div></section><noscript><p class="empty-note">請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript><div class="brand-banner"><img src="banner.png?v=17" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div><footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>課程資訊以主辦方公告為準。</p></footer></main>
 <aside class="bottom" aria-label="LINE 官方帳號"><div class="wrap"><a class="line-btn" href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer"><span class="line-mark" aria-hidden="true">LINE</span><span class="line-copy"><span>加入 LINE・掌握最新課表</span><small>想教課，也歡迎找我們</small></span></a></div></aside>
 <script>
 // 課程資料維護區：三份 HTML 的 COURSES 陣列請保持一致。
@@ -42,7 +42,7 @@ const COURSES = [
     "short": "理解生命",
     "title": "當我們願意理解，生命就有了不一樣的可能",
     "teacher": "采瑩老師",
-    "cover": "cover-1207.png?v=15",
+    "cover": "cover-1207.png?v=17",
     "description": "從理解自己與他人的角度，探索生命的不同可能。",
     "url": "",
     "theme": "violet",
@@ -57,7 +57,7 @@ const COURSES = [
     "short": "耳穴營養",
     "title": "耳穴×營養，守護心血管健康",
     "teacher": "小葵",
-    "cover": "cover-1210.png?v=15",
+    "cover": "cover-1210.png?v=17",
     "description": "認識耳穴與營養在日常心血管健康照護中的相關概念。",
     "url": "",
     "theme": "green",
@@ -72,7 +72,7 @@ const COURSES = [
     "short": "房產解密",
     "title": "看屋×驗屋×裝修避雷 房產大解密#37",
     "teacher": "0.38、廣澤",
-    "cover": "cover-1215.png?v=15",
+    "cover": "cover-1215.png?v=17",
     "description": "一起討論看屋、驗屋與裝修時值得留意的重點。",
     "url": "https://www.accupass.com/event/2611301517522001859250",
     "theme": "peach",
@@ -87,7 +87,7 @@ const COURSES = [
     "short": "親密溝通",
     "title": "為什麼越親近的人，反而越難溝通",
     "teacher": "及凡",
-    "cover": "cover-1216.png?v=15",
+    "cover": "cover-1216.png?v=17",
     "description": "探索親密關係中的溝通難題與彼此理解的方式。",
     "url": "https://www.accupass.com/event/2612101248551966594586",
     "theme": "rose",
@@ -119,7 +119,7 @@ const COURSES = [
     "short": "破框思考",
     "title": "破框思考的藝術",
     "teacher": "家琳",
-    "cover": "cover-1218.png?v=15",
+    "cover": "cover-1218.png?v=17",
     "description": "探索不同的思考角度，認識打破慣性思維的方法。",
     "url": "https://www.accupass.com/event/2612101319201443763590",
     "theme": "violet",
@@ -134,7 +134,7 @@ const COURSES = [
     "short": "講師小聚",
     "title": "十二月講師交流小聚",
     "teacher": "0.38",
-    "cover": "cover-1221.png?v=15",
+    "cover": "cover-1221.png?v=17",
     "description": "與講師夥伴交流教學、專業與合作想法。",
     "url": "https://www.accupass.com/event/2612051249031122269892",
     "theme": "green",
@@ -152,7 +152,7 @@ const COURSES = [
     "short": "AI 秘書",
     "title": "動口不動手！打造你的 AI 員工與 AI 秘書（新手限定）",
     "teacher": "0.38",
-    "cover": "cover-1222.png?v=15",
+    "cover": "cover-1222.png?v=17",
     "description": "新手也能讓 AI 幫你做事、當你的秘書。",
     "url": "https://www.accupass.com/event/2612111434421853109308",
     "theme": "blue",
@@ -167,7 +167,7 @@ const COURSES = [
     "short": "星盤人生",
     "title": "從星盤認識人生｜占星新手入門分享",
     "teacher": "陳家庭",
-    "cover": "cover-1228.png?v=15",
+    "cover": "cover-1228.png?v=17",
     "description": "看懂自己的星盤，認識天賦與人生方向。",
     "url": "https://www.accupass.com/event/2612111711371944518821",
     "theme": "violet",
@@ -182,7 +182,7 @@ const COURSES = [
     "short": "個人品牌",
     "title": "個人品牌行銷｜從默默無名到被看見",
     "teacher": "小樂",
-    "cover": "cover-1229.png?v=15",
+    "cover": "cover-1229.png?v=17",
     "description": "讓專業被看見、被信任，機會主動找上門。",
     "url": "https://www.accupass.com/event/2612111720026268151010",
     "theme": "rose",
@@ -212,7 +212,7 @@ const COURSES = [
     "short": "專長變現",
     "title": "讓專長變現：從接案開始創造第二收入",
     "teacher": "閔之老師",
-    "cover": "cover-0104.png?v=15",
+    "cover": "cover-0104.png?v=17",
     "description": "從會一件事，到接到第一案創造第二收入。",
     "url": "https://www.accupass.com/event/2612111727107847303260",
     "theme": "green",
@@ -272,7 +272,7 @@ const COURSES = [
     "short": "旺宅開運",
     "title": "2027旺宅開運大揭密",
     "teacher": "達特陳",
-    "cover": "cover-0111.png?v=15",
+    "cover": "cover-0111.png?v=17",
     "description": "看懂陽宅吉凶，學居家風水佈局與 DIY 調理。",
     "url": "https://www.accupass.com/event/2612111833551055339815",
     "theme": "peach",
@@ -287,7 +287,7 @@ const COURSES = [
     "short": "房產解密",
     "title": "看屋×驗屋×裝修避雷 房產大解密#38",
     "teacher": "0.38、廣澤",
-    "cover": "cover-0112.png?v=15",
+    "cover": "cover-0112.png?v=17",
     "description": "一起討論看屋、驗屋與裝修過程中的常見問題。",
     "url": "",
     "theme": "peach",
@@ -429,7 +429,7 @@ function short(c){return c.short||Array.from(c.title).slice(0,4).join('');}
 function link(href,cls,txt){const a=el('a',cls,txt);a.href=href;return a;}
 function endAt(c){const range=(c.time||'').match(/^\s*(\d{2}:\d{2})\s*[–—~～-]\s*(\d{2}:\d{2})\s*$/);if(!range)return Infinity;const start=Date.parse(c.date+'T'+range[1]+':00+08:00');let end=Date.parse(c.date+'T'+range[2]+':00+08:00');if(!Number.isFinite(start)||!Number.isFinite(end))return Infinity;if(end<start)end+=86400000;return end;}
 function past(c,now=Date.now()){return now>=endAt(c);}
-function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=15#'+safeId(c);}
+function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=17#'+safeId(c);}
 const sorted=[...COURSES].sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
 function adjustHeader(){document.documentElement.style.setProperty('--header',`${$('.top').offsetHeight}px`);}
 window.addEventListener('resize',adjustHeader);adjustHeader();
