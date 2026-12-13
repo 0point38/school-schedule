@@ -1,99 +1,121 @@
-<!DOCTYPE html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f8fb">
-<meta name="description" content="學校學不到的事｜近期免費講座課程詳情。">
-<title>課程詳情｜學校學不到的事</title>
-<link rel="icon" href="mascot.png" type="image/png">
-<style>
-:root{color-scheme:light;--bg:#f5f8fb;--paper:#fff;--ink:#243746;--muted:#526778;--blue:#235c85;--green:#087344;--line:#e4eaf0;--nav:56px}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + env(safe-area-inset-top,0px) + 10px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}.wrap{width:min(calc(100% - 24px),1000px);margin-inline:auto}.skip{position:absolute;top:0;left:10px;z-index:50;background:white;padding:12px;transform:translateY(-150%)}.skip:focus{transform:none}
-.brandbar{padding:4px 0 0}.brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.brand{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;font-size:15px}.avatar{width:32px;height:32px;object-fit:contain;border-radius:10px;background:#e5f1fb;flex:none}.back{display:flex;align-items:center;gap:4px;min-height:44px;color:var(--blue);font-weight:750;font-size:13px;white-space:nowrap}
-.sticky{position:sticky;top:0;z-index:10;background:var(--bg);padding:4px 0 6px;padding-top:calc(4px + env(safe-area-inset-top,0px))}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#e7edf3;border-radius:12px;padding:2px}.tabs a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:10px;color:#466174;font-weight:750;font-size:14px}.tabs a[aria-current=page]{background:white;color:var(--blue);box-shadow:0 1px 5px #23496815}.tabs svg{width:17px;height:17px}
-.heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:5px 0 3px}.heading h1{font-size:19px;font-weight:850}.heading p{font-size:12px;color:var(--muted);text-align:right}.month{margin:6px 0 12px}.month-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;gap:8px}.month-head h2{font-size:14px;color:#466174;font-weight:800}.month-head span{font-size:12px;color:var(--muted)}.cards{display:grid;gap:8px}
-.blue{--accent:#245e8c;--soft:#e6f2fd}.violet{--accent:#65518b;--soft:#f0ebfa}.rose{--accent:#96415b;--soft:#fbeaf0}.green{--accent:#246d58;--soft:#e4f4ec}.peach{--accent:#8b512e;--soft:#f9eee5}
-.course{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:9px 10px 8px;min-width:0;position:relative;scroll-margin-top:4px;box-shadow:0 2px 9px #2b4b6508}.course:target{outline:2px solid var(--blue);outline-offset:1px;background:#fbfdff}.course-date{display:flex;align-items:center;gap:6px;min-height:23px;margin-bottom:5px;font-variant-numeric:tabular-nums;color:var(--accent);font-size:13px;font-weight:750;flex-wrap:wrap}.course-date time{font-size:15px;font-weight:850;white-space:nowrap}.hour{white-space:nowrap}.free{margin-left:auto;display:inline-flex;align-items:center;background:#e5f5ed;color:#096044;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:800;white-space:nowrap}.target-note{display:none}.course:target .target-note{display:inline-block;font-size:11px;color:var(--blue);background:#e6f2fd;padding:2px 5px;border-radius:5px;white-space:nowrap}
-.course-core{display:grid;grid-template-columns:clamp(72px,24vw,108px) minmax(0,1fr);gap:9px;align-items:start}.cover-frame{position:relative;width:100%;aspect-ratio:2/1;background:var(--soft);border-radius:7px;margin-top:2px;overflow:hidden}.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;font-size:10px;color:var(--muted)}.course h3{font-size:15.5px;line-height:1.38;font-weight:850;overflow-wrap:anywhere}.teacher{font-size:12.5px;color:var(--muted);margin-top:3px}.teacher strong{color:var(--ink);font-weight:750}.course-action{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;margin-top:6px}.description{font-size:13.5px;line-height:1.5;color:#40586a;overflow-wrap:anywhere}.register{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:94px;padding:6px 10px;border-radius:9px;background:var(--accent);color:white;font-size:13.5px;font-weight:800;white-space:nowrap}.register:hover{filter:brightness(.94)}.register svg{width:13px;height:13px;flex:none}
-.return{display:none}.course:target .return{display:flex;align-items:center;justify-content:flex-start;min-height:44px;font-size:13px;font-weight:750;color:var(--blue);margin-top:2px}.footer{padding:9px 0 5px;text-align:center;font-size:12px;color:var(--muted)}.footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--blue)}
-.dock{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;box-shadow:0 -2px 12px #263b5010;padding:5px 0 calc(5px + env(safe-area-inset-bottom,0px))}.dock-inner{display:flex;align-items:center;gap:12px}.dock-note{display:none}.line-button{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;min-height:48px;border-radius:12px;font-size:15px;font-weight:800;flex:1}.line-button svg{width:24px;height:24px;flex:none}.line-button:hover{background:#065d36}
-@media(max-width:359px){.wrap{width:calc(100% - 18px)}.course{padding:8px}.course-core{gap:7px;grid-template-columns:72px minmax(0,1fr)}.course h3{font-size:15px}.course-action{gap:6px}.register{min-width:87px;padding:6px 8px;font-size:13px}.description{font-size:13px}.course-date{gap:4px}.course-date time{font-size:14px}.hour{font-size:12px}.brand{font-size:14px}.back{font-size:12px}}
-@media(min-width:700px){.wrap{width:min(calc(100% - 48px),1000px)}.brandbar{padding:8px 0 0}.brand{font-size:18px}.avatar{width:38px;height:38px}.tabs{max-width:430px}.heading{margin:12px 0 8px}.heading h1{font-size:25px}.heading p{font-size:14px}.month{margin:10px 0 20px}.month-head h2{font-size:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.course{padding:13px;display:flex;flex-direction:column}.course-core{grid-template-columns:114px minmax(0,1fr);gap:12px}.course h3{font-size:17px}.teacher,.description{font-size:14px}.course-action{margin-top:auto;padding-top:9px}.register{font-size:14px;min-width:112px}.dock-note{display:block;flex:1;font-size:14px;color:var(--muted)}.line-button{flex:0 0 290px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style>
-<link rel="icon" href="favicon.png"></head>
-<body>
-<a class="skip" href="#main">跳至主要內容</a>
-<header class="brandbar"><div class="wrap brand-row">
-<a class="brand" href="index.html"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="32" height="32">學校學不到的事</a>
-<a class="back" href="index.html">← 回到總課表</a>
-</div></header>
-<nav class="sticky" aria-label="課表頁面"><div class="wrap"><div class="tabs">
-<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg>總課表</a>
-<a href="courses.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M12 6C9 3 5 3 2 5v14c4-2 7-1 10 2 3-3 6-4 10-2V5c-3-2-7-2-10 1Z"/></svg>課程詳情</a>
-</div></div></nav>
-<main class="wrap" id="main">
-<div class="heading"><h1>近期課程詳情</h1><p>5 堂免費講座</p></div>
-<section class="month" aria-labelledby="month-2026-12">
-<div class="month-head"><h2 id="month-2026-12">2026 年 12 月</h2><span>3 堂講座</span></div>
-<div class="cards">
-<article class="course blue" id="course-1222" aria-labelledby="title-1222">
-  <div class="course-date"><time datetime="2026-12-22T19:30:00+08:00">12/22（二）</time><span class="hour">19:30–21:00</span><span class="target-note">已選課程</span><span class="free">免費</span></div>
-  <div class="course-core">
-    <div class="cover-frame"><img class="cover" src="cover-1222.png" alt="動口不動手！打造你的 AI 員工與 AI 秘書（新手限定）｜講座封面" width="1080" height="540" decoding="async"></div>
-    <div><h3 id="title-1222">動口不動手！打造你的 AI 員工與 AI 秘書（新手限定）</h3><p class="teacher">講師：<strong>0.38</strong></p></div>
-  </div>
-  <div class="course-action"><p class="description">新手也能讓 AI 幫你做事、當你的秘書。</p><a class="register" href="https://www.accupass.com/event/2612111434421853109308" target="_blank" rel="noopener noreferrer" aria-label="免費報名：動口不動手！打造你的 AI 員工與 AI 秘書（新手限定）（活動通，新分頁開啟）">免費報名 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
-  <a class="return" href="index.html#schedule-1222">← 回到總課表的這堂課</a>
-</article>
-<article class="course violet" id="course-1228" aria-labelledby="title-1228">
-  <div class="course-date"><time datetime="2026-12-28T19:30:00+08:00">12/28（一）</time><span class="hour">19:30–21:00</span><span class="target-note">已選課程</span><span class="free">免費</span></div>
-  <div class="course-core">
-    <div class="cover-frame"><img class="cover" src="cover-1228.png" alt="從星盤認識人生｜占星新手入門分享｜講座封面" width="1080" height="540" decoding="async"></div>
-    <div><h3 id="title-1228">從星盤認識人生｜占星新手入門分享</h3><p class="teacher">講師：<strong>陳家庭</strong></p></div>
-  </div>
-  <div class="course-action"><p class="description">看懂自己的星盤，認識天賦與人生方向。</p><a class="register" href="https://www.accupass.com/event/2612111711371944518821" target="_blank" rel="noopener noreferrer" aria-label="免費報名：從星盤認識人生｜占星新手入門分享（活動通，新分頁開啟）">免費報名 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
-  <a class="return" href="index.html#schedule-1228">← 回到總課表的這堂課</a>
-</article>
-<article class="course rose" id="course-1229" aria-labelledby="title-1229">
-  <div class="course-date"><time datetime="2026-12-29T19:30:00+08:00">12/29（二）</time><span class="hour">19:30–21:00</span><span class="target-note">已選課程</span><span class="free">免費</span></div>
-  <div class="course-core">
-    <div class="cover-frame"><img class="cover" src="cover-1229.png" alt="個人品牌行銷｜從默默無名到被看見｜講座封面" width="1080" height="540" decoding="async"></div>
-    <div><h3 id="title-1229">個人品牌行銷｜從默默無名到被看見</h3><p class="teacher">講師：<strong>小樂</strong></p></div>
-  </div>
-  <div class="course-action"><p class="description">讓專業被看見、被信任，機會主動找上門。</p><a class="register" href="https://www.accupass.com/event/2612111720026268151010" target="_blank" rel="noopener noreferrer" aria-label="免費報名：個人品牌行銷｜從默默無名到被看見（活動通，新分頁開啟）">免費報名 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
-  <a class="return" href="index.html#schedule-1229">← 回到總課表的這堂課</a>
-</article>
-</div>
-</section>
-<section class="month" aria-labelledby="month-2027-01">
-<div class="month-head"><h2 id="month-2027-01">2027 年 1 月</h2><span>2 堂講座</span></div>
-<div class="cards">
-<article class="course green" id="course-0104" aria-labelledby="title-0104">
-  <div class="course-date"><time datetime="2027-01-04T19:30:00+08:00">01/04（一）</time><span class="hour">19:30–21:00</span><span class="target-note">已選課程</span><span class="free">免費</span></div>
-  <div class="course-core">
-    <div class="cover-frame"><img class="cover" src="cover-0104.png" alt="讓專長變現：從接案開始創造第二收入｜講座封面" width="1080" height="540" decoding="async"></div>
-    <div><h3 id="title-0104">讓專長變現：從接案開始創造第二收入</h3><p class="teacher">講師：<strong>閔之老師</strong></p></div>
-  </div>
-  <div class="course-action"><p class="description">從會一件事，到接到第一案創造第二收入。</p><a class="register" href="https://www.accupass.com/event/2612111727107847303260" target="_blank" rel="noopener noreferrer" aria-label="免費報名：讓專長變現：從接案開始創造第二收入（活動通，新分頁開啟）">免費報名 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
-  <a class="return" href="index.html#schedule-0104">← 回到總課表的這堂課</a>
-</article>
-<article class="course peach" id="course-0111" aria-labelledby="title-0111">
-  <div class="course-date"><time datetime="2027-01-11T19:30:00+08:00">01/11（一）</time><span class="hour">19:30–21:00</span><span class="target-note">已選課程</span><span class="free">免費</span></div>
-  <div class="course-core">
-    <div class="cover-frame"><img class="cover" src="cover-0111.png" alt="2027旺宅開運大揭密｜講座封面" width="1080" height="540" decoding="async"></div>
-    <div><h3 id="title-0111">2027旺宅開運大揭密</h3><p class="teacher">講師：<strong>達特陳</strong></p></div>
-  </div>
-  <div class="course-action"><p class="description">看懂陽宅吉凶，學居家風水佈局與 DIY 調理。</p><a class="register" href="https://www.accupass.com/event/2612111833551055339815" target="_blank" rel="noopener noreferrer" aria-label="免費報名：2027旺宅開運大揭密（活動通，新分頁開啟）">免費報名 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
-  <a class="return" href="index.html#schedule-0111">← 回到總課表的這堂課</a>
-</article>
-</div>
-</section>
-<footer class="footer"><p>學校學不到的事・陪你一起學習與成長</p><p>臺灣時間｜活動資訊以 ACCUPASS 為準</p><a href="index.html">← 回到總課表</a></footer>
-</main>
-<aside class="dock" aria-label="LINE 官方帳號"><div class="wrap dock-inner"><span class="dock-note">掌握最新免費講座與課程資訊</span><a class="line-button" href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="white" d="M16 3C8 3 2 8 2 15c0 6 5 10 12 11l-1 4 7-4c6-1 10-5 10-11C30 8 24 3 16 3Z"/><text x="16" y="18" fill="#087344" font-size="8.5" font-weight="900" font-family="Arial,sans-serif" text-anchor="middle">LINE</text></svg>加入 LINE・掌握最新課表</a></div></aside>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4f8fb"><title>課程詳情｜學校學不到的事</title><style>
+:root{color-scheme:light;--ink:#263b4c;--muted:#526878;--blue:#245e89;--bg:#f4f8fb;--white:#fff;--line:#087842;--edge:#e1e9f0;--header:100px;--bottom:72px;--radius:16px}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(var(--bottom) + 18px + env(safe-area-inset-bottom,0px))}a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{font:inherit}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}a:focus-visible{outline:3px solid #286b9c;outline-offset:2px} .wrap{width:min(100% - 24px,880px);margin-inline:auto}.top{position:sticky;top:0;z-index:20;background:#f4f8fb;box-shadow:0 3px 12px #28435b0b;padding:7px 0 8px}.brand{display:flex;align-items:center;gap:8px;min-height:35px}.avatar{height:32px;width:32px;object-fit:contain;border-radius:9px;background:#dcecf8}.brand strong{font-size:15px;font-weight:850}.brand small{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e6edf3;border-radius:12px;padding:3px;margin-top:6px}.tabs a{display:grid;place-items:center;min-height:44px;border-radius:9px;font-size:14px;font-weight:750;color:#4d6275}.tabs a[aria-current=page]{background:#fff;color:var(--blue);box-shadow:0 1px 5px #234c6611}.page-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px;flex-wrap:wrap}.page-head h1{font-size:21px;line-height:1.3;font-weight:850}.muted{color:var(--muted);font-size:12px}.month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}.month-head h2{font-size:16px;font-weight:850}.month-count{font-size:12px;color:var(--muted)}.free{font-size:11px;font-weight:800;background:#e3f4e9;color:#166246;padding:3px 7px;border-radius:7px;white-space:nowrap;display:inline-block}.blue{--accent:#245e89;--soft:#e2f0fb}.violet{--accent:#644987;--soft:#efeafb}.rose{--accent:#99425b;--soft:#fbe9ee}.green{--accent:#236b55;--soft:#e0f4e9}.peach{--accent:#945127;--soft:#fcece2}.brand-banner{margin:20px auto 12px;max-width:440px;text-align:center}.brand-banner img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#e4f0f9;border-radius:16px}.footer{text-align:center;color:var(--muted);font-size:12px;margin:14px 0}.footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--blue)}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fffffffa;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 18px #28435b12}.bottom .wrap{display:flex;gap:12px;align-items:center;justify-content:center}.line-btn{background:var(--line);color:#fff;display:flex;gap:9px;align-items:center;justify-content:center;min-height:48px;width:100%;border-radius:13px;font-weight:800;font-size:15px}.line-mark{background:white;color:var(--line);font:800 10px/1 system-ui;padding:7px 4px;border-radius:8px}.skip{position:absolute;left:10px;top:-100px;background:white;padding:12px;z-index:50}.skip:focus{top:5px}.target-note{display:none}.empty-note{padding:16px;color:var(--muted)}
+@media(min-width:700px){.wrap{width:min(100% - 48px,880px)}.brand strong{font-size:18px}.brand small{font-size:13px}.top{padding:10px 0}.page-head{margin:17px 0 12px}.page-head h1{font-size:25px}.line-btn{max-width:430px}.brand-banner{max-width:400px}}
+@media(prefers-reduced-motion:no-preference){a{transition:background-color .15s,box-shadow .15s}}@media(hover:hover){.line-btn:hover{background:#086638}.tabs a:hover{background:#f8fbfd}}
+
+.details-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 5px}.details-head h1{font-size:20px;font-weight:850}.back{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:12px;font-weight:750;white-space:nowrap}.details-group{margin-bottom:12px}.details-group .month-head{margin:0 0 5px}.details-group .month-head h2{font-size:14px;color:#4c647a}.card-stack{display:grid;gap:8px}.card{background:white;border:1px solid var(--edge);border-radius:14px;padding:9px 10px 10px;min-width:0;position:relative;box-shadow:0 2px 8px #28435b08}.card:target{outline:2px solid #286b9c;outline-offset:1px;background:#fafdff}.card:target .target-note{display:inline-block;background:#e0eefb;color:#245e89;font-size:10px;font-weight:800;border-radius:5px;padding:2px 5px}.card-top{display:flex;align-items:center;gap:6px;min-height:22px;margin-bottom:7px;flex-wrap:wrap}.date{color:var(--accent);font-weight:850;font-size:15px;white-space:nowrap;line-height:1.25}.time{color:var(--muted);font-size:12px;white-space:nowrap;font-weight:650}.card-top .free{margin-left:auto}.card-body{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:start}.card-side{display:grid;gap:5px}.cover{position:relative;isolation:isolate;overflow:hidden;background:var(--soft);aspect-ratio:4/3;border-radius:9px;display:grid;place-items:center}.placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:4px;text-align:center;color:var(--accent);font-size:12px;font-weight:850;line-height:1.15}.placeholder img{height:43px;width:50px;object-fit:contain}.placeholder span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--soft);z-index:1;opacity:0}.cover-image.ready{opacity:1}.cover-image[hidden]{display:none}.register{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:8px;background:var(--accent);color:white;font-size:12px;font-weight:850;line-height:1.2;padding:4px}.register:hover{filter:brightness(.9)}.register.unavailable{background:#e9eef2;color:#526878}.card-title{font-size:16px;line-height:1.36;font-weight:850;overflow-wrap:anywhere}.teacher{font-size:12px;line-height:1.4;color:var(--muted);margin-top:4px}.description{font-size:13px;line-height:1.45;margin-top:5px;color:#405769;overflow-wrap:anywhere}.return-row{display:flex;justify-content:flex-end;margin-top:4px}.return-row a{font-size:12px;color:var(--blue);min-height:44px;display:inline-flex;align-items:center;font-weight:750}
+@media(max-width:350px){.wrap{width:calc(100% - 16px)}.card{padding:8px}.card-body{grid-template-columns:89px minmax(0,1fr);gap:8px}.card-title{font-size:15px}.description{font-size:12px}.time{font-size:11px}.card-top{gap:4px}.placeholder img{height:35px}.register{font-size:11px}}
+@media(min-width:700px){.card-body{grid-template-columns:148px minmax(0,1fr);gap:16px}.cover{aspect-ratio:2/1}.card{padding:13px 16px}.card-title{font-size:19px}.description{font-size:15px}.teacher{font-size:13px}.register{font-size:14px}.card-top{margin-bottom:8px}.details-head h1{font-size:25px}.placeholder img{height:45px}}
+</style><link rel="icon" href="favicon.png"><meta property="og:image" content="https://0point38.github.io/school-schedule/og-share.png"></head>
+<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="課表分頁"><a href="index.html?v=3" >總課表</a><a href="courses.html?v=3" aria-current="page">課程詳情</a></nav></div></header>
+<main class="wrap" id="main"><div class="details-head"><h1>近期課程詳情</h1><a class="back" id="back-link" href="index.html?v=3">‹ 回到總課表</a></div><div id="course-list"></div><div class="return-row"><a href="index.html?v=3">‹ 回到總課表</a></div><noscript><p class="empty-note">請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript><div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div><footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>活動資訊及報名規則以活動通頁面為準。</p><a href="index.html?v=3">回到總課表</a></footer></main>
+<aside class="bottom" aria-label="LINE 官方帳號"><div class="wrap"><a class="line-btn" href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer"><span class="line-mark" aria-hidden="true">LINE</span>加入 LINE・掌握最新課表</a></div></aside>
+<script>
+// 課程資料維護區：兩份 HTML 內的 COURSES 請保持一致。
+// 新增項目可只填 date（YYYY-MM-DD）、title、time；建議另填唯一 id、short（4字內）。
+// cover 留空或省略時，詳情頁會自動使用小黑貓主題預設圖；url 留空顯示報名即將開放。
+// free 預設 true；theme 可用 blue / violet / rose / green / peach。
+const COURSES = [
+  {
+    "id": "course-1222",
+    "date": "2026-12-22",
+    "short": "AI 秘書",
+    "title": "動口不動手！打造你的 AI 員工與 AI 秘書（新手限定）",
+    "teacher": "0.38",
+    "cover": "cover-1222.png",
+    "description": "新手也能讓 AI 幫你做事、當你的秘書。",
+    "url": "https://www.accupass.com/event/2612111434421853109308",
+    "theme": "blue",
+    "time": "19:30–21:00",
+    "free": true
+  },
+  {
+    "id": "course-1228",
+    "date": "2026-12-28",
+    "short": "星盤人生",
+    "title": "從星盤認識人生｜占星新手入門分享",
+    "teacher": "陳家庭",
+    "cover": "cover-1228.png",
+    "description": "看懂自己的星盤，認識天賦與人生方向。",
+    "url": "https://www.accupass.com/event/2612111711371944518821",
+    "theme": "violet",
+    "time": "19:30–21:00",
+    "free": true
+  },
+  {
+    "id": "course-1229",
+    "date": "2026-12-29",
+    "short": "個人品牌",
+    "title": "個人品牌行銷｜從默默無名到被看見",
+    "teacher": "小樂",
+    "cover": "cover-1229.png",
+    "description": "讓專業被看見、被信任，機會主動找上門。",
+    "url": "https://www.accupass.com/event/2612111720026268151010",
+    "theme": "rose",
+    "time": "19:30–21:00",
+    "free": true
+  },
+  {
+    "id": "course-0104",
+    "date": "2027-01-04",
+    "short": "專長變現",
+    "title": "讓專長變現：從接案開始創造第二收入",
+    "teacher": "閔之老師",
+    "cover": "cover-0104.png",
+    "description": "從會一件事，到接到第一案創造第二收入。",
+    "url": "https://www.accupass.com/event/2612111727107847303260",
+    "theme": "green",
+    "time": "19:30–21:00",
+    "free": true
+  },
+  {
+    "id": "course-0111",
+    "date": "2027-01-11",
+    "short": "旺宅開運",
+    "title": "2027旺宅開運大揭密",
+    "teacher": "達特陳",
+    "cover": "cover-0111.png",
+    "description": "看懂陽宅吉凶，學居家風水佈局與 DIY 調理。",
+    "url": "https://www.accupass.com/event/2612111833551055339815",
+    "theme": "peach",
+    "time": "19:30–21:00",
+    "free": true
+  }
+];
+
+const $=(s,r=document)=>r.querySelector(s);
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+const days=['日','一','二','三','四','五','六'];
+function dateOf(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12);}
+function dateLabel(c){const d=dateOf(c.date);return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}（${days[d.getDay()]}）`;}
+function theme(c){return ['blue','violet','rose','green','peach'].includes(c.theme)?c.theme:'blue';}
+function short(c){return c.short||Array.from(c.title).slice(0,4).join('');}
+function link(href,cls,txt){const a=el('a',cls,txt);a.href=href;return a;}
+function groups(){const m=new Map([['2026-12',[]],['2027-01',[]]]);for(const c of [...COURSES].sort((a,b)=>a.date.localeCompare(b.date))){const k=c.date.slice(0,7);if(!m.has(k))m.set(k,[]);m.get(k).push(c);}return [...m].sort((a,b)=>a[0].localeCompare(b[0]));}
+function monthHead(key,cs){const [y,m]=key.split('-').map(Number);const h=el('div','month-head');h.append(el('h2','',`${y} 年 ${m} 月`),el('span','month-count',`${cs.length} 堂`));return h;}
+function addFree(c,parent){if(c.free!==false)parent.append(el('span','free','免費'));}
+function safeId(c){return c.id||'course-'+c.date.replaceAll('-','');}
+function fallbackImage(img){img.addEventListener('error',()=>{img.hidden=true;});}
+function adjustHeader(){document.documentElement.style.setProperty('--header',`${$('.top').offsetHeight}px`);}
+window.addEventListener('resize',adjustHeader);adjustHeader();
+
+for(const [key,cs] of groups()){
+ if(!cs.length)continue;const section=el('section','details-group');section.append(monthHead(key,cs));const stack=el('div','card-stack');
+ for(const c of cs){const card=el('article','card '+theme(c));card.id=safeId(c);card.setAttribute('aria-labelledby',safeId(c)+'-title');
+ const top=el('div','card-top');top.append(el('span','date',dateLabel(c)),el('span','time',c.time||'時間待公布'));addFree(c,top);top.append(el('span','target-note','已選課程'));
+ const body=el('div','card-body');const side=el('div','card-side');const cover=el('div','cover');const fallback=el('div','placeholder');const cat=el('img');cat.alt='';cat.src='mascot.png';fallbackImage(cat);fallback.append(cat,el('span','',short(c)));cover.append(fallback);
+ if(c.cover){const img=el('img','cover-image');img.alt=c.title+' 講座封面';img.addEventListener('load',()=>{img.classList.add('ready');fallback.setAttribute('aria-hidden','true');});img.addEventListener('error',()=>{img.hidden=true;});cover.append(img);img.src=c.cover;}
+ side.append(cover);if(c.url){const a=link(c.url,'register',c.free===false?'前往報名 ↗':'免費報名 ↗');a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','報名 '+c.title+'（新分頁）');side.append(a);}else{side.append(el('span','register unavailable','報名即將開放'));}
+ const info=el('div','card-info');const title=el('h3','card-title',c.title);title.id=safeId(c)+'-title';info.append(title,el('p','teacher',c.teacher?'講師：'+c.teacher:'講師待公布'));if(c.description)info.append(el('p','description',c.description));body.append(side,info);card.append(top,body);stack.append(card);
+ }section.append(stack);$('#course-list').append(section);
+}
+function syncReturn(){const id=location.hash.slice(1);const target=document.getElementById(id);$('#back-link').href='index.html?v=3'+(target?'#'+id:'');}
+window.addEventListener('hashchange',syncReturn);syncReturn();
+
+function locateHash(){if(!location.hash)return;const target=document.getElementById(location.hash.slice(1));if(target){adjustHeader();target.scrollIntoView({block:'start'});}}
+requestAnimationFrame(()=>requestAnimationFrame(locateHash));
+window.addEventListener('hashchange',locateHash);
+
+</script></body></html>
