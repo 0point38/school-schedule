@@ -15,16 +15,138 @@
 .list-item.is-past{border-color:#d5d9dd}.list-item.is-past .list-right,.list-item.is-past .list-title{color:#505961}
 .ended{font-size:10px;font-weight:800;background:#d8dde1;color:#424b54;padding:3px 5px;border-radius:6px;white-space:nowrap}.day-link .ended{font-size:9px;padding:1px 2px;margin-top:2px;background:transparent}
 @media(max-width:350px){.brand small{display:none}.list-item{gap:4px}}
+.paid{font-size:10px;font-weight:800;background:#fcece2;color:#945127;padding:3px 5px;border-radius:6px;white-space:nowrap}
 </style><link rel="icon" href="favicon.png"></head>
-<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="課表分頁"><a href="index.html?v=8" aria-current="page">總課表</a><a href="courses.html?v=8">課程詳情</a><a href="archive.html?v=8">過去開課</a></nav></div></header>
-<main class="wrap" id="main"><div class="page-head"><h1>近期課表</h1><span class="muted">點選課程色塊看詳情</span></div><div id="calendars" class="calendars" aria-label="月份月曆"></div><p class="calendar-note">彩色：近期課程　灰色：已結束。時間皆為臺灣時間。</p><section class="list-section" aria-label="課程清單"><h2>課程快速清單</h2><div id="schedule-list"></div></section><noscript><p class="empty-note">請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript><div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div><footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>活動資訊及報名規則以活動通頁面為準。</p></footer></main>
+<body><a class="skip" href="#main">跳到主要內容</a><header class="top"><div class="wrap"><div class="brand"><img class="avatar" src="mascot.png" alt="小黑貓貓" width="32" height="32" onerror="this.hidden=true"><strong>學校學不到的事</strong><small>陪你一起學習與成長</small></div><nav class="tabs" aria-label="課表分頁"><a href="index.html?v=9" aria-current="page">總課表</a><a href="courses.html?v=9">課程詳情</a><a href="archive.html?v=9">過去開課</a></nav></div></header>
+<main class="wrap" id="main"><div class="page-head"><h1>近期課表</h1><span class="muted">點選課程色塊看詳情</span></div><div id="calendars" class="calendars" aria-label="月份月曆"></div><p class="calendar-note">彩色：近期課程　灰色：已結束。時間皆為臺灣時間。</p><section class="list-section" aria-label="課程清單"><h2>課程快速清單</h2><div id="schedule-list"></div></section><noscript><p class="empty-note">請開啟瀏覽器 JavaScript 以顯示課程。</p></noscript><div class="brand-banner"><img src="banner.png" alt="學校學不到的事，陪你一起學習與成長" width="1600" height="900" loading="lazy" onerror="this.parentElement.hidden=true"></div><footer class="footer"><p>學校學不到的事 · 一起學習，一起成長</p><p>課程資訊以主辦方公告為準。</p></footer></main>
 <aside class="bottom" aria-label="LINE 官方帳號"><div class="wrap"><a class="line-btn" href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer"><span class="line-mark" aria-hidden="true">LINE</span>加入 LINE・掌握最新課表</a></div></aside>
 <script>
 // 課程資料維護區：三份 HTML 的 COURSES 陣列請保持一致。
 // 新增課程：id 唯一、date 為 YYYY-MM-DD、time 為 HH:mm–HH:mm（臺灣時間）。
-// cover 留空即使用預設封面；url 留空顯示尚未開放報名。free 預設 true。
+// cover 留空即使用預設封面；url 留空時課程資訊不可點；meet 為上課網址。free 預設 true，收費時填 free:false 與 fee。
 // cardTitle 為小卡短標題，title 為完整名稱；short 為月曆與預設封面簡稱。
 const COURSES = [
+  {
+    "id": "course-1207",
+    "date": "2026-12-07",
+    "short": "理解生命",
+    "title": "當我們願意理解，生命就有了不一樣的可能",
+    "teacher": "采瑩老師",
+    "cover": "",
+    "description": "從理解自己與他人的角度，探索生命的不同可能。",
+    "url": "",
+    "theme": "violet",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "理解與生命",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-1210",
+    "date": "2026-12-10",
+    "short": "耳穴營養",
+    "title": "耳穴×營養，守護心血管健康",
+    "teacher": "小葵",
+    "cover": "",
+    "description": "認識耳穴與營養在日常心血管健康照護中的相關概念。",
+    "url": "",
+    "theme": "green",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "耳穴與營養",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-1214",
+    "date": "2026-12-14",
+    "short": "講師交流",
+    "title": "講師交流小聚",
+    "teacher": "講師未定",
+    "cover": "",
+    "description": "交流授課想法與經驗，認識不同領域的講師夥伴。",
+    "url": "",
+    "theme": "blue",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "講師交流小聚",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-1215",
+    "date": "2026-12-15",
+    "short": "房產解密",
+    "title": "看屋×驗屋×裝修避雷 房產大解密#37",
+    "teacher": "0.38、廣澤",
+    "cover": "",
+    "description": "一起討論看屋、驗屋與裝修時值得留意的重點。",
+    "url": "",
+    "theme": "peach",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "房產大解密#37",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-1216",
+    "date": "2026-12-16",
+    "short": "親密溝通",
+    "title": "為什麼越親近的人，反而越難溝通",
+    "teacher": "及凡",
+    "cover": "",
+    "description": "探索親密關係中的溝通難題與彼此理解的方式。",
+    "url": "",
+    "theme": "rose",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "親密關係溝通",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-1217",
+    "date": "2026-12-17",
+    "short": "房產直播",
+    "title": "房產直播(Hahow)",
+    "teacher": "0.38",
+    "cover": "",
+    "description": "透過房產直播交流買房相關觀念與疑問。",
+    "url": "",
+    "theme": "blue",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "房產直播(Hahow)",
+    "meet": "https://meet.google.com/dvx-xcpr-inm"
+  },
+  {
+    "id": "course-1218",
+    "date": "2026-12-18",
+    "short": "破框思考",
+    "title": "破框思考的藝術",
+    "teacher": "家琳",
+    "cover": "",
+    "description": "探索不同的思考角度，認識打破慣性思維的方法。",
+    "url": "",
+    "theme": "violet",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "破框思考的藝術",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-1221",
+    "date": "2026-12-21",
+    "short": "講師小聚",
+    "title": "十二月講師交流小聚",
+    "teacher": "0.38",
+    "cover": "",
+    "description": "與講師夥伴交流教學、專業與合作想法。",
+    "url": "",
+    "theme": "green",
+    "time": "18:30–21:30",
+    "free": false,
+    "cardTitle": "十二月講師小聚",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb",
+    "fee": 200
+  },
   {
     "id": "course-1222",
     "date": "2026-12-22",
@@ -37,7 +159,8 @@ const COURSES = [
     "theme": "blue",
     "time": "19:30–21:00",
     "free": true,
-    "cardTitle": "AI員工與秘書"
+    "cardTitle": "AI員工與秘書",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
   },
   {
     "id": "course-1228",
@@ -51,7 +174,8 @@ const COURSES = [
     "theme": "violet",
     "time": "19:30–21:00",
     "free": true,
-    "cardTitle": "占星新手入門"
+    "cardTitle": "占星新手入門",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
   },
   {
     "id": "course-1229",
@@ -65,7 +189,23 @@ const COURSES = [
     "theme": "rose",
     "time": "19:30–21:00",
     "free": true,
-    "cardTitle": "個人品牌行銷"
+    "cardTitle": "個人品牌行銷",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-1230",
+    "date": "2026-12-30",
+    "short": "職涯探索",
+    "title": "職涯探索",
+    "teacher": "Carrie",
+    "cover": "",
+    "description": "一起探索職涯方向與個人工作選擇。",
+    "url": "",
+    "theme": "green",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "職涯探索",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
   },
   {
     "id": "course-0104",
@@ -79,7 +219,53 @@ const COURSES = [
     "theme": "green",
     "time": "19:30–21:00",
     "free": true,
-    "cardTitle": "接案創造第二收入"
+    "cardTitle": "接案創造第二收入",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0105",
+    "date": "2027-01-05",
+    "short": "AI 目標",
+    "title": "AI輔助目標設定",
+    "teacher": "梅爾",
+    "cover": "",
+    "description": "認識如何運用 AI 協助整理與設定個人目標。",
+    "url": "",
+    "theme": "blue",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "AI輔助目標設定",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0106",
+    "date": "2027-01-06",
+    "short": "職涯探索",
+    "title": "職涯探索",
+    "teacher": "霏霏",
+    "cover": "",
+    "description": "從個人興趣與工作經驗出發，探索職涯方向。",
+    "url": "",
+    "theme": "green",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "職涯探索",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0107",
+    "date": "2027-01-07",
+    "short": "貓咪行為",
+    "title": "貓行為分享",
+    "teacher": "Murphy",
+    "cover": "",
+    "description": "認識貓咪常見行為及與貓咪相處的觀察重點。",
+    "url": "",
+    "theme": "peach",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "貓行為分享",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
   },
   {
     "id": "course-0111",
@@ -93,7 +279,143 @@ const COURSES = [
     "theme": "peach",
     "time": "19:30–21:00",
     "free": true,
-    "cardTitle": "旺宅開運大揭密"
+    "cardTitle": "旺宅開運大揭密",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0112",
+    "date": "2027-01-12",
+    "short": "房產解密",
+    "title": "看屋×驗屋×裝修避雷 房產大解密#38",
+    "teacher": "0.38、廣澤",
+    "cover": "",
+    "description": "一起討論看屋、驗屋與裝修過程中的常見問題。",
+    "url": "",
+    "theme": "peach",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "房產大解密#38",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0113",
+    "date": "2027-01-13",
+    "short": "停止內耗",
+    "title": "停止內耗分享",
+    "teacher": "Anna",
+    "cover": "",
+    "description": "探索日常內耗的情境與理解自身想法的方式。",
+    "url": "",
+    "theme": "violet",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "停止內耗分享",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0114",
+    "date": "2027-01-14",
+    "short": "嬰兒世界",
+    "title": "小嬰兒大世界",
+    "teacher": "莎莎老師",
+    "cover": "",
+    "description": "一起認識小嬰兒的生活、需求與成長觀察。",
+    "url": "",
+    "theme": "rose",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "小嬰兒大世界",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0115",
+    "date": "2027-01-15",
+    "short": "精油牌卡",
+    "title": "精油洞悉牌卡",
+    "teacher": "夢夢",
+    "cover": "",
+    "description": "認識精油與牌卡的主題及自我探索應用。",
+    "url": "",
+    "theme": "green",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "精油洞悉牌卡",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0119",
+    "date": "2027-01-19",
+    "short": "辯論表達",
+    "title": "辯論表達力",
+    "teacher": "關大師",
+    "cover": "",
+    "description": "探索觀點整理、論述與清楚表達的基本概念。",
+    "url": "",
+    "theme": "blue",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "辯論表達力",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0120",
+    "date": "2027-01-20",
+    "short": "NLP 催眠",
+    "title": "NLP&催眠",
+    "teacher": "JUDY",
+    "cover": "",
+    "description": "認識 NLP 與催眠的基本概念及相關討論。",
+    "url": "",
+    "theme": "violet",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "NLP&催眠",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0122",
+    "date": "2027-01-22",
+    "short": "人類圖",
+    "title": "從人類圖探索內在",
+    "teacher": "Daisy",
+    "cover": "",
+    "description": "以人類圖為主題，探索自我認識的不同角度。",
+    "url": "",
+    "theme": "rose",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "從人類圖探索內在",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0125",
+    "date": "2027-01-25",
+    "short": "吸引顯化",
+    "title": "吸引顯化遇到對的人",
+    "teacher": "Tarta",
+    "cover": "",
+    "description": "以吸引顯化為主題，討論關係期待與自我探索。",
+    "url": "",
+    "theme": "rose",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "吸引顯化遇到對的人",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
+  },
+  {
+    "id": "course-0128",
+    "date": "2027-01-28",
+    "short": "新竹房產",
+    "title": "新竹房產分享",
+    "teacher": "小帆",
+    "cover": "",
+    "description": "交流新竹房產相關資訊與看房時值得思考的問題。",
+    "url": "",
+    "theme": "peach",
+    "time": "19:30–21:00",
+    "free": true,
+    "cardTitle": "新竹房產分享",
+    "meet": "https://meet.google.com/ctk-bmjk-rfb"
   }
 ];
 const $=(s,r=document)=>r.querySelector(s);
@@ -103,11 +425,12 @@ function dateOf(s){return new Date(s+'T12:00:00+08:00');}
 function dateLabel(c){const d=new Date(c.date+'T00:00:00Z');return `${c.date.slice(5).replace('-','/')}（${days[d.getUTCDay()]}）`;}
 function safeId(c){return c.id||'course-'+c.date.replaceAll('-','');}
 function theme(c){return ['blue','violet','rose','green','peach'].includes(c.theme)?c.theme:'blue';}
+function feeLabel(c){return c.free!==false?'免費':(c.fee!=null?'收費'+c.fee:'收費');}
 function short(c){return c.short||Array.from(c.title).slice(0,4).join('');}
 function link(href,cls,txt){const a=el('a',cls,txt);a.href=href;return a;}
 function endAt(c){const range=(c.time||'').match(/^\s*(\d{2}:\d{2})\s*[–—~～-]\s*(\d{2}:\d{2})\s*$/);if(!range)return Infinity;const start=Date.parse(c.date+'T'+range[1]+':00+08:00');let end=Date.parse(c.date+'T'+range[2]+':00+08:00');if(!Number.isFinite(start)||!Number.isFinite(end))return Infinity;if(end<start)end+=86400000;return end;}
 function past(c,now=Date.now()){return now>=endAt(c);}
-function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=8#'+safeId(c);}
+function courseHref(c,now=Date.now()){return (past(c,now)?'archive.html':'courses.html')+'?v=9#'+safeId(c);}
 const sorted=[...COURSES].sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
 function adjustHeader(){document.documentElement.style.setProperty('--header',`${$('.top').offsetHeight}px`);}
 window.addEventListener('resize',adjustHeader);adjustHeader();
@@ -132,7 +455,7 @@ for(const [key,cs] of groups()){
  for(let i=0;i<(7-(first+count)%7)%7;i++){const n=el('div','day empty');n.setAttribute('aria-hidden','true');grid.append(n);}
  section.append(grid);$('#calendars').append(section);
  const list=el('section','month-list');list.append(monthHead(key,cs));const stack=el('div','list-stack');
- for(const c of cs){const ended=past(c,now);const a=link(courseHref(c,now),'list-item '+theme(c)+(ended?' is-past':''));a.id=safeId(c);const d=el('div','');d.append(el('div','list-date',dateLabel(c)),el('div','list-time',c.time||'時間待公布'));const t=el('div','');t.append(el('div','list-title',c.title),el('div','list-teacher',c.teacher?'講師：'+c.teacher:'講師待公布'));const r=el('div','list-right');if(ended)r.append(el('span','ended','已結束'));else if(c.free!==false)r.append(el('span','free','免費'));const arrow=el('span','chev','›');arrow.setAttribute('aria-hidden','true');r.append(arrow);a.append(d,t,r);stack.append(a);}
+ for(const c of cs){const ended=past(c,now);const a=link(courseHref(c,now),'list-item '+theme(c)+(ended?' is-past':''));a.id=safeId(c);const d=el('div','');d.append(el('div','list-date',dateLabel(c)),el('div','list-time',c.time||'時間待公布'));const t=el('div','');t.append(el('div','list-title',c.title),el('div','list-teacher',c.teacher==='講師未定'?'講師未定':(c.teacher?'講師：'+c.teacher:'講師待公布')));const r=el('div','list-right');if(ended){r.append(el('span','ended','已結束'));if(c.free===false)r.append(el('span','ended',feeLabel(c)));}else r.append(el('span',c.free!==false?'free':'paid',feeLabel(c)));const arrow=el('span','chev','›');arrow.setAttribute('aria-hidden','true');r.append(arrow);a.append(d,t,r);stack.append(a);}
  if(!cs.length)stack.append(el('p','empty-note','課程陸續公布中。'));list.append(stack);$('#schedule-list').append(list);
 }}
 function locateHash(){const target=document.getElementById(location.hash.slice(1));if(target){adjustHeader();target.scrollIntoView({block:'start'});}}
