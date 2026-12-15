@@ -218,6 +218,41 @@ p + p{margin-top:12px}
 .teacher-philosophy .teaching-note{font-size:.9rem;margin-top:12px}
 @media(min-width:760px){.teacher-credibility{grid-template-columns:1.12fr .88fr;gap:22px}.credential-panel{padding:26px}}
 
+
+/* V5: trust, practical value and mobile reading */
+.hero-result{font-size:clamp(1.16rem,3.4vw,1.5rem);line-height:1.48;font-weight:850;color:var(--blue-dark);margin-top:12px;letter-spacing:-.015em}
+.hero-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:15px}
+.hero-proof>div{min-width:0;padding:9px 3px;border-radius:12px;text-align:center;background:var(--blue-soft)}
+.hero-proof strong{display:block;color:var(--blue-dark);font-size:clamp(1.3rem,4.2vw,1.85rem);font-weight:850;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero-proof strong span{display:inline;color:inherit;font-size:.7em;margin-left:1px}
+.hero-proof small{display:block;margin-top:5px;font-size:.77rem;line-height:1.35;color:var(--ink);font-weight:700}
+.smallclass-section{padding-top:12px}
+.smallclass-panel{display:grid;gap:18px;padding:23px;border-radius:26px;background:#eaf4ff;align-items:center}
+.class-size{display:flex;gap:8px;align-items:baseline;color:var(--blue-dark)}
+.class-size strong{font-size:3.6rem;font-weight:860;line-height:1;letter-spacing:-.05em}
+.class-size span{font-size:1.04rem;font-weight:800}
+.smallclass-copy p{margin-top:10px;color:#36516f}
+.teacher-layout,.teacher-profile{display:grid;gap:16px;min-width:0;align-items:start}
+.teacher-photo{background:#edf5ff;box-shadow:var(--shadow)}
+.teacher-photo img{width:100%;height:auto;object-fit:contain}
+.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+.proof-grid>div{min-width:0;background:#edf5ff;border-radius:15px;padding:12px 10px}
+.proof-grid dd{font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:850;line-height:1.2;color:var(--blue-dark);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.proof-grid dt{font-size:.86rem;font-weight:700;color:#3d5777;line-height:1.45;margin-top:5px}
+.credential-panel .proof-description{margin-top:13px;font-size:.92rem}
+.credential-panel .proof-source{font-size:.79rem;line-height:1.55;margin-top:12px;color:#58708e}
+.education-list{padding-left:1.15em;margin-top:13px;font-size:.94rem;color:var(--ink)}
+.education-list li+li{margin-top:5px}
+.teacher-credibility{margin-top:16px}
+.price-promise{font-size:1.15rem;margin:13px 0 10px;line-height:1.5;color:#fff}
+.price-includes{padding-left:1.25em;margin:14px 0;color:#e2efff;font-size:.91rem;line-height:1.6}
+.price-includes li+li{margin-top:6px}
+.enroll-grid .warn-panel{grid-column:1/-1;order:0}
+@media(min-width:760px){.smallclass-panel{grid-template-columns:180px minmax(0,1fr);gap:30px;padding:30px}.class-size{flex-direction:column;align-items:center;gap:9px}.class-size strong{font-size:5rem}.teacher-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.teacher-photo{position:sticky;top:24px}.teacher-credibility{margin-top:22px}.hero-proof{gap:10px}}
+@media(max-width:759px){.hero-grid{gap:10px}.hero-cover{border-radius:20px}.hero-card{padding:15px 14px;border-radius:22px}.hero-card .eyebrow{margin-bottom:7px;padding:4px 9px;font-size:.77rem}.hero h1{font-size:clamp(1.65rem,6.2vw,2.2rem);line-height:1.25}.hero-result{margin-top:9px}.hero-copy{font-size:.96rem;margin-top:8px;line-height:1.5}.hero-meta{gap:5px;margin-top:10px}.hero-meta .tag{padding:3px 8px;font-size:.78rem}.hero-proof{margin-top:10px}.hero-card .note-box{margin-top:12px;padding:12px 13px;border-radius:14px}.hero-card .note-box strong{font-size:.96rem}.hero-card .note-box p{font-size:.87rem;line-height:1.5}.hero-actions{margin-top:12px;gap:8px}.hero-actions .btn{font-size:.91rem;min-height:48px;padding:10px}.teacher-layout .credential-panel{padding:17px}.teacher-photo{border-radius:20px}.smallclass-panel{padding:20px}.class-size strong{font-size:3.1rem}.smallclass-section{padding-top:4px}.enroll-grid .warn-panel{order:0}}
+@media(max-width:350px){.hero-proof small{font-size:.72rem}.hero-card{padding:13px 11px}.proof-grid>div{padding:10px 8px}.proof-grid dt{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -225,7 +260,7 @@ p + p{margin-top:12px}
 <header class="site-header">
   <nav class="wrap nav" aria-label="網站導覽">
     <a class="brand" href="index.html">
-      <img class="brand-mark" src="mascot.png" data-local-src="mascot.png" alt="小黑貓助教" width="267" height="286">
+      <img class="brand-mark" src="mascot.png" alt="小黑貓助教" width="267" height="286">
       <span>學校學不到的事<br>0.38</span>
     </a>
     <a class="back" href="index.html">‹ 回課表</a>
@@ -236,8 +271,8 @@ p + p{margin-top:12px}
     <div class="wrap hero-grid">
       <div class="hero-card">
         <span class="eyebrow">新竹實體課程｜10人小班</span>
-        <h1>AI 買房助理<span>初階班</span></h1>
-        <p class="hero-copy">想買房，卻不知道從哪開始？不知道自己買得起多少？怕買貴、怕踩雷？</p>
+        <h1>AI 買房助理<span>｜初階班</span></h1>
+        <p class="hero-result">不必先成為房產專家，也能開始做出自己的買房判斷。</p>
         <p class="hero-copy"><strong>教你用 ChatGPT 當買房助理，一步步搞懂買房，不再瞎猜。</strong></p>
         <div class="hero-meta">
           <span class="tag">1/27(三) 19:00–21:00</span>
@@ -245,17 +280,22 @@ p + p{margin-top:12px}
           <span class="tag">1,600元（原價2,000元）</span>
           <span class="tag">講師 0.38</span>
         </div>
-        <div class="hero-actions">
-          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc12ukrvqod3iIyHaIs9PMohGdCnZ0_LdhvG_7dmyRkyqs-xQ/viewform">立即報名</a>
-          <a class="btn secondary" href="#curriculum">看課程內容</a>
+        <div class="hero-proof" aria-label="0.38 過往房產實務與教學成果">
+          <div><strong>12<span>年</span></strong><small>房產實務</small></div>
+          <div><strong>300<span>位</span></strong><small>房產諮詢案例</small></div>
+          <div><strong>100<span>位</span></strong><small>協助成功買房</small></div>
         </div>
         <aside class="note-box" aria-label="必要條件提醒">
           <strong>上課前必須準備兩樣東西</strong>
           <p><span class="em">自備筆電 ＋ 已訂閱 ChatGPT Plus（約690元／月）</span><br>沒有訂閱無法實作，請務必在上課前完成訂閱。</p>
         </aside>
+        <div class="hero-actions">
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc12ukrvqod3iIyHaIs9PMohGdCnZ0_LdhvG_7dmyRkyqs-xQ/viewform">立即報名</a>
+          <a class="btn secondary" href="#curriculum">看課程內容</a>
+        </div>
       </div>
       <figure class="hero-cover">
-        <img src="cover-0127.jpg" data-local-src="cover-0127.png" alt="AI 買房助理初階班課程海報，小黑貓助教與正在看房的學員" width="1672" height="941" fetchpriority="high">
+        <img src="cover-0127.jpg" alt="AI 買房助理初階班課程海報，小黑貓助教與正在看房的學員" width="1672" height="941" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -391,50 +431,71 @@ p + p{margin-top:12px}
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="teacher-title">
-    <div class="wrap teacher">
-      <div class="teacher-card">
-        <div class="section-head" style="margin-bottom:14px">
-          <span class="eyebrow">講師介紹</span>
-          <h2 id="teacher-title">0.38</h2>
-        </div>
-        <div class="teacher-top">
-          <img class="teacher-mini" src="mascot.png" data-local-src="mascot.png" alt="小黑貓助教圖示" width="267" height="286">
-          <div>
-            <h3>專長房產與 AI 教學</h3>
-            <p class="helper">創建學校學不到的事公益社團與知識學習平台。</p>
+  <section class="section smallclass-section" aria-labelledby="smallclass-title">
+    <div class="wrap smallclass-panel">
+      <div class="class-size" aria-hidden="true"><strong>10</strong><span>人實體小班</span></div>
+      <div class="smallclass-copy">
+        <span class="eyebrow">現場實作 · 當面交流</span>
+        <h2 id="smallclass-title">為什麼只開 10 人？</h2>
+        <p>因為這不是坐著聽完就離開的講座，而是要打開筆電、跟著老師親自操作的實作課。</p>
+        <p>小班設計讓老師有更多機會了解大家的操作狀況，遇到不懂的地方可以當面詢問，練習把 AI 用在自己的買房問題上。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="teacher" aria-labelledby="teacher-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">講師介紹</span>
+        <h2 id="teacher-title">0.38｜房產 × AI 教學講師</h2>
+        <p>12 年房產實務，把買房經驗整理成新手也能用的方法。</p>
+      </div>
+      <div class="teacher-layout">
+        <figure class="teacher-photo media"><img src="teacher-038-intro.jpg" alt="0.38 講師真人照片與房產實務、教學資歷介紹" width="1477" height="1024" loading="lazy" decoding="async"></figure>
+        <div class="teacher-profile">
+          <div class="credential-panel">
+            <h3>房產實務與教學經驗</h3>
+            <dl class="proof-grid">
+              <div><dd>12 年</dd><dt>房產實務</dt></div>
+              <div><dd>500 場</dd><dt>房產講座與教學</dt></div>
+              <div><dd>300 位</dd><dt>實際房產諮詢案例</dt></div>
+              <div><dd>100 位</dd><dt>協助學員成功買房</dt></div>
+            </dl>
+            <p class="proof-description">長期投入首購與自住購屋教學，從房貸、選屋、行情、談價到合約，協助新手建立自己的判斷依據。</p>
+          </div>
+          <div class="credential-panel education-panel">
+            <h3>教育與知識傳承</h3>
+            <dl class="proof-grid education-grid">
+              <div><dd>5,000+</dd><dt>位累積學員</dt></div>
+              <div><dd>900 位</dd><dt>Hahow 課程學員<br>平均 5 星好評</dt></div>
+            </dl>
+            <ul class="education-list">
+              <li>「學校學不到的事」公益社團與知識學習平台創辦人</li>
+              <li>《無殼蝸牛必備購屋全書》作者</li>
+            </ul>
+            <p class="proof-description">八年打造百套不同主題講座，培養三十位優秀講師，累計學習人次超過萬位。</p>
+            <p class="proof-source">上述為講師過往實務及教學成果；Hahow 學員數與評價為講師提供的過往線上課程統計，非本次實體班評價。</p>
           </div>
         </div>
-        <p>花了八年打造百套不同主題講座，好好線上課程平台約一千位學員，培養三十位優秀講師，累積學員超過五千位、累計人次超過萬位，協助一百多位學生成功買到自住的房子。</p>
       </div>
-      <div class="stats">
-        <div class="stat"><strong>八年累積</strong><span>打造百套不同主題講座</span></div>
-        <div class="stat"><strong>約一千位學員</strong><span>好好線上課程平台學習經驗</span></div>
-        <div class="stat"><strong>三十位優秀講師</strong><span>協助培養與陪伴講師成長</span></div>
-        <div class="stat"><strong>超過五千位學員</strong><span>累計人次超過萬位</span></div>
+      <div class="teacher-credibility">
+        <article class="credential-panel" aria-labelledby="teacher-professional-title">
+          <h3 id="teacher-professional-title">從房產實務，到 AI 協作教學</h3>
+          <p>Hahow 好學校房產課程講師，開設《買房請注意，新成屋中古屋首購攻略》，並推出結合 AI 協作的《做出不後悔的買房決策！》。本實體初階班聚焦在買房流程中的 AI 入門實作。</p>
+          <div class="credential-sources" aria-label="講師公開資料">
+            <a href="https://hahow.in/@0point38" target="_blank" rel="noopener noreferrer">認識 Hahow 講師 0.38 ↗</a>
+            <a href="https://hahow.in/cr/038house" target="_blank" rel="noopener noreferrer">查看 Hahow 房產 × AI 課程 ↗</a>
+          </div>
+        </article>
+        <article class="credential-panel teacher-philosophy" aria-labelledby="teacher-philosophy-title">
+          <span class="eyebrow">0.38 的教學理念</span>
+          <h3 id="teacher-philosophy-title" class="teaching-quote">買房不用急，先學會做出適合自己的決定。</h3>
+          <p>學習房產，不是為了鼓勵每個人都買房，而是希望你能在有限的時間裡少走冤枉路，看懂自己的財務能力與居住需求，再決定買房、繼續租屋，或是先準備。</p>
+          <p>AI 讓新手更容易把複雜問題拆開、提出疑問、整理資料；房產觀念則幫助你知道哪些資訊需要查證。兩者結合，才能把工具真正用在生活裡。</p>
+          <p class="teaching-note">這堂課重視理解與實作，不承諾成交、獲利或完全避開風險。</p>
+        </article>
       </div>
-        <div class="teacher-credibility">
-      <article class="credential-panel" aria-labelledby="teacher-professional-title">
-        <h3 id="teacher-professional-title">從房產實務，到 AI 協作教學</h3>
-        <ul class="credential-list">
-          <li><span class="credential-icon" aria-hidden="true">01</span><div><strong>首購與自住購屋教學</strong><p>長期投入房產教學及購屋諮詢，從房貸、選屋、行情、談價到合約，協助新手建立自己的判斷依據。</p></div></li>
-          <li><span class="credential-icon" aria-hidden="true">02</span><div><strong>Hahow 好學校房產課程講師</strong><p>開設《買房請注意，新成屋中古屋首購攻略》，並推出結合 AI 協作的《做出不後悔的買房決策！》。本實體初階班聚焦在買房流程中的 AI 入門實作。</p></div></li>
-          <li><span class="credential-icon" aria-hidden="true">03</span><div><strong>房產知識作者與教育平台創辦人</strong><p>著有《無殼蝸牛必備購屋全書》，創辦學校學不到的事，將專業經驗整理成一般人能理解、能運用的學習內容。</p></div></li>
-        </ul>
-        <div class="credential-sources" aria-label="講師公開資料">
-          <a href="https://hahow.in/@0point38" target="_blank" rel="noopener noreferrer">認識 Hahow 講師 0.38 ↗</a>
-          <a href="https://hahow.in/cr/038house" target="_blank" rel="noopener noreferrer">查看 Hahow 房產 × AI 課程 ↗</a>
-        </div>
-      </article>
-      <article class="credential-panel teacher-philosophy" aria-labelledby="teacher-philosophy-title">
-        <span class="eyebrow">0.38 的教學理念</span>
-        <h3 id="teacher-philosophy-title" class="teaching-quote">買房不用急，先學會做出適合自己的決定。</h3>
-        <p>學習房產，不是為了鼓勵每個人都買房，而是希望你能在有限的時間裡少走冤枉路，看懂自己的財務能力與居住需求，再決定買房、繼續租屋，或是先準備。</p>
-        <p>AI 讓新手更容易把複雜問題拆開、提出疑問、整理資料；房產觀念則幫助你知道哪些資訊需要查證。兩者結合，才能把工具真正用在生活裡。</p>
-        <p class="teaching-note">這堂課重視理解與實作，不承諾成交、獲利或完全避開風險。</p>
-      </article>
     </div>
-</div>
   </section>
 
   <section class="section" aria-labelledby="audience-title">
@@ -488,6 +549,10 @@ p + p{margin-top:12px}
         <h2 id="enroll-title">時間、地點、費用</h2>
       </div>
       <div class="enroll-grid">
+        <aside class="warn-panel" aria-label="必要條件警告">
+          <h3>必要條件｜報名前請先確認</h3>
+          <p><strong>必須訂閱 ChatGPT Plus（約690元／月），並自備筆電。</strong> 沒有訂閱無法實作，也不提供沒有訂閱的參與方式。請於課前確認帳號已可正常使用，筆電也能順利登入。</p>
+        </aside>
         <div class="info-card">
           <h3>AI 買房助理｜初階班</h3>
           <dl class="facts">
@@ -499,16 +564,16 @@ p + p{margin-top:12px}
           </dl>
         </div>
         <div class="price-card">
-          <span class="label">課程費用</span>
+          <span class="label">課程費用｜兩小時實體實作</span>
           <div class="price"><strong>1,600元</strong><del>原價2,000元</del></div>
+          <h3 class="price-promise">兩小時練習的方法，未來每次看房都能派上用場。</h3>
+          <p>自己問 ChatGPT 當然可以，但如果不知道該提供什麼資料、該問哪些問題、如何核對答案，就容易只得到表面的資訊。這堂課把房產判斷觀念與 AI 操作結合，帶你練習一套可重複使用的買房流程。</p>
+          <ul class="price-includes"><li>三階段、六個買房 AI 應用重點</li><li>10 人實體小班，現場操作與當面詢問</li><li>建立自己的 AI 買房助理與判斷方法</li></ul>
           <p>席位有限速速報名。</p>
           <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc12ukrvqod3iIyHaIs9PMohGdCnZ0_LdhvG_7dmyRkyqs-xQ/viewform">前往 Google 表單報名</a>
           <p class="small">ChatGPT Plus 訂閱費另計，約690元／月。</p>
         </div>
-        <aside class="warn-panel" aria-label="必要條件警告">
-          <h3>必要條件｜報名前請先確認</h3>
-          <p><strong>必須訂閱 ChatGPT Plus（約690元／月），並自備筆電。</strong> 沒有訂閱無法實作，也不提供沒有訂閱的參與方式。請於課前確認帳號已可正常使用，筆電也能順利登入。</p>
-        </aside>
+
       </div>
     </div>
   </section>
@@ -522,7 +587,12 @@ p + p{margin-top:12px}
       <div class="faq">
         <details open><summary>一定要訂閱 ChatGPT Plus 嗎？</summary><p>是。上課必須訂閱 ChatGPT Plus（約690元／月），沒有訂閱無法實作。請在上課前完成訂閱；實際訂閱費用以付款頁面為準。</p></details>
         <details><summary>上課需要自備筆電嗎？</summary><p>需要。這是實體操作課程，請自備筆電，並確認可以正常登入已訂閱 ChatGPT Plus 的帳號。</p></details>
-        <details><summary>我是買房新手，適合參加嗎？</summary><p>適合。本課程從預算與房貸試算、需求整理開始，再帶到物件分析、行情估價、議價觀念及合約風險。</p></details>
+        <details><summary>我是買房與 AI 零基礎的新手，適合參加嗎？</summary><p>適合。本課程從預算與房貸試算、需求整理開始，再帶到物件分析、行情估價、議價觀念及合約風險。不需要具備房產專業或程式設計能力，但請先完成 Plus 訂閱，並確認筆電可以登入 ChatGPT、輸入文字與上傳資料。</p></details>
+        <details><summary>我目前還沒有打算買房，需要現在學嗎？</summary><p>可以先學習如何整理預算、居住需求與買房條件，為未來做準備。課程不是鼓勵你立刻買房，而是幫你了解自己是否適合買房、還有哪些資訊需要確認。</p></details>
+        <details><summary>我已經在用 ChatGPT，為什麼還需要上課？</summary><p>會使用 ChatGPT 不等於熟悉房產判斷。這堂課著重買房各階段該提供哪些資料、如何提問、怎麼檢查答案，以及哪些資訊應該再查證，把 AI 操作與房產知識一起練習。</p></details>
+        <details><summary>這堂課跟 0.38 的 Hahow 房產 AI 線上課程有什麼差別？</summary><p>本課程是兩小時實體初階班，重點是現場練習六個買房 AI 應用，遇到問題可以當面詢問。<a href="https://hahow.in/cr/038house" target="_blank" rel="noopener noreferrer">Hahow《做出不後悔的買房決策！》</a>則是更完整的線上房產學習課程，適合依自己的步調深入學習。</p></details>
+        <details><summary>兩個小時真的學得會嗎？</summary><p>這是初階實作班，目標是在兩小時內跟著課程建立基本操作方法與買房分析觀念，而不是精通房產或 AI。每個人的進度不同，之後仍需要持續練習與查證。</p></details>
+        <details><summary>上課後還可以繼續使用自己的 AI 買房助理嗎？</summary><p>可以在自己的 ChatGPT 帳號中延續練習與使用課堂建立的操作方式，日後看房時更新自己的資料。若使用到 Plus 專屬功能，需要維持相應訂閱；實際功能與限制以平台當時提供的服務為準。AI 的回覆仍須自行核對。</p></details>
         <details><summary>課程費用是多少？包含 Plus 訂閱嗎？</summary><p>課程費用為 1,600 元（原價 2,000 元）。ChatGPT Plus 訂閱費需另外自行支付，約690元／月。</p></details>
         <details><summary>上課時間、地點和名額是什麼？</summary><p>1/27(三) 19:00–21:00，一心芳香趣（新竹市北區林森路278號10樓之3），10人小班。<a href="https://maps.app.goo.gl/FKKCFc13uXXuuSFH8" target="_blank" rel="noopener noreferrer">查看地圖</a>。</p></details>
         <details><summary>如果需要取消或退費怎麼辦？</summary><p>如需取消或退費，請直接加 LINE 官方詢問：<a href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer">@bmo9009b</a>。</p></details>
@@ -556,12 +626,6 @@ p + p{margin-top:12px}
     <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc12ukrvqod3iIyHaIs9PMohGdCnZ0_LdhvG_7dmyRkyqs-xQ/viewform">立即報名</a>
   </div>
 </aside>
-<script>
-document.querySelectorAll('img[data-local-src]').forEach(function (img) {
-  var original = new Image();
-  original.onload = function () { img.src = img.dataset.localSrc; };
-  original.src = img.dataset.localSrc;
-});
-</script>
+
 </body>
 </html>
