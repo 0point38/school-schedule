@@ -253,6 +253,24 @@ p + p{margin-top:12px}
 @media(max-width:350px){.hero-proof small{font-size:.72rem}.hero-card{padding:13px 11px}.proof-grid>div{padding:10px 8px}.proof-grid dt{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
+
+/* Audience section only: consistent full-width cards, matched rows on wide screens. */
+.audience-fit .fit-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+.audience-fit .fit-group{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;align-items:stretch}
+.audience-fit .fit-heading{font-size:1.15rem;line-height:1.4;margin:0 0 2px;font-weight:820;color:var(--blue-dark)}
+.audience-fit .fit-no .fit-heading{color:var(--ink)}
+.audience-fit .fit-card{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(19,60,115,.07)}
+.audience-fit .fit-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--blue-soft);font-size:1.12rem;line-height:1;color:var(--blue-dark)}
+.audience-fit .fit-no .fit-icon{background:#f0f3f7;color:#526781;font-size:1.45rem;font-weight:650}
+.audience-fit .fit-copy{min-width:0}
+.audience-fit .fit-copy strong{display:block;font-size:1rem;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.audience-fit .fit-copy p{margin-top:5px;color:var(--muted);font-size:.95rem;line-height:1.65;overflow-wrap:anywhere}
+@media(min-width:900px){
+  .audience-fit .fit-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;align-items:stretch}
+  .audience-fit .fit-group{grid-row:span 5;grid-template-rows:auto repeat(4,minmax(94px,auto));gap:12px}
+  @supports(grid-template-rows:subgrid){.audience-fit .fit-group{grid-template-rows:subgrid}}
+}
+@media(max-width:350px){.audience-fit .fit-card{padding:15px;grid-template-columns:32px minmax(0,1fr);gap:10px}.audience-fit .fit-icon{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -281,7 +299,7 @@ p + p{margin-top:12px}
           <span class="tag">講師 0.38</span>
         </div>
         <div class="hero-proof" aria-label="0.38 過往房產實務與教學成果">
-          <div><strong>12<span>年</span></strong><small>房產實務</small></div>
+          <div><strong>15<span>年</span></strong><small>房產實務</small></div>
           <div><strong>300<span>位以上</span></strong><small>房產諮詢案例</small></div>
           <div><strong>100<span>位以上</span></strong><small>協助成功買房</small></div>
         </div>
@@ -457,7 +475,7 @@ p + p{margin-top:12px}
             <h3>房產實務與教學經驗</h3>
             <dl class="proof-grid">
               <div><dd>15 年</dd><dt>房產實務</dt></div>
-              <div><dd>500 場</dd><dt>房產講座與教學</dt></div>
+              <div><dd>500 場以上</dd><dt>房產講座與教學</dt></div>
               <div><dd>300 位以上</dd><dt>實際房產諮詢案例</dt></div>
               <div><dd>100 位以上</dd><dt>協助學員成功買房</dt></div>
             </dl>
@@ -467,7 +485,7 @@ p + p{margin-top:12px}
             <h3>教育與知識傳承</h3>
             <dl class="proof-grid education-grid">
               <div><dd>5,000+</dd><dt>位累積學員</dt></div>
-              <div><dd>900 位</dd><dt>Hahow 課程學員<br>平均 5 星好評</dt></div>
+              <div><dd>1,000 位</dd><dt>Hahow 課程學員<br>平均 5 星好評</dt></div>
             </dl>
             <ul class="education-list">
               <li>「學校學不到的事」公益社團與知識學習平台創辦人</li>
@@ -498,29 +516,25 @@ p + p{margin-top:12px}
     </div>
   </section>
 
-  <section class="section" aria-labelledby="audience-title">
+  <section class="section audience-fit" aria-labelledby="audience-title">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">適合與不適合</span>
         <h2 id="audience-title">先看這堂課是不是現在的你需要的</h2>
       </div>
-      <div class="grid-2">
-        <div>
-          <h3 style="margin-bottom:12px">適合這樣的你</h3>
-          <div class="audience">
-            <div class="person"><span class="ico" aria-hidden="true">🏠</span><div><strong>第一次買房的人</strong><p>想買自住房，卻不知道從哪開始。</p></div></div>
-            <div class="person"><span class="ico" aria-hidden="true">💼</span><div><strong>正在看房的上班族</strong><p>時間有限，想更有效率整理資訊、比較物件。</p></div></div>
-            <div class="person"><span class="ico" aria-hidden="true">💻</span><div><strong>想用 AI 協助買房的人</strong><p>希望借助 ChatGPT 協助分析預算、行情與買房風險。</p></div></div>
-          </div>
+      <div class="fit-columns">
+        <div class="fit-group fit-yes" aria-labelledby="fit-yes-title">
+          <h3 id="fit-yes-title" class="fit-heading">適合這樣的你</h3>
+          <div class="fit-card"><span class="fit-icon" aria-hidden="true">🏠</span><div class="fit-copy"><strong>第一次買房的人</strong><p>想買自住房，卻不知道從哪開始。</p></div></div>
+          <div class="fit-card"><span class="fit-icon" aria-hidden="true">💼</span><div class="fit-copy"><strong>正在看房的上班族</strong><p>時間有限，想更有效率整理資訊、比較物件。</p></div></div>
+          <div class="fit-card"><span class="fit-icon" aria-hidden="true">💻</span><div class="fit-copy"><strong>想用 AI 協助買房的人</strong><p>希望借助 ChatGPT 協助分析預算、行情與買房風險。</p></div></div>
         </div>
-        <div>
-          <h3 style="margin-bottom:12px">不適合這樣的你</h3>
-          <div class="check-grid">
-            <div class="check-card"><strong>只想聽講座，不想動手實作</strong><p>這堂課會實際操作，不是純聽講型內容。</p></div>
-            <div class="check-card"><strong>無法訂閱 ChatGPT Plus</strong><p>沒有訂閱無法實作，這堂課不提供無 Plus 的替代方案。</p></div>
-            <div class="check-card"><strong>無法自備筆電</strong><p>課程以實際操作為主，需自備筆電登入帳號使用。</p></div>
-            <div class="check-card"><strong>希望 AI 直接替你做決定</strong><p>課程重點是協助整理與判斷，不是保證報酬或代替你做買房決策。</p></div>
-          </div>
+        <div class="fit-group fit-no" aria-labelledby="fit-no-title">
+          <h3 id="fit-no-title" class="fit-heading">不適合這樣的你</h3>
+          <div class="fit-card"><span class="fit-icon" aria-hidden="true">×</span><div class="fit-copy"><strong>只想聽講座，不想動手實作</strong><p>這堂課會實際操作，不是純聽講型內容。</p></div></div>
+          <div class="fit-card"><span class="fit-icon" aria-hidden="true">×</span><div class="fit-copy"><strong>無法訂閱 ChatGPT Plus</strong><p>沒有訂閱無法實作，這堂課不提供無 Plus 的替代方案。</p></div></div>
+          <div class="fit-card"><span class="fit-icon" aria-hidden="true">×</span><div class="fit-copy"><strong>無法自備筆電</strong><p>課程以實際操作為主，需自備筆電登入帳號使用。</p></div></div>
+          <div class="fit-card"><span class="fit-icon" aria-hidden="true">×</span><div class="fit-copy"><strong>希望 AI 直接替你做決定</strong><p>課程重點是協助整理與判斷，不是保證報酬或代替你做買房決策。</p></div></div>
         </div>
       </div>
     </div>
