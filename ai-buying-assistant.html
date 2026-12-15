@@ -271,6 +271,27 @@ p + p{margin-top:12px}
   @supports(grid-template-rows:subgrid){.audience-fit .fit-group{grid-template-rows:subgrid}}
 }
 @media(max-width:350px){.audience-fit .fit-card{padding:15px;grid-template-columns:32px minmax(0,1fr);gap:10px}.audience-fit .fit-icon{width:32px;height:32px}}
+
+/* Teacher section only: original portrait and responsive text credentials. */
+#teacher .teacher-layout{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+#teacher .teacher-photo{position:static;width:100%;max-width:300px;justify-self:center;aspect-ratio:4/5;border-radius:24px;overflow:hidden;margin:0;background:#edf5ff}
+#teacher .teacher-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+#teacher .teacher-profile{grid-template-columns:minmax(0,1fr);gap:16px;width:100%}
+#teacher .credential-panel{min-width:0;padding:clamp(16px,3vw,26px)}
+#teacher .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#teacher .proof-grid>div{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:14px 12px;border-radius:16px}
+#teacher .proof-grid dd{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.25;overflow-wrap:anywhere}
+#teacher .proof-grid dt{font-size:.9rem;line-height:1.55;margin-top:6px;overflow-wrap:anywhere}
+#teacher .education-list{line-height:1.7}
+@media(min-width:760px){
+  #teacher .teacher-layout{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:26px}
+  #teacher .teacher-photo{max-width:390px;justify-self:start}
+}
+@media(max-width:350px){
+  #teacher .proof-grid>div{padding:12px 9px}
+  #teacher .proof-grid dd{font-size:1.2rem}
+  #teacher .proof-grid dt{font-size:.84rem}
+}
 </style>
 </head>
 <body>
@@ -469,7 +490,7 @@ p + p{margin-top:12px}
         <p>15 年房產實務，把買房經驗整理成新手也能用的方法。</p>
       </div>
       <div class="teacher-layout">
-        <figure class="teacher-photo media"><img src="teacher-038-intro.jpg" alt="0.38 講師真人照片與房產實務、教學資歷介紹" width="1477" height="1024" loading="lazy" decoding="async"></figure>
+        <figure class="teacher-photo media"><img src="teacher-038-photo.jpg" alt="0.38 講師本人原始自拍照" width="506" height="900" loading="lazy" decoding="async"></figure>
         <div class="teacher-profile">
           <div class="credential-panel">
             <h3>房產實務與教學經驗</h3>
