@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#245c49">
+<meta name="description" content="學校學不到的事｜0.38 房貸與理財教學試算工具。資料僅在你的裝置中計算，不收集個人資料。">
+<title>換屋雙房貸｜先買還是先賣？｜學校學不到的事</title>
+<style>
+:root{--ink:#173b31;--green:#245c49;--green2:#34755e;--mint:#eaf3ee;--bg:#f4f7f5;--card:#fff;--muted:#63746c;--line:#dce6e0;--soft:#f7faf8;--red:#a33b3b;--redbg:#fff0ef;--blue:#315f86;--bluebg:#edf4fa;--shadow:0 10px 30px rgba(24,60,45,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}button,input,select{font:inherit}a{color:var(--green)}.wrap{width:min(100% - 28px,760px);margin:0 auto}.top{padding:22px 0 12px}.brand{font-size:.82rem;color:var(--muted);letter-spacing:.04em}.hero{padding:8px 0 20px}.eyebrow{font-size:.78rem;color:var(--green2);font-weight:800;letter-spacing:.08em;margin:0 0 6px}.hero h1{font-size:clamp(1.85rem,7vw,2.55rem);line-height:1.16;letter-spacing:-.04em;margin:0 0 10px}.hero p{color:var(--muted);margin:0;max-width:55ch}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin:0 0 16px}.panel h2{font-size:1.12rem;margin:0 0 14px}.section-intro{color:var(--muted);font-size:.92rem;margin:-7px 0 16px}.grid{display:grid;grid-template-columns:1fr;gap:14px}.field{min-width:0}.field label{display:block;font-weight:750;font-size:.94rem;margin:0 0 7px}.field .hint{display:block;font-size:.78rem;color:var(--muted);margin-top:5px}.field input,.field select{width:100%;min-height:52px;border:1px solid #cbd8d0;border-radius:12px;background:#fff;padding:12px 14px;color:var(--ink);font-size:1.08rem;font-weight:650;outline:none}.field input:focus,.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(52,117,94,.14)}.unit{position:relative}.unit input{padding-right:66px}.unit em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-size:.9rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:12px;min-height:50px;padding:12px 18px;background:var(--green);color:#fff;font-weight:800;cursor:pointer}.btn.secondary{background:#edf3ef;color:var(--green);border:1px solid var(--line)}.btn:focus-visible{outline:3px solid #9cc8b0;outline-offset:2px}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.result-head h2{margin:0}.tag{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:var(--mint);color:var(--green);font-size:.75rem;font-weight:800}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.result .label{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-bottom:7px}.result strong{display:block;font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.2;letter-spacing:-.03em;overflow-wrap:anywhere}.result small{font-size:.78rem;color:var(--muted);font-weight:600}.result.primary{background:var(--mint);border-color:#c8ded0}.result.primary strong{color:var(--green)}.status{margin-top:13px;padding:12px 14px;border-radius:12px;background:var(--bluebg);color:#284c6a;font-size:.9rem}.status.warn{background:#f4f1e9;color:#66552d}.status.error{background:var(--redbg);color:var(--red)}.table-wrap{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:420px}th,td{text-align:right;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:.78rem;background:var(--soft)}.note{color:var(--muted);font-size:.82rem;line-height:1.65;margin:13px 0 0}.note strong{color:var(--ink)}details{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:14px;background:#fbfdfb}summary{font-weight:800;cursor:pointer;color:var(--green)}.notice{border-left:4px solid var(--green2);background:var(--mint);padding:13px 15px;border-radius:0 12px 12px 0;font-size:.88rem;margin:14px 0}.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.links a{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;background:var(--green);color:white;border-radius:12px;padding:13px 10px;font-weight:800;min-height:50px}.links a:last-child{background:#edf3ef;color:var(--green);border:1px solid var(--line)}footer{padding:18px 0 34px;color:var(--muted);font-size:.8rem}.footer-brand{text-align:center;margin:18px 0 0;color:var(--muted)}.footer-small{text-align:center;margin-top:10px}.source-links{font-size:.82rem;margin-top:12px}.source-links a{display:inline-block;margin:4px 10px 4px 0}.mini-bars{display:grid;gap:10px;margin-top:15px}.barrow{display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:8px;font-size:.82rem}.bartrack{height:10px;border-radius:99px;background:#e8eee9;overflow:hidden}.barfill{height:100%;background:var(--green2);border-radius:99px}.muted{color:var(--muted)}.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{padding:7px 10px;border-radius:999px;background:#edf3ef;color:var(--green);font-size:.8rem;font-weight:700}.kpi-list{display:grid;gap:8px;margin-top:12px}.kpi-line{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.kpi-line span{color:var(--muted);font-size:.88rem}.kpi-line strong{text-align:right}.smallprint{font-size:.78rem;color:var(--muted)}
+@media(min-width:620px){.wrap{width:min(100% - 40px,760px)}.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}.panel{padding:24px}.hero{padding:14px 0 24px}.result-grid.three{grid-template-columns:repeat(3,1fr)}.result-grid.four{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:390px){.panel{padding:16px}.result-grid{grid-template-columns:1fr 1fr}.barrow{grid-template-columns:82px 1fr auto}.links{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top"><div class="brand">學校學不到的事｜0.38</div></header>
+<main>
+<section class="hero"><p class="eyebrow">手機版互動試算工具</p><h1>換屋雙房貸｜先買還是先賣？</h1><p>準備換屋，最怕新舊房貸同時壓上來？把兩種順序的自備款與月付放在一起比較。</p></section>
+
+<section class="panel">
+  <h2>先填舊屋與新屋資料</h2>
+  <p class="section-intro">比較「先買新屋、再賣舊屋」和「先賣舊屋、再買新屋」兩種資金安排。</p>
+  <div class="grid two">
+    <div class="field"><label for="newPrice">新屋成交總價</label><div class="unit"><input id="newPrice" type="number" min="100" max="10000" step="1" value="2000" inputmode="decimal"><em>萬元</em></div></div>
+    <div class="field"><label for="newAppraisal">新屋銀行鑑價</label><div class="unit"><input id="newAppraisal" type="number" min="100" max="10000" step="1" value="2000" inputmode="decimal"><em>萬元</em></div></div>
+    <div class="field"><label for="oldSale">舊屋預計出售價格</label><div class="unit"><input id="oldSale" type="number" min="0" max="10000" step="1" value="1500" inputmode="decimal"><em>萬元</em></div></div>
+    <div class="field"><label for="oldBalance">舊屋房貸剩餘本金</label><div class="unit"><input id="oldBalance" type="number" min="0" max="10000" step="1" value="600" inputmode="decimal"><em>萬元</em></div></div>
+    <div class="field"><label for="oldMonthly">目前舊屋每月房貸</label><div class="unit"><input id="oldMonthly" type="number" min="0" max="500000" step="100" value="60000" inputmode="decimal"><em>元</em></div></div>
+    <div class="field"><label for="overlap">預估雙貸重疊期間</label><div class="unit"><input id="overlap" type="number" min="1" max="36" step="1" value="6" inputmode="numeric"><em>個月</em></div></div>
+  </div>
+  <details>
+    <summary>調整兩種情境的貸款條件</summary>
+    <div class="grid two" style="margin-top:14px">
+      <div class="field"><label for="buyLtv">先買後賣｜新屋貸款成數</label><div class="unit"><input id="buyLtv" type="number" min="1" max="80" step="1" value="70" inputmode="decimal"><em>%</em></div><span class="hint">預設 70% 作為未使用換屋協處的一般第二戶情境。</span></div>
+      <div class="field"><label for="buyRate">先買後賣｜年利率</label><div class="unit"><input id="buyRate" type="number" min="0" max="15" step="0.025" value="2.8" inputmode="decimal"><em>%</em></div></div>
+      <div class="field"><label for="buyYears">先買後賣｜貸款年限</label><div class="unit"><input id="buyYears" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"><em>年</em></div></div>
+      <div class="field"><label for="sellLtv">先賣後買｜新屋貸款成數</label><div class="unit"><input id="sellLtv" type="number" min="1" max="80" step="1" value="80" inputmode="decimal"><em>%</em></div><span class="hint">80% 是可調整的試算假設，不代表銀行一定核貸。</span></div>
+      <div class="field"><label for="sellRate">先賣後買｜年利率</label><div class="unit"><input id="sellRate" type="number" min="0" max="15" step="0.025" value="2.5" inputmode="decimal"><em>%</em></div></div>
+      <div class="field"><label for="sellYears">先賣後買｜貸款年限</label><div class="unit"><input id="sellYears" type="number" min="1" max="40" step="1" value="40" inputmode="numeric"><em>年</em></div></div>
+    </div>
+  </details>
+  <div class="actions"><button class="btn" id="reset">恢復示範數值</button></div>
+  <div class="status" id="status" role="status" aria-live="polite">試算結果會隨輸入即時更新。</div>
+</section>
+<section class="panel" aria-live="polite">
+  <div class="result-head"><h2>情境 A｜先買後賣</h2><span class="tag">雙房貸期間</span></div>
+  <div class="result-grid">
+    <div class="result"><span class="label">新屋基本自備款</span><strong id="buyDown">—</strong></div>
+    <div class="result"><span class="label">新屋預估貸款</span><strong id="buyLoan">—</strong></div>
+    <div class="result primary"><span class="label">雙貸期間每月房貸合計</span><strong id="buyMonthly">—</strong></div>
+    <div class="result"><span class="label">雙貸重疊期間房貸支出</span><strong id="overlapTotal">—</strong></div>
+  </div>
+  <p class="note">雙貸期間月付＝舊屋目前月付＋新屋預估月付。重疊期間支出只計房貸，不含生活費、管理費及其他支出。</p>
+</section>
+<section class="panel" aria-live="polite">
+  <div class="result-head"><h2>情境 B｜先賣後買</h2><span class="tag">先處理舊屋資金</span></div>
+  <div class="result-grid">
+    <div class="result"><span class="label">舊屋售價扣除舊貸</span><strong id="netEquity">—</strong></div>
+    <div class="result"><span class="label">新屋基本自備款</span><strong id="sellDown">—</strong></div>
+    <div class="result primary"><span class="label">支付新屋自備款後餘額／缺口</span><strong id="cashAfter">—</strong></div>
+    <div class="result"><span class="label">新屋預估每月房貸</span><strong id="sellMonthly">—</strong></div>
+  </div>
+  <div class="notice">舊屋售價扣除剩餘房貸，只是未扣稅費與交易成本的粗估淨額；實際可動用金額可能更少。</div>
+</section>
+<section class="panel">
+  <h2>比較前，先留意這些事</h2>
+  <ul class="note" style="padding-left:20px">
+    <li>先買後賣預設 70% 成數，是以一般自然人第二戶購屋貸款情境作為示範；央行自 2026 年 9 月 18 日起，第二戶最高成數為 7 成且無寬限期。實際仍須看個案及銀行審核。</li>
+    <li>若符合央行換屋協處等特殊條件，貸款限制可能不同；本工具沒有判斷換屋協處資格。</li>
+    <li>先賣後買的 80% 只是使用者可調整的模擬成數，不是保證可貸成數。</li>
+    <li>未計入仲介費、土地增值稅、房地合一稅、提前清償違約金、代書費、搬家費及裝修費。</li>
+    <li>本工具不評估收入、信用、家庭負債與銀行鑑價差異，不能用來判定哪一種方式一定比較好。</li>
+  </ul>
+  <div class="source-links"><a href="https://www.cbc.gov.tw/tw/cp-357-192864-4319f-1.html" target="_blank" rel="noopener">中央銀行｜2026/9/17 選擇性信用管制調整</a></div>
+</section>
+<script>
+(() => {
+  const $=id=>document.getElementById(id);
+  const money=n=>`${Math.round(n).toLocaleString('zh-TW')} 元`;
+  const wan=n=>`${Number(n).toLocaleString('zh-TW',{maximumFractionDigits:1})} 萬元`;
+  const pmt=(p,rate,months)=>{if(months<=0)throw new Error('貸款年限必須大於 0。');const r=rate/1200;return r===0?p/months:p*r/(1-Math.pow(1+r,-months));};
+  function read(id,min,max){const raw=$(id).value.trim(),n=Number(raw);if(raw===''||!Number.isFinite(n)||n<min||n>max)throw new Error('請確認所有欄位都已填入有效數字。');return n;}
+  function calc(){try{
+    const price=read('newPrice',100,10000),app=read('newAppraisal',100,10000),oldSale=read('oldSale',0,10000),oldBal=read('oldBalance',0,10000),oldPay=read('oldMonthly',0,500000),overlap=read('overlap',1,36);
+    const buyLtv=read('buyLtv',1,80),buyRate=read('buyRate',0,15),buyYears=read('buyYears',1,40),sellLtv=read('sellLtv',1,80),sellRate=read('sellRate',0,15),sellYears=read('sellYears',1,40);
+    if(![overlap,buyYears,sellYears].every(Number.isInteger))throw new Error('雙貸月數與貸款年限請填整數。');
+    const basis=Math.min(price,app);
+    const buyLoan=basis*buyLtv/100,buyDown=price-buyLoan,buyNewPay=pmt(buyLoan*10000,buyRate,buyYears*12),buyMonthly=oldPay+buyNewPay;
+    const equity=oldSale-oldBal,sellLoan=basis*sellLtv/100,sellDown=price-sellLoan,sellNewPay=pmt(sellLoan*10000,sellRate,sellYears*12),cashAfter=equity-sellDown;
+    $('buyDown').textContent=wan(buyDown);$('buyLoan').textContent=wan(buyLoan);$('buyMonthly').textContent=money(buyMonthly);$('overlapTotal').textContent=money(buyMonthly*overlap);
+    $('netEquity').textContent=wan(equity);$('sellDown').textContent=wan(sellDown);$('cashAfter').textContent=cashAfter>=0?`剩 ${wan(cashAfter)}`:`缺 ${wan(Math.abs(cashAfter))}`;$('sellMonthly').textContent=money(sellNewPay);
+    $('status').textContent=`以成交價與鑑價較低者 ${wan(basis)} 作為新屋貸款估算基礎。兩種方案的貸款成數、利率與年限均可在進階設定修改。`;
+    $('status').className='status';
+  }catch(e){$('status').textContent=e.message;$('status').className='status error';}}
+  document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
+  $('reset').addEventListener('click',()=>{const vals={newPrice:2000,newAppraisal:2000,oldSale:1500,oldBalance:600,oldMonthly:60000,overlap:6,buyLtv:70,buyRate:2.8,buyYears:20,sellLtv:80,sellRate:2.5,sellYears:40};Object.entries(vals).forEach(([k,v])=>$(k).value=v);calc();});
+  calc();
+})();
+</script>
+
+<section class="panel" aria-label="隱私與使用提醒">
+  <div class="result-head"><h2>使用提醒</h2><span class="tag">本機運算</span></div>
+  <p class="note">計算都在你的手機或電腦瀏覽器內完成，不會把輸入資料傳送到伺服器，也不收集個人資料。試算僅供教學與初步參考；實際貸款條件、利率、額度及核貸結果，以銀行審核與正式契約為準。</p>
+</section>
+<footer>
+  <div class="links"><a href="https://038school.com" target="_blank" rel="noopener">完整課表</a><a href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener">LINE 官方帳號</a></div>
+  <div class="footer-brand">學校學不到的事｜0.38</div>
+  <div class="footer-small">單一 HTML・不需安裝・不使用外部圖片、字型或 CDN</div>
+</footer>
+</main>
+</div>
+</body></html>

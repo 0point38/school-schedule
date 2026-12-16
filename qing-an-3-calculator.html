@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#245c49">
+<meta name="description" content="學校學不到的事｜0.38 房貸與理財教學試算工具。資料僅在你的裝置中計算，不收集個人資料。">
+<title>新青安 3.0｜額度與月付試算｜學校學不到的事</title>
+<style>
+:root{--ink:#173b31;--green:#245c49;--green2:#34755e;--mint:#eaf3ee;--bg:#f4f7f5;--card:#fff;--muted:#63746c;--line:#dce6e0;--soft:#f7faf8;--red:#a33b3b;--redbg:#fff0ef;--blue:#315f86;--bluebg:#edf4fa;--shadow:0 10px 30px rgba(24,60,45,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}button,input,select{font:inherit}a{color:var(--green)}.wrap{width:min(100% - 28px,760px);margin:0 auto}.top{padding:22px 0 12px}.brand{font-size:.82rem;color:var(--muted);letter-spacing:.04em}.hero{padding:8px 0 20px}.eyebrow{font-size:.78rem;color:var(--green2);font-weight:800;letter-spacing:.08em;margin:0 0 6px}.hero h1{font-size:clamp(1.85rem,7vw,2.55rem);line-height:1.16;letter-spacing:-.04em;margin:0 0 10px}.hero p{color:var(--muted);margin:0;max-width:55ch}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin:0 0 16px}.panel h2{font-size:1.12rem;margin:0 0 14px}.section-intro{color:var(--muted);font-size:.92rem;margin:-7px 0 16px}.grid{display:grid;grid-template-columns:1fr;gap:14px}.field{min-width:0}.field label{display:block;font-weight:750;font-size:.94rem;margin:0 0 7px}.field .hint{display:block;font-size:.78rem;color:var(--muted);margin-top:5px}.field input,.field select{width:100%;min-height:52px;border:1px solid #cbd8d0;border-radius:12px;background:#fff;padding:12px 14px;color:var(--ink);font-size:1.08rem;font-weight:650;outline:none}.field input:focus,.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(52,117,94,.14)}.unit{position:relative}.unit input{padding-right:66px}.unit em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-size:.9rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:12px;min-height:50px;padding:12px 18px;background:var(--green);color:#fff;font-weight:800;cursor:pointer}.btn.secondary{background:#edf3ef;color:var(--green);border:1px solid var(--line)}.btn:focus-visible{outline:3px solid #9cc8b0;outline-offset:2px}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.result-head h2{margin:0}.tag{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:var(--mint);color:var(--green);font-size:.75rem;font-weight:800}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.result .label{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-bottom:7px}.result strong{display:block;font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.2;letter-spacing:-.03em;overflow-wrap:anywhere}.result small{font-size:.78rem;color:var(--muted);font-weight:600}.result.primary{background:var(--mint);border-color:#c8ded0}.result.primary strong{color:var(--green)}.status{margin-top:13px;padding:12px 14px;border-radius:12px;background:var(--bluebg);color:#284c6a;font-size:.9rem}.status.warn{background:#f4f1e9;color:#66552d}.status.error{background:var(--redbg);color:var(--red)}.table-wrap{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:420px}th,td{text-align:right;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:.78rem;background:var(--soft)}.note{color:var(--muted);font-size:.82rem;line-height:1.65;margin:13px 0 0}.note strong{color:var(--ink)}details{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:14px;background:#fbfdfb}summary{font-weight:800;cursor:pointer;color:var(--green)}.notice{border-left:4px solid var(--green2);background:var(--mint);padding:13px 15px;border-radius:0 12px 12px 0;font-size:.88rem;margin:14px 0}.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.links a{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;background:var(--green);color:white;border-radius:12px;padding:13px 10px;font-weight:800;min-height:50px}.links a:last-child{background:#edf3ef;color:var(--green);border:1px solid var(--line)}footer{padding:18px 0 34px;color:var(--muted);font-size:.8rem}.footer-brand{text-align:center;margin:18px 0 0;color:var(--muted)}.footer-small{text-align:center;margin-top:10px}.source-links{font-size:.82rem;margin-top:12px}.source-links a{display:inline-block;margin:4px 10px 4px 0}.mini-bars{display:grid;gap:10px;margin-top:15px}.barrow{display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:8px;font-size:.82rem}.bartrack{height:10px;border-radius:99px;background:#e8eee9;overflow:hidden}.barfill{height:100%;background:var(--green2);border-radius:99px}.muted{color:var(--muted)}.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{padding:7px 10px;border-radius:999px;background:#edf3ef;color:var(--green);font-size:.8rem;font-weight:700}.kpi-list{display:grid;gap:8px;margin-top:12px}.kpi-line{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.kpi-line span{color:var(--muted);font-size:.88rem}.kpi-line strong{text-align:right}.smallprint{font-size:.78rem;color:var(--muted)}
+@media(min-width:620px){.wrap{width:min(100% - 40px,760px)}.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}.panel{padding:24px}.hero{padding:14px 0 24px}.result-grid.three{grid-template-columns:repeat(3,1fr)}.result-grid.four{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:390px){.panel{padding:16px}.result-grid{grid-template-columns:1fr 1fr}.barrow{grid-template-columns:82px 1fr auto}.links{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top"><div class="brand">學校學不到的事｜0.38</div></header>
+<main>
+<section class="hero"><p class="eyebrow">手機版互動試算工具</p><h1>新青安 3.0｜額度與月付試算</h1><p>把預估貸款拆成青安與一般房貸，看看優惠期間變化後，每個月大概要繳多少。</p></section>
+
+<section class="panel">
+  <h2>先填房屋與貸款條件</h2>
+  <p class="section-intro">用房價、鑑價和貸款成數，拆出青安與一般房貸的估算金額。</p>
+  <div class="grid two">
+    <div class="field"><label for="price">房屋成交總價</label><div class="unit"><input id="price" type="number" min="100" max="10000" step="1" value="2000" inputmode="decimal"><em>萬元</em></div></div>
+    <div class="field"><label for="appraisal">銀行鑑價</label><div class="unit"><input id="appraisal" type="number" min="100" max="10000" step="1" value="2000" inputmode="decimal"><em>萬元</em></div><span class="hint">青安房價門檻會看成交價與鑑價較高者。</span></div>
+    <div class="field"><label for="region">房屋所在區域</label><select id="region"><option value="taipei">臺北市</option><option value="newtaipei" selected>新北市／新竹縣市</option><option value="other">其他縣市</option></select></div>
+    <div class="field"><label for="family">家庭類型（影響青安額度上限）</label><select id="family"><option value="standard" selected>一般家庭｜最高 1,000 萬</option><option value="newlywed">新婚家庭｜最高 1,200 萬</option><option value="children">育有未成年子女家庭｜最高 1,500 萬</option><option value="none">不搭青安｜全額一般房貸</option></select></div>
+    <div class="field"><label for="ltv">預估貸款成數</label><div class="unit"><input id="ltv" type="number" min="1" max="80" step="1" value="80" inputmode="decimal"><em>%</em></div></div>
+    <div class="field"><label for="years">貸款年限</label><div class="unit"><input id="years" type="number" min="1" max="40" step="1" value="40" inputmode="numeric"><em>年</em></div></div>
+    <div class="field"><label for="grace">寬限期</label><div class="unit"><input id="grace" type="number" min="0" max="5" step="1" value="0" inputmode="numeric"><em>年</em></div><span class="hint">寬限期包含在總貸款年限內。</span></div>
+    <div class="field"><label for="generalRate">一般房貸年利率</label><div class="unit"><input id="generalRate" type="number" min="0" max="15" step="0.025" value="2.5" inputmode="decimal"><em>%</em></div></div>
+  </div>
+  <details>
+    <summary>調整青安利率基準（進階）</summary>
+    <div class="grid two" style="margin-top:14px">
+      <div class="field"><label for="baseRate">郵儲二年期基準利率</label><div class="unit"><input id="baseRate" type="number" min="0" max="10" step="0.005" value="1.72" inputmode="decimal"><em>%</em></div><span class="hint">官方問答目前列示 1.72%，利率可能變動。</span></div>
+    </div>
+  </details>
+  <div class="actions"><button class="btn" id="reset">恢復示範數值</button></div>
+  <div class="status" id="status" role="status" aria-live="polite">正在依照目前條件試算。</div>
+</section>
+<section class="panel" aria-live="polite">
+  <div class="result-head"><h2>你的試算結果</h2><span class="tag">金額單位：萬元</span></div>
+  <div class="result-grid">
+    <div class="result primary"><span class="label">預估總貸款</span><strong id="totalLoan">—</strong></div>
+    <div class="result"><span class="label">基本頭期款</span><strong id="downPayment">—</strong></div>
+    <div class="result"><span class="label">青安貸款額度</span><strong id="qingLoan">—</strong></div>
+    <div class="result"><span class="label">一般房貸部分</span><strong id="normalLoan">—</strong></div>
+  </div>
+  <h2 style="margin-top:20px">每月房貸變化</h2>
+  <div class="result-grid">
+    <div class="result"><span class="label" id="graceLabel">第 1 年每月房貸</span><strong id="gracePay">—</strong></div>
+    <div class="result primary"><span class="label" id="afterLabel">寬限期結束後首年每月</span><strong id="afterPay">—</strong></div>
+  </div>
+  <p class="note" id="rateNote"></p>
+  <div class="table-wrap"><table><thead><tr><th>貸款年度</th><th>青安年利率</th><th>合計月付</th></tr></thead><tbody id="yearRows"></tbody></table></div>
+</section>
+<section class="panel">
+  <h2>青安 3.0 資格提醒</h2>
+  <p class="section-intro">這是「額度與利率情境試算」，不是資格審核，也不會判定你一定能申貸。</p>
+  <ul class="note" style="padding-left:20px">
+    <li>申貸時須成年且未滿 50 歲，年齡加貸款年限不得超過 80 歲；最長 40 年，含寬限期最長 5 年。</li>
+    <li>借款人本人年所得不得超過 200 萬元；本人、配偶及未成年子女原則上均須無自有住宅。</li>
+    <li>申貸住宅的成交價或銀行鑑價取較高者，不得超過臺北市 3,500 萬、新北市及新竹縣市 2,500 萬、其他縣市 2,000 萬。</li>
+    <li>一般額度最高 1,000 萬；申請日前 2 年內結婚登記的新婚家庭最高 1,200 萬；育有未成年子女家庭（含本人或配偶孕有胎兒）最高 1,500 萬；新婚家庭指申請日前 2 年內完成結婚登記。</li>
+    <li>112 年 8 月 1 日後曾獲青安或農安貸款者不得再次申辦；房屋須符合自住用途。青安 3.0 申貸期間為 2026/8/1 至 2029/7/31，最晚須於 2029/10/31 前撥款。銀行仍會依信用、收入、擔保品及授信規定審核。</li>
+  </ul>
+  <div class="source-links"><a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener">財政部國庫署｜青安 3.0 官方問答</a><a href="https://www.nta.gov.tw/singlehtml/108" target="_blank" rel="noopener">青安 3.0 貸款原則</a></div>
+</section>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number.isFinite(n) ? Math.round(n).toLocaleString('zh-TW') : '—';
+  const fmtWan = n => `${Number(n).toLocaleString('zh-TW',{maximumFractionDigits:1})} 萬元`;
+  const pmt = (principal, annualRate, months) => {
+    if (months <= 0) throw new Error('貸款年限必須大於寬限期。');
+    const r = annualRate / 1200;
+    return r === 0 ? principal / months : principal * r / (1 - Math.pow(1 + r, -months));
+  };
+  function yearlySchedule(principal, years, grace, rateForYear) {
+    let balance = principal;
+    const rows = [];
+    for (let y = 1; y <= years; y++) {
+      const rate = Math.max(0, rateForYear(y));
+      const monthlyRate = rate / 1200;
+      const remainingMonths = (years - y + 1) * 12;
+      const payment = y <= grace ? balance * monthlyRate : pmt(balance, rate, remainingMonths);
+      for (let m = 0; m < 12; m++) {
+        const interest = balance * monthlyRate;
+        const principalPaid = y <= grace ? 0 : Math.min(balance, Math.max(0, payment - interest));
+        balance = Math.max(0, balance - principalPaid);
+      }
+      rows.push({year:y, rate, payment});
+    }
+    return rows;
+  }
+  function read(id, min, max) {
+    const raw = $(id).value.trim(); const n = Number(raw);
+    if (raw === '' || !Number.isFinite(n) || n < min || n > max) throw new Error(`請確認「${$(id).previousElementSibling?.textContent || id}」輸入範圍。`);
+    return n;
+  }
+  function calculate() {
+    try {
+      const price=read('price',100,10000), appraisal=read('appraisal',100,10000);
+      const ltv=read('ltv',1,80), years=read('years',1,40), grace=read('grace',0,5);
+      const generalRate=read('generalRate',0,15), baseRate=read('baseRate',0,10);
+      if (!Number.isInteger(years) || !Number.isInteger(grace) || grace >= years) throw new Error('寬限期必須是整數，且小於總貸款年限。');
+      const region=$('region').value, family=$('family').value;
+      const capByRegion={taipei:3500,newtaipei:2500,other:2000};
+      const familyCap={standard:1000,newlywed:1200,children:1500,none:0};
+      const priceTest=Math.max(price,appraisal);
+      const propertyWithinLimit=priceTest<=capByRegion[region];
+      const basis=Math.min(price,appraisal); // 保守的簡化估算基礎，非銀行核貸公式
+      const totalLoan=basis*ltv/100;
+      const down=price-totalLoan;
+      const qingAmount=(family!=='none' && propertyWithinLimit) ? Math.min(totalLoan,familyCap[family]) : 0;
+      const normalAmount=Math.max(0,totalLoan-qingAmount);
+      const discountForYear=y => y<=3?0.5:y===4?0.375:y===5?0.25:y===6?0.125:0;
+      const qingSchedule=yearlySchedule(qingAmount*10000,years,grace,y=>baseRate+0.555-discountForYear(y));
+      const normalSchedule=yearlySchedule(normalAmount*10000,years,grace,()=>generalRate);
+      const totalRows=qingSchedule.map((row,i)=>({year:row.year,rate:row.rate,payment:row.payment+normalSchedule[i].payment}));
+      const graceMonthly=totalRows[0]?.payment || 0;
+      const afterMonthly=totalRows[Math.min(grace,years-1)]?.payment || 0;
+      $('totalLoan').textContent=fmtWan(totalLoan);
+      $('downPayment').textContent=fmtWan(down);
+      $('qingLoan').textContent=fmtWan(qingAmount);
+      $('normalLoan').textContent=fmtWan(normalAmount);
+      $('graceLabel').textContent=grace>0?'寬限期第 1 年每月房貸':'第 1 年每月房貸';
+      $('afterLabel').textContent=grace>0?`寬限期結束後（第 ${grace+1} 年）`:'無寬限期｜第 1 年月付';
+      $('gracePay').textContent=`${fmt(graceMonthly)} 元`;
+      $('afterPay').textContent=`${fmt(afterMonthly)} 元`;
+      $('rateNote').textContent=(grace>0?'寬限期內只繳利息、不償還本金；寬限期結束後，以剩餘年限重新計算月付。':'目前設定沒有寬限期。')+' 青安利率僅模擬 2026/8/1 以後新申貸的一段式機動利率：基準利率＋0.555%，再依第 1–3 年優惠合計 0.5 個百分點、第 4 年 0.375、第 5 年 0.25、第 6 年 0.125、第 7 年起 0 調整；一般房貸部分使用你輸入的固定假設利率。';
+      $('yearRows').innerHTML=totalRows.slice(0,Math.min(7,years)).map(r=>`<tr><td>第 ${r.year} 年</td><td>${qingAmount>0?r.rate.toFixed(3)+'%':'—'}</td><td>${fmt(r.payment)} 元</td></tr>`).join('');
+      let msg=`試算基礎採成交價與鑑價較低者 ${fmtWan(basis)}，乘上 ${ltv}% 成數。這是保守簡化假設，實際核貸基礎與成數由銀行依個案認定。`;
+      if(family==='none') msg+='你選擇不搭青安，全部以一般房貸估算。';
+      else if(!propertyWithinLimit) msg+=`成交價／鑑價較高者為 ${fmtWan(priceTest)}，超過此區域 ${fmtWan(capByRegion[region])} 的青安房價門檻，因此本次青安額度以 0 計。`;
+      else msg+=`若其他申貸資格均符合，所選家庭類型的青安額度上限為 ${fmtWan(familyCap[family])}；超出部分以一般房貸估算。`;
+      $('status').textContent=msg; $('status').className='status';
+    } catch(e) { $('status').textContent=e.message; $('status').className='status error'; }
+  }
+  document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calculate));
+  $('reset').addEventListener('click',()=>{ $('price').value=2000;$('appraisal').value=2000;$('region').value='newtaipei';$('family').value='standard';$('ltv').value=80;$('years').value=40;$('grace').value=0;$('generalRate').value=2.5;$('baseRate').value=1.72;calculate(); });
+  calculate();
+})();
+</script>
+
+<section class="panel" aria-label="隱私與使用提醒">
+  <div class="result-head"><h2>使用提醒</h2><span class="tag">本機運算</span></div>
+  <p class="note">計算都在你的手機或電腦瀏覽器內完成，不會把輸入資料傳送到伺服器，也不收集個人資料。試算僅供教學與初步參考；實際貸款條件、利率、額度及核貸結果，以銀行審核與正式契約為準。</p>
+</section>
+<footer>
+  <div class="links"><a href="https://038school.com" target="_blank" rel="noopener">完整課表</a><a href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener">LINE 官方帳號</a></div>
+  <div class="footer-brand">學校學不到的事｜0.38</div>
+  <div class="footer-small">單一 HTML・不需安裝・不使用外部圖片、字型或 CDN</div>
+</footer>
+</main>
+</div>
+</body></html>
