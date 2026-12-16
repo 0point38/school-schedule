@@ -8,10 +8,8 @@
   <title>實用小工具｜學校學不到的事</title>
 
   <!--
-    【上線前請替換以下兩個連結】
-    1. LINE 官方：將下方 footer 中「LINE 官方」連結的 href="https://line.me/R/ti/p/@bmo9009b" 改成正式網址。
-    2. 上課連結：將下方 footer 中「上課連結」連結的 href="https://meet.google.com/ctk-bmjk-rfb" 改成正式網址。
-    替換網址後，可一併移除該連結上的 data-todo-link 屬性。
+    【頁尾連結】
+    LINE 官方與 Google Meet 上課連結已設定為正式網址。
 
     【圖片】
     請將 mascot-384.jpg 放在本 tools.html 同一個資料夾。
@@ -605,11 +603,287 @@
       font-size: .76rem;
     }
 
+
+    /* 工具總覽：桌機並排、手機單欄 */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    /* 房貸月付金計算機 */
+    .mortgage-calculator { margin-top: 24px; }
+    .mortgage-intro {
+      margin: 8px 0 20px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .mortgage-input-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .mortgage-field {
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #FCFDFC;
+    }
+    .mortgage-field label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--text);
+      font-size: .94rem;
+      font-weight: 800;
+    }
+    .mortgage-field input,
+    .mortgage-field select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid #C9D7D1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    .mortgage-field input[aria-invalid="true"],
+    .mortgage-field select[aria-invalid="true"] {
+      border-color: var(--danger);
+      background: #FFFAFA;
+    }
+    .input-with-unit {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+    }
+    .input-unit {
+      color: var(--muted);
+      font-size: .9rem;
+      white-space: nowrap;
+    }
+    .quick-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .quick-button,
+    .chart-tab,
+    .chart-scheme-button {
+      min-height: 38px;
+      padding: 7px 12px;
+      border: 1px solid #C9DAD3;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--primary);
+      font-size: .84rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .quick-button[aria-pressed="true"],
+    .chart-tab[aria-pressed="true"],
+    .chart-scheme-button[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    .mortgage-field-help {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .79rem;
+      line-height: 1.5;
+    }
+    .mortgage-field-error {
+      min-height: 0;
+      margin: 5px 0 0;
+      color: var(--danger);
+      font-size: .8rem;
+    }
+    .mortgage-field-error:empty { display: none; }
+    .mortgage-status {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: var(--danger);
+      font-size: .86rem;
+    }
+    .mortgage-results {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .mortgage-results[hidden] { display: none !important; }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 13px;
+    }
+    .comparison-card {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+    .comparison-card h3 {
+      margin: 0 0 4px;
+      color: var(--primary);
+      font-size: 1.08rem;
+    }
+    .comparison-subtitle {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .comparison-metrics {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .comparison-metric {
+      min-width: 0;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: #F5F8F6;
+    }
+    .comparison-metric span {
+      display: block;
+      color: var(--muted);
+      font-size: .77rem;
+    }
+    .comparison-metric strong {
+      display: block;
+      margin-top: 2px;
+      color: var(--text);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    .comparison-metric.emphasis {
+      background: #EAF3F0;
+    }
+    .comparison-metric.emphasis strong { color: var(--primary); }
+    .comparison-footnote {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+    .chart-section {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+    .chart-section h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+    .chart-description {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .chart-shell {
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #FCFDFC;
+    }
+    .mortgage-chart {
+      display: block;
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 15px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+    }
+    .chart-caption {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+    .mortgage-explanation {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 13px;
+      background: #F5F8F6;
+    }
+    .mortgage-explanation h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: .95rem;
+    }
+    .mortgage-explanation p {
+      margin: 0;
+      color: #526267;
+      font-size: .88rem;
+    }
+    .mortgage-explanation + .mortgage-explanation { margin-top: 9px; }
+    .mortgage-disclaimer {
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid #F0E2D9;
+      border-radius: 13px;
+      background: #FFF8F4;
+      color: #655B57;
+      font-size: .82rem;
+    }
+    .mortgage-disclaimer strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .mortgage-privacy {
+      margin: 10px 0 0;
+      color: var(--success);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
     @media (min-width: 620px) {
       .hero { padding-top: 54px; }
       .mascot-wrap, .mascot { width: 100px; height: 100px; }
       .mascot-wrap { flex-basis: 100px; }
       .tool-card { padding: 24px; }
+      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mortgage-input-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .comparison-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .steps { grid-template-columns: repeat(3, 1fr); }
       .step { align-items: flex-start; }
       .calculator-section { padding: 30px; }
@@ -684,6 +958,22 @@
             <span>約 3 分鐘</span>
             <span class="meta-dot" aria-hidden="true"></span>
             <span>簡單試算</span>
+          </div>
+          <span class="card-action">開始試算　→</span>
+        </a>
+
+        <a class="tool-card" href="#mortgage-calculator" aria-label="房貸月付金計算機，開始試算">
+          <div class="card-topline">
+            <span class="category-tag">房產首購</span>
+            <span class="level-tag">進階試算</span>
+          </div>
+          <h3 class="card-title">房貸月付金計算機</h3>
+          <p class="card-description">比較本利均攤與本金均攤，估算寬限期前後的月付與總利息。</p>
+          <p class="card-audience"><strong>適合誰：</strong>想先估每月要繳多少、比較寬限期與還款方式的首購族。</p>
+          <div class="card-meta">
+            <span>約 3 分鐘</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>雙方式比較</span>
           </div>
           <span class="card-action">開始試算　→</span>
         </a>
@@ -866,15 +1156,187 @@
       </div>
       <p class="privacy-note">🔒 隱私說明：試算只在使用者瀏覽器內運算，輸入資料不會傳送或儲存。</p>
     </section>
+
+    <section class="calculator-section mortgage-calculator" id="mortgage-calculator" aria-labelledby="mortgage-title">
+      <a class="back-overview" href="#tools-overview">← 回工具總覽</a>
+      <div class="calculator-heading">
+        <p class="eyebrow">房產首購工具</p>
+        <h2 id="mortgage-title">房貸月付金計算機</h2>
+        <p>輸入貸款金額、年限與利率，即時比較兩種還款方式，以及寬限期前後的月付差異。</p>
+      </div>
+      <p class="mortgage-intro">以下以固定年利率估算，寬限期內只繳利息、不償還本金。</p>
+
+      <div class="mortgage-input-grid">
+        <div class="mortgage-field">
+          <label for="mortgage-amount">貸款金額</label>
+          <div class="input-with-unit">
+            <input id="mortgage-amount" type="number" inputmode="decimal" min="0.01" max="100000" step="any" value="960" autocomplete="off" aria-describedby="mortgage-amount-help mortgage-amount-error">
+            <span class="input-unit">萬元</span>
+          </div>
+          <small class="mortgage-field-help" id="mortgage-amount-help">請填向銀行借款的金額，不是房屋總價；預設 960 萬元。</small>
+          <p class="mortgage-field-error" id="mortgage-amount-error" aria-live="polite"></p>
+        </div>
+
+        <div class="mortgage-field">
+          <label for="mortgage-years">貸款年限</label>
+          <div class="input-with-unit">
+            <input id="mortgage-years" type="number" inputmode="numeric" min="1" max="50" step="1" value="30" autocomplete="off" aria-describedby="mortgage-years-help mortgage-years-error">
+            <span class="input-unit">年</span>
+          </div>
+          <div class="quick-options" role="group" aria-label="貸款年限快選">
+            <button class="quick-button" type="button" data-mortgage-years="20" aria-pressed="false">20 年</button>
+            <button class="quick-button" type="button" data-mortgage-years="30" aria-pressed="true">30 年</button>
+            <button class="quick-button" type="button" data-mortgage-years="40" aria-pressed="false">40 年</button>
+          </div>
+          <small class="mortgage-field-help" id="mortgage-years-help">可使用快選，也可自行輸入 1～50 年的整數。</small>
+          <p class="mortgage-field-error" id="mortgage-years-error" aria-live="polite"></p>
+        </div>
+
+        <div class="mortgage-field">
+          <label for="mortgage-rate">年利率</label>
+          <div class="input-with-unit">
+            <input id="mortgage-rate" type="number" inputmode="decimal" min="0" max="20" step="0.001" value="2.5" autocomplete="off" aria-describedby="mortgage-rate-help mortgage-rate-error">
+            <span class="input-unit">%</span>
+          </div>
+          <div class="quick-options" role="group" aria-label="年利率快選">
+            <button class="quick-button" type="button" data-mortgage-rate="2" aria-pressed="false">2.0%</button>
+            <button class="quick-button" type="button" data-mortgage-rate="2.25" aria-pressed="false">2.25%</button>
+            <button class="quick-button" type="button" data-mortgage-rate="2.5" aria-pressed="true">2.5%</button>
+            <button class="quick-button" type="button" data-mortgage-rate="2.75" aria-pressed="false">2.75%</button>
+            <button class="quick-button" type="button" data-mortgage-rate="3" aria-pressed="false">3.0%</button>
+          </div>
+          <small class="mortgage-field-help" id="mortgage-rate-help">可選常用利率，也可自行輸入；允許 0%，最高 20%。</small>
+          <p class="mortgage-field-error" id="mortgage-rate-error" aria-live="polite"></p>
+        </div>
+
+        <div class="mortgage-field">
+          <label for="mortgage-grace">寬限期</label>
+          <div class="input-with-unit">
+            <select id="mortgage-grace" aria-describedby="mortgage-grace-help mortgage-grace-error">
+              <option value="0" selected>0 年（無寬限期）</option>
+              <option value="1">1 年</option>
+              <option value="2">2 年</option>
+              <option value="3">3 年</option>
+              <option value="4">4 年</option>
+              <option value="5">5 年</option>
+            </select>
+            <span class="input-unit">0～5 年</span>
+          </div>
+          <small class="mortgage-field-help" id="mortgage-grace-help">寬限期內只繳利息、不還本金；寬限期不可大於或等於貸款年限。</small>
+          <p class="mortgage-field-error" id="mortgage-grace-error" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <p class="mortgage-status" id="mortgage-status" role="status" aria-live="polite"></p>
+
+      <section class="mortgage-results" id="mortgage-results" aria-labelledby="mortgage-results-title">
+        <h3 class="result-heading" id="mortgage-results-title">兩種還款方式比較</h3>
+        <div class="result-hero">
+          <p class="result-hero-label">目前條件下，兩種方式的總利息差額</p>
+          <p class="result-main-value" id="mortgage-interest-difference">—</p>
+          <p class="result-subvalue" id="mortgage-interest-difference-note"></p>
+        </div>
+
+        <div class="comparison-grid" style="margin-top:13px">
+          <article class="comparison-card" aria-labelledby="annuity-title">
+            <h3 id="annuity-title">本利均攤</h3>
+            <p class="comparison-subtitle">寬限期後，每月本息固定</p>
+            <div class="comparison-metrics">
+              <div class="comparison-metric">
+                <span>寬限期月付</span>
+                <strong id="annuity-grace-payment">—</strong>
+              </div>
+              <div class="comparison-metric emphasis">
+                <span>寬限後每月月付</span>
+                <strong id="annuity-after-payment">—</strong>
+              </div>
+              <div class="comparison-metric">
+                <span>總利息</span>
+                <strong id="annuity-total-interest">—</strong>
+              </div>
+              <div class="comparison-metric">
+                <span>總還款</span>
+                <strong id="annuity-total-repayment">—</strong>
+              </div>
+            </div>
+            <p class="comparison-footnote" id="annuity-payment-note">每月月付固定，較容易安排固定預算。</p>
+          </article>
+
+          <article class="comparison-card" aria-labelledby="equal-principal-title">
+            <h3 id="equal-principal-title">本金均攤</h3>
+            <p class="comparison-subtitle">每月償還固定本金，月付逐期下降</p>
+            <div class="comparison-metrics">
+              <div class="comparison-metric">
+                <span>寬限期月付</span>
+                <strong id="principal-grace-payment">—</strong>
+              </div>
+              <div class="comparison-metric emphasis">
+                <span>寬限後首期月付</span>
+                <strong id="principal-first-payment">—</strong>
+              </div>
+              <div class="comparison-metric">
+                <span>寬限後末期月付</span>
+                <strong id="principal-last-payment">—</strong>
+              </div>
+              <div class="comparison-metric">
+                <span>總利息</span>
+                <strong id="principal-total-interest">—</strong>
+              </div>
+              <div class="comparison-metric">
+                <span>總還款</span>
+                <strong id="principal-total-repayment">—</strong>
+              </div>
+            </div>
+            <p class="comparison-footnote">前期月付較高，之後隨利息減少而逐月下降。</p>
+          </article>
+        </div>
+
+        <div class="chart-section">
+          <h3>還款變化圖</h3>
+          <p class="chart-description">切換還款方式與圖表，即可查看每期月付組成或剩餘本金變化。</p>
+          <div class="chart-controls" role="group" aria-label="選擇圖表還款方式">
+            <button class="chart-scheme-button" type="button" data-chart-scheme="annuity" aria-pressed="true">本利均攤</button>
+            <button class="chart-scheme-button" type="button" data-chart-scheme="principal" aria-pressed="false">本金均攤</button>
+          </div>
+          <div class="chart-controls" role="group" aria-label="選擇圖表內容">
+            <button class="chart-tab" type="button" data-chart-view="payment" aria-pressed="true">每月月付與組成</button>
+            <button class="chart-tab" type="button" data-chart-view="balance" aria-pressed="false">剩餘本金</button>
+          </div>
+          <div class="chart-shell">
+            <svg class="mortgage-chart" id="mortgage-chart" viewBox="0 0 420 300" role="img" aria-label="房貸每月還款變化圖"></svg>
+          </div>
+          <div class="chart-legend" id="mortgage-chart-legend" aria-label="圖表圖例"></div>
+          <p class="chart-caption" id="mortgage-chart-caption"></p>
+        </div>
+
+        <div class="mortgage-explanation">
+          <h4>兩種還款方式怎麼選？</h4>
+          <p id="mortgage-method-explanation"></p>
+        </div>
+        <div class="mortgage-explanation">
+          <h4>寬限期會帶來什麼影響？</h4>
+          <p id="mortgage-grace-explanation"></p>
+        </div>
+        <div class="mortgage-explanation">
+          <h4>這次使用的條件</h4>
+          <p id="mortgage-conditions"></p>
+        </div>
+        <div class="mortgage-disclaimer">
+          <strong>試算提醒</strong>
+          本試算僅供參考，不代表銀行核貸結果，實際利率、額度與條件以銀行審核為準。
+        </div>
+        <p class="mortgage-privacy">🔒 隱私說明：試算只在使用者瀏覽器內運算，輸入資料不會傳送或儲存。</p>
+      </section>
+    </section>
   </main>
 
   <footer>
     <div class="footer-inner">
       <p class="footer-title">想繼續學習或取得課程資訊？</p>
       <nav class="footer-links" aria-label="相關連結">
-        <!-- TODO：將 href="#" 替換成正式 LINE 官方帳號網址。 -->
+        <!-- LINE 官方帳號正式網址 -->
         <a class="footer-link primary" href="https://line.me/R/ti/p/@bmo9009b">LINE 官方</a>
-        <!-- TODO：將 href="#" 替換成正式上課連結。 -->
+        <!-- Google Meet 正式上課網址 -->
         <a class="footer-link" href="https://meet.google.com/ctk-bmjk-rfb">上課連結</a>
         <a class="footer-link home" href="index.html">回官網</a>
       </nav>
@@ -889,7 +1351,7 @@
     /*
       未來擴充資料結構：
       五大分類固定定義於此，但目前只有實際上架的工具會顯示在畫面上。
-      新增工具時，新增 TOOL_CATALOG 項目並提供獨立工具頁，不要顯示空分類或假工具。
+      新增工具時，新增 TOOL_CATALOG 項目與對應工具區塊；不要顯示空分類或假工具。
     */
     const TOOL_CATEGORIES = [
       { id: "homebuying", name: "房產首購" },
@@ -906,6 +1368,13 @@
         name: "買得起嗎？",
         description: "估算購屋預算與每月房貸負擔。",
         path: "#calculator"
+      },
+      {
+        id: "mortgage-monthly-payment",
+        categoryId: "homebuying",
+        name: "房貸月付金計算機",
+        description: "比較本利均攤、本金均攤與寬限期的月付及總利息。",
+        path: "#mortgage-calculator"
       }
     ];
 
@@ -1212,6 +1681,407 @@
         }
       });
     });
+
+    /*
+     * 房貸月付金計算機
+     * 使用獨立 mortgage* 命名，避免與原有「買得起嗎」函式及欄位衝突。
+     */
+    const mortgageMoneyFormatter = new Intl.NumberFormat("zh-TW", {
+      maximumFractionDigits: 0
+    });
+
+    function mortgageFormatMoney(value) {
+      if (!Number.isFinite(value)) return "—";
+      return `NT$ ${mortgageMoneyFormatter.format(Math.round(value))}`;
+    }
+
+    function mortgageSetError(fieldId, message) {
+      const input = document.getElementById(`mortgage-${fieldId}`);
+      const error = document.getElementById(`mortgage-${fieldId}-error`);
+      if (!input || !error) return;
+      if (message) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+      error.textContent = message || "";
+    }
+
+    function mortgageReadInputs() {
+      const amountInput = document.getElementById("mortgage-amount");
+      const yearsInput = document.getElementById("mortgage-years");
+      const rateInput = document.getElementById("mortgage-rate");
+      const graceInput = document.getElementById("mortgage-grace");
+
+      const raw = {
+        amount: amountInput.value.trim(),
+        years: yearsInput.value.trim(),
+        rate: rateInput.value.trim(),
+        grace: graceInput.value.trim()
+      };
+      const values = {
+        amountWan: Number(raw.amount),
+        years: Number(raw.years),
+        ratePercent: Number(raw.rate),
+        graceYears: Number(raw.grace)
+      };
+
+      const errors = { amount: "", years: "", rate: "", grace: "" };
+
+      if (!raw.amount) errors.amount = "請填寫貸款金額。";
+      else if (!Number.isFinite(values.amountWan) || values.amountWan <= 0) errors.amount = "貸款金額必須是大於 0 的有效數字。";
+      else if (values.amountWan > 100000) errors.amount = "貸款金額請勿超過 100,000 萬元。";
+
+      if (!raw.years) errors.years = "請填寫貸款年限。";
+      else if (!Number.isFinite(values.years) || !Number.isInteger(values.years) || values.years <= 0) errors.years = "貸款年限必須是大於 0 的整數。";
+      else if (values.years > 50) errors.years = "貸款年限最多 50 年。";
+
+      if (!raw.rate) errors.rate = "請填寫年利率。";
+      else if (!Number.isFinite(values.ratePercent) || values.ratePercent < 0) errors.rate = "年利率不可小於 0%。";
+      else if (values.ratePercent > 20) errors.rate = "年利率請勿超過 20%。";
+
+      if (!raw.grace || !Number.isFinite(values.graceYears) || !Number.isInteger(values.graceYears) || values.graceYears < 0 || values.graceYears > 5) {
+        errors.grace = "寬限期請選擇 0～5 年。";
+      } else if (Number.isFinite(values.years) && values.graceYears >= values.years) {
+        errors.grace = "寬限期不可大於或等於貸款年限。";
+      }
+
+      Object.entries(errors).forEach(([key, message]) => mortgageSetError(key, message));
+      const firstError = Object.keys(errors).find((key) => errors[key]);
+      if (firstError) {
+        document.getElementById("mortgage-results").hidden = true;
+        document.getElementById("mortgage-status").textContent = "請修正上方欄位後，系統就會重新試算。";
+        return null;
+      }
+
+      document.getElementById("mortgage-status").textContent = "";
+      return values;
+    }
+
+    function mortgageBuildSchedule(principal, monthlyRate, totalMonths, graceMonths, method) {
+      const amortMonths = totalMonths - graceMonths;
+      if (!(principal > 0) || !(amortMonths > 0) || !Number.isFinite(monthlyRate)) {
+        throw new Error("無效的房貸試算條件。");
+      }
+
+      const gracePayment = principal * monthlyRate;
+      let balance = principal;
+      let totalInterest = 0;
+      const schedule = [];
+
+      for (let month = 1; month <= graceMonths; month += 1) {
+        const interest = balance * monthlyRate;
+        totalInterest += interest;
+        schedule.push({
+          month,
+          principal: 0,
+          interest,
+          payment: interest,
+          balance
+        });
+      }
+
+      let annuityPayment = 0;
+      if (method === "annuity") {
+        if (monthlyRate === 0) {
+          annuityPayment = principal / amortMonths;
+        } else {
+          const growth = Math.pow(1 + monthlyRate, amortMonths);
+          annuityPayment = principal * monthlyRate * growth / (growth - 1);
+        }
+      }
+
+      let firstPayment = 0;
+      let lastPayment = 0;
+      const fixedPrincipal = principal / amortMonths;
+
+      for (let period = 1; period <= amortMonths; period += 1) {
+        const month = graceMonths + period;
+        const interest = balance * monthlyRate;
+        let principalPaid;
+        let payment;
+
+        if (method === "annuity") {
+          principalPaid = period === amortMonths ? balance : annuityPayment - interest;
+          payment = principalPaid + interest;
+        } else {
+          principalPaid = period === amortMonths ? balance : fixedPrincipal;
+          payment = principalPaid + interest;
+        }
+
+        if (!Number.isFinite(principalPaid) || !Number.isFinite(payment) || principalPaid < 0 || payment < 0) {
+          throw new Error("試算數值超出可計算範圍，請調整輸入條件。");
+        }
+
+        balance = Math.max(0, balance - principalPaid);
+        totalInterest += interest;
+        schedule.push({
+          month,
+          principal: principalPaid,
+          interest,
+          payment,
+          balance
+        });
+
+        if (period === 1) firstPayment = payment;
+        if (period === amortMonths) lastPayment = payment;
+      }
+
+      const totalRepayment = principal + totalInterest;
+      if (![totalInterest, totalRepayment, firstPayment, lastPayment, gracePayment].every(Number.isFinite)) {
+        throw new Error("試算結果超出可顯示範圍，請調整輸入條件。");
+      }
+
+      return {
+        gracePayment,
+        firstPayment,
+        lastPayment,
+        totalInterest,
+        totalRepayment,
+        schedule
+      };
+    }
+
+    function mortgageSetQuickButtons(selector, value) {
+      document.querySelectorAll(selector).forEach((button) => {
+        const buttonValue = Number(button.dataset.mortgageYears ?? button.dataset.mortgageRate);
+        button.setAttribute("aria-pressed", buttonValue === value ? "true" : "false");
+      });
+    }
+
+    function mortgageChartShortMoney(value) {
+      if (value >= 10000) {
+        const tenThousandsValue = value / 10000;
+        const digits = tenThousandsValue >= 100 || Math.abs(tenThousandsValue - Math.round(tenThousandsValue)) < 0.05 ? 0 : 1;
+        return `${tenThousandsValue.toFixed(digits)}萬`;
+      }
+      return mortgageMoneyFormatter.format(Math.round(value));
+    }
+
+    function mortgageSampleSchedule(schedule, maxPoints) {
+      if (schedule.length <= maxPoints) return schedule;
+      const sampled = [];
+      const lastIndex = schedule.length - 1;
+      const count = maxPoints - 1;
+      for (let i = 0; i <= count; i += 1) {
+        sampled.push(schedule[Math.round(i * lastIndex / count)]);
+      }
+      return sampled;
+    }
+
+    function mortgageRenderChart(result, method, view, principal, totalMonths, years) {
+      const svg = document.getElementById("mortgage-chart");
+      const legend = document.getElementById("mortgage-chart-legend");
+      const caption = document.getElementById("mortgage-chart-caption");
+      const data = result.schedule;
+      let sampled = mortgageSampleSchedule(data, 100);
+      const compactChart = window.matchMedia("(max-width: 420px)").matches;
+      const width = compactChart ? 260 : 420;
+      const height = 300;
+      const left = compactChart ? 52 : 60;
+      const right = compactChart ? 8 : 12;
+      const top = 18;
+      const bottom = 48;
+      const plotWidth = width - left - right;
+      const plotHeight = height - top - bottom;
+
+      let series;
+      let maxValue;
+      let labels;
+
+      if (view === "payment") {
+        series = [
+          { key: "payment", label: "每月月付", color: "#285966", width: 3 },
+          { key: "principal", label: "償還本金", color: "#8CB8AC", width: 2.5 },
+          { key: "interest", label: "當期利息", color: "#E88973", width: 2.5 }
+        ];
+        maxValue = Math.max(...sampled.map((item) => item.payment), 1);
+        labels = series;
+        caption.textContent = method === "annuity"
+          ? "本利均攤：寬限期後每月本息大致固定；其中本金占比逐漸增加、利息占比逐漸下降。"
+          : "本金均攤：每月償還本金固定，利息逐月下降，因此每月總月付也會逐期減少。";
+      } else {
+        const balancePoints = [{ month: 0, balance: principal }, ...sampled];
+        series = [{ key: "balance", label: "剩餘本金", color: "#285966", width: 3 }];
+        maxValue = principal;
+        labels = series;
+        // 保留完整逐月資料的期數座標，圖上以抽樣點呈現。
+        sampled = balancePoints;
+        caption.textContent = "剩餘本金曲線：寬限期內本金維持不變；開始攤還後，隨每期償還本金而逐漸下降。";
+      }
+
+      const rawMax = Math.max(maxValue, 1);
+      const roughStep = rawMax / 4;
+      const magnitude = Math.pow(10, Math.floor(Math.log10(roughStep || 1)));
+      const step = Math.max(magnitude, Math.ceil(roughStep / magnitude) * magnitude);
+      const axisMax = step * 4;
+      const x = (month) => left + (month / totalMonths) * plotWidth;
+      const y = (value) => top + plotHeight - (value / axisMax) * plotHeight;
+
+      let markup = "";
+      for (let tick = 0; tick <= 4; tick += 1) {
+        const value = step * tick;
+        const yy = y(value);
+        markup += `<line x1="${left}" y1="${yy}" x2="${width - right}" y2="${yy}" stroke="#E5ECE8" stroke-width="1"/>`;
+        markup += `<text x="${left - 9}" y="${yy + 4}" text-anchor="end" fill="#68777A" font-size="12">${mortgageChartShortMoney(value)}</text>`;
+      }
+
+      const xTicks = [0, 0.25, 0.5, 0.75, 1];
+      xTicks.forEach((fraction) => {
+        const xx = left + fraction * plotWidth;
+        const yearLabel = years * fraction;
+        const displayYear = Number.isInteger(yearLabel) ? String(yearLabel) : yearLabel.toFixed(1);
+        markup += `<line x1="${xx}" y1="${top}" x2="${xx}" y2="${top + plotHeight}" stroke="#F0F3F1" stroke-width="1"/>`;
+        markup += `<text x="${xx}" y="${height - 20}" text-anchor="middle" fill="#68777A" font-size="12">${displayYear}年</text>`;
+      });
+
+      markup += `<line x1="${left}" y1="${top}" x2="${left}" y2="${top + plotHeight}" stroke="#AEBDB6" stroke-width="1.3"/>`;
+      markup += `<line x1="${left}" y1="${top + plotHeight}" x2="${width - right}" y2="${top + plotHeight}" stroke="#AEBDB6" stroke-width="1.3"/>`;
+      markup += `<text x="${(left + width - right) / 2}" y="${height - 2}" text-anchor="middle" fill="#68777A" font-size="12">貸款時間（年）</text>`;
+      markup += `<text x="17" y="${top + plotHeight / 2}" text-anchor="middle" fill="#68777A" font-size="12" transform="rotate(-90 17 ${top + plotHeight / 2})">金額（元）</text>`;
+
+      series.forEach((item) => {
+        const points = sampled.map((record) => {
+          const value = view === "balance" ? record.balance : record[item.key];
+          return `${x(record.month)},${y(value)}`;
+        }).join(" ");
+        markup += `<polyline points="${points}" fill="none" stroke="${item.color}" stroke-width="${item.width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      });
+
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = markup;
+      svg.setAttribute("aria-label", view === "payment"
+        ? `${method === "annuity" ? "本利均攤" : "本金均攤"}每月月付、償還本金與利息變化圖`
+        : `${method === "annuity" ? "本利均攤" : "本金均攤"}剩餘本金變化圖`);
+
+      legend.innerHTML = labels.map((item) =>
+        `<span class="legend-item"><span class="legend-dot" style="background:${item.color}"></span>${item.label}</span>`
+      ).join("");
+    }
+
+    let mortgageLatestResults = null;
+    let mortgageChartMethod = "annuity";
+    let mortgageChartView = "payment";
+
+    function mortgageRenderResults(values) {
+      const principal = values.amountWan * 10000;
+      const totalMonths = values.years * 12;
+      const graceMonths = values.graceYears * 12;
+      const monthlyRate = values.ratePercent / 100 / 12;
+
+      const annuity = mortgageBuildSchedule(principal, monthlyRate, totalMonths, graceMonths, "annuity");
+      const equalPrincipal = mortgageBuildSchedule(principal, monthlyRate, totalMonths, graceMonths, "principal");
+
+      document.getElementById("mortgage-results").hidden = false;
+
+      const interestDifference = Math.abs(annuity.totalInterest - equalPrincipal.totalInterest);
+      const lowerInterestMethod = annuity.totalInterest <= equalPrincipal.totalInterest ? "本利均攤" : "本金均攤";
+      document.getElementById("mortgage-interest-difference").textContent = mortgageFormatMoney(interestDifference);
+      document.getElementById("mortgage-interest-difference-note").textContent =
+        `${lowerInterestMethod}的總利息較少；以上以相同貸款金額、利率、年限及寬限期比較。`;
+
+      const graceText = values.graceYears === 0 ? "無寬限期" : `${mortgageFormatMoney(annuity.gracePayment)}／月`;
+      document.getElementById("annuity-grace-payment").textContent = graceText;
+      document.getElementById("principal-grace-payment").textContent = graceText;
+      document.getElementById("annuity-after-payment").textContent = `${mortgageFormatMoney(annuity.firstPayment)}／月`;
+      document.getElementById("principal-first-payment").textContent = `${mortgageFormatMoney(equalPrincipal.firstPayment)}／月`;
+      document.getElementById("principal-last-payment").textContent = `${mortgageFormatMoney(equalPrincipal.lastPayment)}／月`;
+      document.getElementById("annuity-total-interest").textContent = mortgageFormatMoney(annuity.totalInterest);
+      document.getElementById("principal-total-interest").textContent = mortgageFormatMoney(equalPrincipal.totalInterest);
+      document.getElementById("annuity-total-repayment").textContent = mortgageFormatMoney(annuity.totalRepayment);
+      document.getElementById("principal-total-repayment").textContent = mortgageFormatMoney(equalPrincipal.totalRepayment);
+
+      document.getElementById("annuity-payment-note").textContent = values.graceYears > 0
+        ? `寬限期每月只繳利息；寬限期結束後，剩餘 ${totalMonths - graceMonths} 期固定月付。`
+        : `沒有寬限期，從第一期開始攤還本金；之後每月本息固定。`;
+
+      const methodExplanation = interestDifference < 0.5
+        ? "以這組條件來看，兩種方式的總利息相同（或差異小於 1 元）。本利均攤在寬限期結束後維持固定月付，較容易安排每月預算；本金均攤前期月付較高、之後逐月下降，適合前期現金流較充裕的人。"
+        : lowerInterestMethod === "本金均攤"
+          ? `以這組條件來看，本金均攤的總利息較少，約比本利均攤少 ${mortgageFormatMoney(interestDifference)}。本金均攤每月償還固定本金，所以前期月付較高、之後逐月下降，適合前期現金流較充裕、希望減少總利息的人。本利均攤則在寬限期結束後維持固定月付，較容易安排每月預算，適合重視現金流穩定的人。`
+          : `以這組條件來看，本利均攤的總利息較少，約比本金均攤少 ${mortgageFormatMoney(interestDifference)}。本利均攤在寬限期結束後維持固定月付，較容易安排每月預算；本金均攤前期月付較高、之後逐月下降，適合前期現金流較充裕、希望減少總利息的人。`;
+      document.getElementById("mortgage-method-explanation").textContent = methodExplanation;
+
+      const graceExplanation = values.graceYears === 0
+        ? "目前設定為 0 年，沒有寬限期，從第一期就開始償還本金。若改用寬限期，前幾年每月支出會先降低，但本金在寬限期內不會減少。"
+        : `目前設定 ${values.graceYears} 年寬限期，這段期間每月只繳約 ${mortgageFormatMoney(annuity.gracePayment)} 利息，本金仍維持 ${mortgageFormatMoney(principal)}。寬限期結束後，剩餘 ${values.years - values.graceYears} 年要攤還全部本金，月付會比一開始就還本金時高；通常也會增加總利息。${values.ratePercent === 0 ? "目前利率為 0%，因此寬限期不會產生利息，但仍會縮短後續還本時間。" : ""}`;
+      document.getElementById("mortgage-grace-explanation").textContent = graceExplanation;
+
+      document.getElementById("mortgage-conditions").textContent =
+        `貸款金額 ${values.amountWan.toLocaleString("zh-TW")} 萬元｜年利率 ${values.ratePercent.toLocaleString("zh-TW", { maximumFractionDigits: 3 })}%｜貸款年限 ${values.years} 年（${totalMonths} 期）｜寬限期 ${values.graceYears} 年｜寬限後攤還 ${totalMonths - graceMonths} 期。`;
+
+      mortgageLatestResults = { annuity, principal: equalPrincipal, principalAmount: principal, totalMonths, years: values.years };
+      mortgageRenderActiveChart();
+    }
+
+    function mortgageRenderActiveChart() {
+      if (!mortgageLatestResults) return;
+      document.querySelectorAll("[data-chart-scheme]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.chartScheme === mortgageChartMethod ? "true" : "false");
+      });
+      document.querySelectorAll("[data-chart-view]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.chartView === mortgageChartView ? "true" : "false");
+      });
+      const result = mortgageChartMethod === "annuity" ? mortgageLatestResults.annuity : mortgageLatestResults.principal;
+      mortgageRenderChart(
+        result,
+        mortgageChartMethod,
+        mortgageChartView,
+        mortgageLatestResults.principalAmount,
+        mortgageLatestResults.totalMonths,
+        mortgageLatestResults.years
+      );
+    }
+
+    function mortgageUpdateCalculator() {
+      const values = mortgageReadInputs();
+      if (!values) return;
+      mortgageSetQuickButtons("[data-mortgage-years]", values.years);
+      mortgageSetQuickButtons("[data-mortgage-rate]", values.ratePercent);
+      try {
+        mortgageRenderResults(values);
+        document.getElementById("mortgage-status").textContent = "已依目前輸入條件即時更新。";
+      } catch (error) {
+        console.error("房貸月付金試算發生錯誤：", error);
+        document.getElementById("mortgage-results").hidden = true;
+        document.getElementById("mortgage-status").textContent = "目前條件無法完成試算，請檢查輸入數字或調整貸款年限。";
+      }
+    }
+
+    ["mortgage-amount", "mortgage-years", "mortgage-rate", "mortgage-grace"].forEach((id) => {
+      const input = document.getElementById(id);
+      input.addEventListener("input", mortgageUpdateCalculator);
+      input.addEventListener("change", mortgageUpdateCalculator);
+    });
+
+    document.querySelectorAll("[data-mortgage-years]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("mortgage-years").value = button.dataset.mortgageYears;
+        mortgageUpdateCalculator();
+      });
+    });
+
+    document.querySelectorAll("[data-mortgage-rate]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("mortgage-rate").value = button.dataset.mortgageRate;
+        mortgageUpdateCalculator();
+      });
+    });
+
+    document.querySelectorAll("[data-chart-scheme]").forEach((button) => {
+      button.addEventListener("click", () => {
+        mortgageChartMethod = button.dataset.chartScheme;
+        mortgageRenderActiveChart();
+      });
+    });
+
+    document.querySelectorAll("[data-chart-view]").forEach((button) => {
+      button.addEventListener("click", () => {
+        mortgageChartView = button.dataset.chartView;
+        mortgageRenderActiveChart();
+      });
+    });
+
+    // 頁面載入後，以預設條件顯示第一次試算結果。
+    mortgageUpdateCalculator();
+
   </script>
 </body>
 </html>
