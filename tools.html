@@ -3,2350 +3,427 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="學校學不到的事實用小工具：依照買房預算、房貸月付、新青安、寬限期、換屋與 ETF 投資問題，快速找到適合自己的試算工具。">
   <meta name="theme-color" content="#F5F7F5">
+  <meta name="description" content="學校學不到的事｜實用小工具總覽。用問題找工具，快速找到適合你的買房與理財試算器。">
   <title>實用小工具｜學校學不到的事</title>
-
-  <!--
-    【頁尾連結】
-    LINE 官方與 Google Meet 上課連結已設定為正式網址。
-
-    【圖片】
-    請將 mascot-384.jpg 放在本 tools.html 同一個資料夾。
-  -->
-
   <style>
     :root {
-      --primary: #285966;
-      --mint: #8CB8AC;
-      --background: #F5F7F5;
-      --accent: #E88973;
+      --bg: #F5F7F5;
       --card: #FFFFFF;
-      --text: #29383B;
-      --muted: #68777A;
-      --line: #E2EAE6;
+      --text: #253539;
+      --muted: #64757A;
+      --primary: #285966;
+      --primary-2: #3E7A6E;
+      --line: #E0EAE6;
       --soft: #EDF4F1;
-      --danger: #B84242;
-      --danger-bg: #FFF1F0;
-      --success: #2F705E;
-      --shadow: 0 12px 32px rgba(40, 89, 102, 0.07);
-      --radius: 20px;
-      --content-width: 900px;
+      --soft-2: #F8FBF9;
+      --accent: #E88973;
+      --shadow: 0 12px 34px rgba(40,89,102,.08);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --content: 1160px;
     }
-
     * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 18px;
-    }
-
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--background);
+      background: linear-gradient(180deg, #F7FAF8 0%, var(--bg) 100%);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
-        "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.62;
       -webkit-text-size-adjust: 100%;
     }
-
+    img { display: block; max-width: 100%; }
     a { color: inherit; }
-    button, input { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-
-    .skip-link {
-      position: absolute;
-      left: 12px;
-      top: -60px;
-      z-index: 20;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-    }
-    .skip-link:focus { top: 10px; }
-
+    button { font: inherit; }
     .site-header {
-      background: rgba(255,255,255,.82);
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .header-inner {
-      width: min(100% - 36px, var(--content-width));
+      width: min(100% - 32px, var(--content));
+      margin: 0 auto;
       min-height: 58px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .back-home {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: var(--primary);
-      font-weight: 700;
-      text-decoration: none;
+    .brand {
+      font-size: .84rem; color: var(--muted); letter-spacing: .04em; font-weight: 700;
     }
-    .site-name {
-      color: var(--muted);
-      font-size: .82rem;
-      letter-spacing: .04em;
+    .header-link {
+      text-decoration: none; color: var(--primary); font-weight: 800; min-height: 44px;
+      display: inline-flex; align-items: center;
     }
-
     main {
-      width: min(100% - 36px, var(--content-width));
-      margin: 0 auto;
+      width: min(100% - 32px, var(--content));
+      margin: 0 auto; padding: 20px 0 44px;
     }
-
     .hero {
-      padding: 42px 0 25px;
-    }
-    .hero-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      display: grid; gap: 18px; padding: 18px 0 14px;
     }
     .eyebrow {
-      margin: 0 0 8px;
-      color: var(--primary);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .12em;
+      display: inline-flex; align-items: center; gap: 8px;
+      margin: 0 0 8px; font-size: .9rem; color: var(--primary); font-weight: 800;
     }
-    h1, h2, h3, h4, p { margin-top: 0; }
-    h1 {
-      margin-bottom: 9px;
-      color: var(--primary);
-      font-size: clamp(2rem, 8vw, 2.7rem);
-      line-height: 1.2;
-      letter-spacing: -.035em;
+    .hero h1 {
+      margin: 0; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.12; letter-spacing: -.04em;
     }
-    .hero-description {
-      max-width: 590px;
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 1rem;
+    .hero p {
+      margin: 10px 0 0; color: var(--muted); font-size: clamp(1rem, 3.6vw, 1.1rem);
     }
-    .mascot-wrap {
-      flex: 0 0 82px;
-      width: 82px;
-      height: 82px;
-      display: grid;
-      place-items: center;
+    .hero-grid {
+      display: grid; gap: 14px;
     }
-    .mascot {
-      display: block;
-      width: 82px;
-      height: 82px;
-      object-fit: contain;
-      border-radius: 18px;
+    .hero-card, .privacy-card {
+      background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 16px 18px; box-shadow: 0 8px 26px rgba(40,89,102,.04);
     }
-    .assistant-note {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 20px;
-      padding: 11px 14px;
-      border: 1px solid #DCE9E3;
-      border-radius: 14px;
-      background: rgba(255,255,255,.72);
-      color: #53666A;
-      font-size: .9rem;
+    .hero-card strong, .privacy-card strong { color: var(--primary); }
+    .hero-card small, .privacy-card small { color: var(--muted); font-size: .85rem; }
+    .filter-wrap { margin-top: 10px; }
+    .filter-label {
+      margin: 0 0 10px; color: var(--muted); font-size: .92rem; font-weight: 700;
     }
-    .assistant-note strong { color: var(--primary); }
-
-    .section {
-      margin-top: 22px;
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 10px;
     }
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+    .filter-btn {
+      border: 1px solid #D4E2DC; background: #fff; color: #51656A; border-radius: 999px;
+      min-height: 44px; padding: 10px 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
     }
-    .section-heading h2 {
-      margin: 0;
-      color: var(--text);
-      font-size: 1.28rem;
-      letter-spacing: -.02em;
-    }
-    .section-heading p {
-      margin: 3px 0 0;
-      color: var(--muted);
-      font-size: .88rem;
-    }
-
-    .tool-card {
-      display: block;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--card);
-      box-shadow: var(--shadow);
-      text-decoration: none;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .tool-card:hover {
-      transform: translateY(-2px);
-      border-color: #B8D1C8;
-      box-shadow: 0 16px 36px rgba(40, 89, 102, .11);
-    }
-    .tool-card:focus-visible, .back-home:focus-visible, .footer-link:focus-visible,
-    .back-overview:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 3px solid rgba(232,137,115,.55);
-      outline-offset: 3px;
-    }
-    .card-topline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 13px;
-    }
-    .category-tag, .level-tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 27px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: .78rem;
-      font-weight: 700;
-    }
-    .category-tag {
-      background: #EAF3F0;
-      color: var(--primary);
-    }
-    .level-tag {
-      background: #F2F5F3;
-      color: #637276;
-    }
-    .card-title {
-      margin: 0 0 6px;
-      color: var(--primary);
-      font-size: 1.42rem;
-      line-height: 1.35;
-    }
-    .card-description {
-      margin: 0;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-    .card-audience {
-      margin: 15px 0 0;
-      color: var(--text);
-      font-size: .9rem;
-    }
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: .82rem;
-    }
-    .meta-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--mint);
-    }
-    .card-action {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      margin-top: 17px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 750;
-      text-align: center;
-    }
-    .tool-card:hover .card-action { background: #214C57; }
-
-    .how-to {
-      margin: 27px 0 38px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.72);
-    }
-    .how-to h2 {
-      margin: 0 0 15px;
-      font-size: 1.12rem;
-    }
-    .steps {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .step-number {
-      flex: 0 0 34px;
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--soft);
-      color: var(--primary);
-      font-weight: 800;
-    }
-    .step strong { display: block; }
-    .step small { display: block; color: var(--muted); }
-
-    .calculator-section {
-      scroll-margin-top: 18px;
-      margin: 0 0 46px;
-      padding: 22px 17px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: #fff;
-      box-shadow: var(--shadow);
-    }
-    .back-overview {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      margin: -5px 0 12px;
-      color: var(--primary);
-      font-size: .9rem;
-      font-weight: 750;
-      text-decoration: none;
-    }
-    .calculator-heading h2 {
-      margin: 0 0 5px;
-      color: var(--primary);
-      font-size: 1.65rem;
-      line-height: 1.3;
-    }
-    .calculator-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin: 21px 0 20px;
-      padding: 5px;
-      border-radius: 14px;
-      background: #EFF4F1;
-    }
-    .mode-button {
-      min-height: 48px;
-      padding: 8px 10px;
-      border: 0;
-      border-radius: 10px;
-      background: transparent;
-      color: #53666A;
-      font-size: .9rem;
-      font-weight: 750;
-      cursor: pointer;
-    }
-    .mode-button[aria-pressed="true"] {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 3px 9px rgba(40,89,102,.16);
-    }
-    .mode-panel[hidden], .result-panel[hidden] { display: none !important; }
-    .mode-title {
-      margin: 0 0 4px;
-      font-size: 1.08rem;
-    }
-    .mode-intro {
-      margin: 0 0 17px;
-      color: var(--muted);
-      font-size: .88rem;
-    }
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 15px;
-    }
-    .field {
-      min-width: 0;
-    }
-    .field label {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--text);
-      font-size: .94rem;
-      font-weight: 750;
-    }
-    .field input {
-      display: block;
-      width: 100%;
-      min-height: 50px;
-      padding: 10px 13px;
-      border: 1px solid #C9D7D1;
-      border-radius: 11px;
-      background: #fff;
-      color: var(--text);
-      font-size: 1rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .field input::placeholder { color: #9AA8A7; }
-    .field input[aria-invalid="true"] {
-      border-color: var(--danger);
-      background: #FFFAFA;
-    }
-    .field-help {
-      display: block;
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: .79rem;
-      line-height: 1.5;
-    }
-    .field-error {
-      min-height: 0;
-      margin: 4px 0 0;
-      color: var(--danger);
-      font-size: .8rem;
-      line-height: 1.45;
-    }
-    .field-error:empty { display: none; }
-    .form-actions { margin-top: 20px; }
-    .primary-button {
-      width: 100%;
-      min-height: 52px;
-      padding: 12px 18px;
-      border: 0;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .primary-button:hover { background: #214C57; }
-    .form-status {
-      min-height: 1.4em;
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: .82rem;
-    }
-
-    .result-panel {
-      margin-top: 24px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-    .result-heading {
-      margin: 0 0 12px;
-      font-size: 1.18rem;
-    }
-    .result-hero {
-      padding: 18px;
-      border-radius: 17px;
-      background: #EAF3F0;
-    }
-    .result-hero-label {
-      margin: 0 0 4px;
-      color: #536D68;
-      font-size: .86rem;
-      font-weight: 750;
-    }
-    .result-main-value {
-      margin: 0;
-      color: var(--primary);
-      font-size: clamp(1.75rem, 8vw, 2.35rem);
-      font-weight: 850;
-      line-height: 1.2;
-      letter-spacing: -.035em;
-      overflow-wrap: anywhere;
-      font-variant-numeric: tabular-nums;
-    }
-    .result-subvalue {
-      margin: 5px 0 0;
-      color: #536D68;
-      font-size: .88rem;
-    }
-    .metric-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-      margin-top: 11px;
-    }
-    .metric {
-      padding: 13px 14px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: #fff;
-    }
-    .metric-label {
-      margin: 0 0 4px;
-      color: var(--muted);
-      font-size: .8rem;
-    }
-    .metric-value {
-      margin: 0;
-      color: var(--text);
-      font-size: 1.12rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      overflow-wrap: anywhere;
-    }
-    .result-note {
-      margin-top: 13px;
-      padding: 15px;
-      border-radius: 13px;
-      background: #F6F8F6;
-    }
-    .result-note h4 {
-      margin: 0 0 5px;
-      color: var(--primary);
-      font-size: .95rem;
-    }
-    .result-note p {
-      margin: 0;
-      color: #526267;
-      font-size: .9rem;
-    }
-    .result-note + .result-note { margin-top: 9px; }
-    .result-note.warning {
-      background: #FFF7F3;
-      border: 1px solid #F5E2D9;
-    }
-    .condition-summary {
-      margin-top: 12px;
-      padding: 13px 14px;
-      border: 1px dashed #C9D8D1;
-      border-radius: 13px;
-      color: #526267;
-      font-size: .84rem;
-    }
-    .condition-summary strong { color: var(--text); }
-
-    .disclaimer {
-      margin-top: 21px;
-      padding: 15px;
-      border-radius: 14px;
-      background: #F7F8F6;
-      color: #647174;
-      font-size: .82rem;
-    }
-    .disclaimer strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--text);
-      font-size: .88rem;
-    }
-    .privacy-note {
-      margin: 12px 0 0;
-      color: var(--success);
-      font-size: .82rem;
-      font-weight: 700;
-    }
-
-    footer {
-      padding: 27px 18px 32px;
-      border-top: 1px solid var(--line);
-      background: rgba(255,255,255,.72);
-    }
-    .footer-inner {
-      width: min(100%, var(--content-width));
-      margin: 0 auto;
-      text-align: center;
-    }
-    .footer-title {
-      margin: 0 0 13px;
-      color: var(--primary);
-      font-weight: 800;
-    }
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .footer-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 10px 16px;
-      border: 1px solid #C9DAD3;
-      border-radius: 12px;
-      background: #fff;
-      color: var(--primary);
-      font-weight: 750;
-      text-decoration: none;
-    }
-    .footer-link.primary {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-    }
-    .footer-link.home {
-      border-color: transparent;
-      background: transparent;
-    }
-    .footer-message {
-      min-height: 1.4em;
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: .8rem;
-    }
-    .copyright {
-      margin: 15px 0 0;
-      color: #879395;
-      font-size: .76rem;
-    }
-
-
-    /* 工具總覽：桌機並排、手機單欄 */
-    .tool-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-    }
-
-    /* 房貸月付金計算機 */
-    .mortgage-calculator { margin-top: 24px; }
-    .mortgage-intro {
-      margin: 8px 0 20px;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-    .mortgage-input-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-    }
-    .mortgage-field {
-      min-width: 0;
-      padding: 15px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: #FCFDFC;
-    }
-    .mortgage-field label {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--text);
-      font-size: .94rem;
-      font-weight: 800;
-    }
-    .mortgage-field input,
-    .mortgage-field select {
-      display: block;
-      width: 100%;
-      min-width: 0;
-      min-height: 48px;
-      padding: 10px 12px;
-      border: 1px solid #C9D7D1;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--text);
-      font: inherit;
-      font-variant-numeric: tabular-nums;
-    }
-    .mortgage-field input[aria-invalid="true"],
-    .mortgage-field select[aria-invalid="true"] {
-      border-color: var(--danger);
-      background: #FFFAFA;
-    }
-    .input-with-unit {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 9px;
-    }
-    .input-unit {
-      color: var(--muted);
-      font-size: .9rem;
-      white-space: nowrap;
-    }
-    .quick-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-    .quick-button,
-    .chart-tab,
-    .chart-scheme-button {
-      min-height: 38px;
-      padding: 7px 12px;
-      border: 1px solid #C9DAD3;
-      border-radius: 999px;
-      background: #fff;
-      color: var(--primary);
-      font-size: .84rem;
-      font-weight: 750;
-      cursor: pointer;
-    }
-    .quick-button[aria-pressed="true"],
-    .chart-tab[aria-pressed="true"],
-    .chart-scheme-button[aria-pressed="true"] {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-    }
-    .mortgage-field-help {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: .79rem;
-      line-height: 1.5;
-    }
-    .mortgage-field-error {
-      min-height: 0;
-      margin: 5px 0 0;
-      color: var(--danger);
-      font-size: .8rem;
-    }
-    .mortgage-field-error:empty { display: none; }
-    .mortgage-status {
-      min-height: 1.5em;
-      margin: 12px 0 0;
-      color: var(--danger);
-      font-size: .86rem;
-    }
-    .mortgage-results {
-      margin-top: 24px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-    .mortgage-results[hidden] { display: none !important; }
-    .comparison-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 13px;
-    }
-    .comparison-card {
-      min-width: 0;
-      padding: 17px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #fff;
-    }
-    .comparison-card h3 {
-      margin: 0 0 4px;
-      color: var(--primary);
-      font-size: 1.08rem;
-    }
-    .comparison-subtitle {
-      margin: 0 0 13px;
-      color: var(--muted);
-      font-size: .8rem;
-    }
-    .comparison-metrics {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
-    }
-    .comparison-metric {
-      min-width: 0;
-      padding: 10px 11px;
-      border-radius: 11px;
-      background: #F5F8F6;
-    }
-    .comparison-metric span {
-      display: block;
-      color: var(--muted);
-      font-size: .77rem;
-    }
-    .comparison-metric strong {
-      display: block;
-      margin-top: 2px;
-      color: var(--text);
-      font-size: 1rem;
-      font-variant-numeric: tabular-nums;
-      overflow-wrap: anywhere;
-    }
-    .comparison-metric.emphasis {
-      background: #EAF3F0;
-    }
-    .comparison-metric.emphasis strong { color: var(--primary); }
-    .comparison-footnote {
-      margin: 11px 0 0;
-      color: var(--muted);
-      font-size: .78rem;
-      line-height: 1.5;
-    }
-    .chart-section {
-      margin-top: 20px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #fff;
-    }
-    .chart-section h3 {
-      margin: 0 0 4px;
-      font-size: 1.05rem;
-    }
-    .chart-description {
-      margin: 0 0 13px;
-      color: var(--muted);
-      font-size: .82rem;
-    }
-    .chart-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .chart-shell {
-      width: 100%;
-      min-width: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #FCFDFC;
-    }
-    .mortgage-chart {
-      display: block;
-      width: 100%;
-      max-width: 620px;
-      height: auto;
-      margin: 0 auto;
-      font-family: inherit;
-    }
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 15px;
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: .78rem;
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      flex: 0 0 9px;
-      border-radius: 50%;
-    }
-    .chart-caption {
-      margin: 9px 0 0;
-      color: var(--muted);
-      font-size: .78rem;
-      line-height: 1.5;
-    }
-    .mortgage-explanation {
-      margin-top: 15px;
-      padding: 15px;
-      border-radius: 13px;
-      background: #F5F8F6;
-    }
-    .mortgage-explanation h4 {
-      margin: 0 0 6px;
-      color: var(--primary);
-      font-size: .95rem;
-    }
-    .mortgage-explanation p {
-      margin: 0;
-      color: #526267;
-      font-size: .88rem;
-    }
-    .mortgage-explanation + .mortgage-explanation { margin-top: 9px; }
-    .mortgage-disclaimer {
-      margin-top: 16px;
-      padding: 14px;
-      border: 1px solid #F0E2D9;
-      border-radius: 13px;
-      background: #FFF8F4;
-      color: #655B57;
-      font-size: .82rem;
-    }
-    .mortgage-disclaimer strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-    .mortgage-privacy {
-      margin: 10px 0 0;
-      color: var(--success);
-      font-size: .8rem;
-      font-weight: 700;
-    }
-
-
-    /* 問題導向工具導覽：先看流程，再按自己遇到的問題選工具 */
-    .mascot-wrap, .mascot {
-      width: 60px;
-      height: 60px;
-    }
-    .mascot-wrap { flex-basis: 60px; }
-    .hero { padding-bottom: 18px; }
-    .assistant-note { margin-top: 15px; }
-
-    .tool-finder { margin: 18px 0 30px; }
-    .finder-heading { margin-bottom: 14px; }
-    .finder-heading h2 {
-      margin: 0 0 4px;
-      color: var(--text);
-      font-size: clamp(1.28rem, 4.5vw, 1.55rem);
-      letter-spacing: -.025em;
-    }
-    .finder-heading p { margin: 0; color: var(--muted); font-size: .9rem; }
-    .tool-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 15px 0 20px;
-    }
-    .filter-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 42px;
-      padding: 8px 14px;
-      border: 1px solid #D8E4DE;
-      border-radius: 999px;
-      background: #fff;
-      color: #52666A;
-      font-size: .88rem;
-      font-weight: 750;
-      cursor: pointer;
-      transition: background .15s ease, border-color .15s ease, color .15s ease;
-    }
-    .filter-chip[aria-pressed="true"] {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-    }
+    .filter-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
     .filter-count {
-      min-width: 22px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(40,89,102,.09);
-      font-size: .76rem;
-      line-height: 1.5;
-      text-align: center;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; min-height: 22px; padding: 0 7px; border-radius: 999px;
+      background: rgba(40,89,102,.08); font-size: .78rem;
     }
-    .filter-chip[aria-pressed="true"] .filter-count { background: rgba(255,255,255,.18); }
+    .filter-btn[aria-pressed="true"] .filter-count { background: rgba(255,255,255,.16); }
     .filter-status {
-      min-height: 22px;
-      margin: -10px 0 16px;
-      color: var(--muted);
-      font-size: .8rem;
+      margin: 12px 0 0; color: var(--muted); font-size: .88rem;
     }
-    .tool-category-group { margin-top: 22px; }
-    .tool-category-heading {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0 0 12px;
+    .section-group {
+      margin-top: 28px;
     }
-    .tool-category-heading h3 {
-      margin: 0;
-      color: var(--primary);
-      font-size: 1.12rem;
-      line-height: 1.35;
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px;
     }
-    .tool-category-heading p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: .84rem;
+    .section-head h2 {
+      margin: 0; color: var(--primary); font-size: clamp(1.3rem, 4vw, 1.65rem); line-height: 1.25;
     }
-    .flow-caption {
-      flex: 0 0 auto;
-      color: var(--muted);
-      font-size: .75rem;
-      font-weight: 750;
-      white-space: nowrap;
+    .section-head p {
+      margin: 6px 0 0; color: var(--muted); font-size: .94rem;
     }
-    .tool-flow-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
+    .section-note {
+      color: var(--muted); font-size: .84rem; font-weight: 800; white-space: nowrap;
     }
-    .flow-card {
-      display: grid;
-      grid-template-columns: 38px minmax(0, 1fr);
-      align-items: start;
-      gap: 12px;
-      min-width: 0;
-      padding: 15px;
-      border-radius: 17px;
-      box-shadow: 0 7px 22px rgba(40,89,102,.045);
+    .cards {
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
     }
-    .flow-card:hover { transform: translateY(-1px); }
-    .flow-step {
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--soft);
-      color: var(--primary);
-      font-size: .84rem;
-      font-weight: 850;
-      font-variant-numeric: tabular-nums;
+    .tool-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-xl);
+      overflow: hidden; box-shadow: var(--shadow); text-decoration: none; min-width: 0;
+      display: flex; flex-direction: column; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
     }
-    .flow-card-content { display: block; min-width: 0; }
-    .flow-card-content > .card-topline { display: flex; }
-    .flow-card-content > .card-title,
-    .flow-card-content > .card-description { display: block; }
-    .flow-card .card-topline { justify-content: flex-start; gap: 7px; margin-bottom: 6px; }
-    .flow-card .category-tag, .flow-card .level-tag { min-height: 23px; padding: 2px 8px; font-size: .72rem; }
-    .flow-card .card-title { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.35; }
-    .flow-card .card-description { font-size: .86rem; line-height: 1.5; }
-    .flow-card .card-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 34px;
-      margin-top: 8px;
-      padding: 3px 0;
-      border-radius: 0;
-      background: transparent;
-      color: var(--primary);
-      font-size: .85rem;
-      font-weight: 800;
-      text-align: left;
+    .tool-card:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(40,89,102,.11); border-color: #D2E0DB; }
+    .card-media {
+      position: relative; aspect-ratio: 16 / 9; background: #EEF5F1; overflow: hidden;
     }
-    .flow-card:hover .card-action { background: transparent; color: #214C57; }
-    .flow-card .card-action::after { content: "→"; margin-left: 7px; }
-    .tool-subgroup { margin-top: 20px; }
-    .tool-subgroup-title {
-      margin: 0 0 10px;
-      color: var(--text);
-      font-size: .98rem;
+    .card-media img {
+      width: 100%; height: 100%; object-fit: cover;
     }
-    .scenario-card { max-width: 100%; }
-    .finance-intro {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: .88rem;
+    .step-badge {
+      position: absolute; left: 14px; top: 14px;
+      min-width: 42px; min-height: 42px; padding: 6px 10px;
+      border-radius: 14px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+      color: var(--primary); font-size: .98rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(40,89,102,.08);
     }
-    .finder-privacy {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: rgba(255,255,255,.72);
-      color: #58696C;
-      font-size: .8rem;
+    .card-body {
+      padding: 16px 16px 18px;
+      display: flex; flex-direction: column; gap: 10px; height: 100%;
     }
-    .finder-privacy strong { color: var(--primary); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px;
+      border-radius: 999px; background: var(--soft); color: var(--primary); font-size: .78rem; font-weight: 800;
+    }
+    .tag.alt { background: #F1F5F3; color: #53666B; }
+    .card-title {
+      margin: 0; font-size: clamp(1.15rem, 4.4vw, 1.34rem); line-height: 1.35; letter-spacing: -.02em;
+    }
+    .card-desc {
+      margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.62;
+    }
+    .card-cta {
+      margin-top: auto; display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 12px 16px; border-radius: 14px;
+      background: var(--primary); color: #fff; font-weight: 900; text-decoration: none;
+      width: 100%;
+    }
+    .card-cta .arrow { margin-left: 8px; }
+    .secondary-group {
+      margin-top: 26px;
+    }
+    .secondary-group h3, .finance-title {
+      margin: 0 0 12px; font-size: 1.02rem; color: var(--text);
+    }
+    .helper-note {
+      margin-top: 24px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.78); border: 1px solid var(--line);
+      color: var(--muted); font-size: .9rem;
+    }
+    .footer-actions {
+      display: grid; gap: 12px; margin-top: 32px;
+    }
+    .footer-btn {
+      min-height: 50px; border-radius: 16px; text-decoration: none; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; padding: 12px 16px;
+      border: 1px solid var(--line); background: #fff;
+    }
+    .footer-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .footer-btn.line { background: #F1F8F4; color: #246D56; border-color: #CEE6DA; }
+    .site-footer {
+      margin-top: 18px; color: var(--muted); font-size: .84rem; text-align: center;
+    }
     [hidden] { display: none !important; }
-
-    @media (min-width: 620px) {
-      .mascot-wrap, .mascot { width: 66px; height: 66px; }
-      .mascot-wrap { flex-basis: 66px; }
-      .tool-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .flow-card { min-height: 146px; padding: 17px; }
-      .tool-subgroup .flow-card { max-width: 560px; }
-
-      .hero { padding-top: 54px; }
-      .mascot-wrap, .mascot { width: 100px; height: 100px; }
-      .mascot-wrap { flex-basis: 100px; }
-      .tool-card { padding: 24px; }
-      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .mortgage-input-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .comparison-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .steps { grid-template-columns: repeat(3, 1fr); }
-      .step { align-items: flex-start; }
-      .calculator-section { padding: 30px; }
-      .field-grid.two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .metric-grid.two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-links {
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .footer-link { min-width: 150px; }
+    @media (min-width: 760px) {
+      .hero-grid { grid-template-columns: 1.2fr .8fr; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-      }
+    @media (min-width: 1040px) {
+      .cards.three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cards.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-actions { grid-template-columns: repeat(2, minmax(260px, 1fr)); justify-content: center; }
     }
   </style>
 </head>
-
 <body>
-  <a class="skip-link" href="#main-content">跳到主要內容</a>
-
   <header class="site-header">
     <div class="header-inner">
-      <a class="back-home" href="index.html">← 回官網</a>
-      <span class="site-name">學校學不到的事</span>
+      <div class="brand">學校學不到的事｜0.38</div>
+      <a class="header-link" href="https://038school.com">完整課表</a>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero" id="tools-overview" aria-labelledby="page-title">
-      <div class="hero-row">
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <p class="eyebrow">先選對工具，再開始試算</p>
+          <h1>你現在最想解決哪個問題？</h1>
+          <p>這一頁不是直接算，而是幫你快速找到對的工具。帶著問題來，就能一眼知道先點哪一個。</p>
+        </div>
+        <div class="privacy-card">
+          <strong>安心使用</strong>
+          <p style="margin:8px 0 6px">所有試算都在你的手機裡完成，不收集個人資料。</p>
+          <small>試算僅供參考，實際貸款條件、利率與核貸結果，仍以銀行或金融機構審核為準。</small>
+        </div>
+      </div>
+
+      <div class="filter-wrap">
+        <p class="filter-label">用分類快速縮小範圍</p>
+        <div class="filters" id="filters" role="group" aria-label="工具分類篩選"></div>
+        <p class="filter-status" id="filterStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section-group" data-group="homebuying-seq" aria-labelledby="homebuying-seq-title">
+      <div class="section-head">
         <div>
-          <p class="eyebrow">TOOLS FOR EVERYDAY DECISIONS</p>
-          <h1 id="page-title">實用小工具</h1>
-          <p class="hero-description">遇到問題不知道怎麼開始？用簡單的小工具整理條件、試算結果，幫自己做出更清楚的判斷。</p>
+          <h2 id="homebuying-seq-title">房產首購｜第一次買房，建議先從這 4 個開始</h2>
+          <p>先抓預算，再算月付，接著了解貸款方案。</p>
         </div>
-        <div class="mascot-wrap" aria-label="小黑貓貓工具助教">
-          <img class="mascot" src="mascot-384.jpg" alt="小黑貓貓工具助教" width="100" height="100"
-               onerror="this.closest('.mascot-wrap').hidden = true">
-        </div>
+        <div class="section-note">建議順序 01 → 04</div>
       </div>
-      <div class="assistant-note">
-        <span aria-hidden="true">🐾</span>
-        <span><strong>小黑貓貓工具助教：</strong>先選一個你想解決的問題，剩下的我們一步一步來。</span>
-      </div>
+      <div class="cards three-col" id="homebuying-seq-cards"></div>
     </section>
 
-    <section class="tool-finder" id="tool-finder" aria-labelledby="tools-heading">
-      <div class="finder-heading">
-        <p class="eyebrow">先從你的問題開始</p>
-        <h2 id="tools-heading">你現在最想解決哪件事？</h2>
-        <p>不用先懂工具名稱，照自己的情境選就好。</p>
-      </div>
-
-      <div class="tool-filters" id="tool-filters" role="group" aria-label="依工具分類篩選"></div>
-      <p class="filter-status" id="filter-status" aria-live="polite">目前顯示全部 6 項工具。</p>
-
-      <section class="tool-category-group" data-tool-group="homebuying" id="homebuying-flow" aria-labelledby="homebuying-heading">
-        <div class="tool-category-heading">
-          <div>
-            <h3 id="homebuying-heading">房產首購｜第一次買房，照這個順序走</h3>
-            <p>先抓預算，再算月付，接著了解貸款方案。</p>
-          </div>
-          <span class="flow-caption">建議順序 01 → 04</span>
-        </div>
-
-        <div class="tool-flow-grid">
-          <a class="tool-card flow-card" id="tool-can-i-afford-it" data-tool-id="can-i-afford-it" href="#calculator" aria-label="我買得起嗎？開始估算購屋預算">
-            <span class="flow-step" aria-hidden="true">01</span>
-            <span class="flow-card-content">
-              <span class="card-topline"><span class="category-tag">房產首購</span><span class="level-tag">先抓預算</span></span>
-              <span class="card-title">我買得起嗎？</span>
-              <span class="card-description">還不確定自己能買多少？先從總價、頭期款與收入估算購屋預算。</span>
-              <span class="card-action">估算我能買多少</span>
-            </span>
-          </a>
-
-          <a class="tool-card flow-card" id="tool-monthly-payment" data-tool-id="mortgage-monthly-payment" href="#mortgage-calculator" aria-label="每個月房貸要繳多少？開始試算">
-            <span class="flow-step" aria-hidden="true">02</span>
-            <span class="flow-card-content">
-              <span class="card-topline"><span class="category-tag">房產首購</span><span class="level-tag">看每月負擔</span></span>
-              <span class="card-title">每個月房貸要繳多少？</span>
-              <span class="card-description">比較本利均攤、本金均攤與寬限期，看看每月現金流能不能負擔。</span>
-              <span class="card-action">試算每月房貸</span>
-            </span>
-          </a>
-
-          <a class="tool-card flow-card" id="tool-qing-an" data-tool-id="qing-an-3" href="qing-an-3-calculator.html" aria-label="我能用新青安貸多少？開始試算">
-            <span class="flow-step" aria-hidden="true">03</span>
-            <span class="flow-card-content">
-              <span class="card-topline"><span class="category-tag">房產首購</span><span class="level-tag">比較貸款方案</span></span>
-              <span class="card-title">我能用新青安貸多少？</span>
-              <span class="card-description">拆開青安與一般房貸，估算額度、利率與優惠期間的月付變化。</span>
-              <span class="card-action">試算新青安額度</span>
-            </span>
-          </a>
-
-          <a class="tool-card flow-card" id="tool-grace-period" data-tool-id="grace-period" href="grace-period-comparison.html" aria-label="房貸寬限期划不划算？開始比較">
-            <span class="flow-step" aria-hidden="true">04</span>
-            <span class="flow-card-content">
-              <span class="card-topline"><span class="category-tag">房產首購</span><span class="level-tag">理解還款差異</span></span>
-              <span class="card-title">房貸寬限期划不划算？</span>
-              <span class="card-description">比較有無寬限期的前期月付、寬限期後月付與總利息。</span>
-              <span class="card-action">比較寬限期差異</span>
-            </span>
-          </a>
-        </div>
-
-        <div class="tool-subgroup" id="move-house">
-          <h4 class="tool-subgroup-title">已經有房，準備換屋？</h4>
-          <a class="tool-card flow-card scenario-card" id="tool-move-house" data-tool-id="move-house" href="move-house-dual-mortgage.html" aria-label="換屋要先買還是先賣？開始試算">
-            <span class="flow-step" aria-hidden="true">換屋</span>
-            <span class="flow-card-content">
-              <span class="card-topline"><span class="category-tag">房產首購</span><span class="level-tag">換屋情境</span></span>
-              <span class="card-title">換屋要先買還是先賣？</span>
-              <span class="card-description">把舊屋售價、剩餘貸款、新屋自備款與雙貸期間放在一起比較。</span>
-              <span class="card-action">比較兩種換屋順序</span>
-            </span>
-          </a>
-        </div>
-      </section>
-
-      <section class="tool-category-group" data-tool-group="finance" id="finance-tools" aria-labelledby="finance-heading">
-        <div class="tool-category-heading">
-          <div>
-            <h3 id="finance-heading">理財｜想看看長期累積的可能性？</h3>
-            <p class="finance-intro">用假設數字理解本金、定期投入與時間的關係。</p>
-          </div>
-        </div>
-        <div class="tool-flow-grid">
-          <a class="tool-card flow-card" id="tool-etf" data-tool-id="etf-compound" href="etf-compound-calculator.html" aria-label="ETF 長期投資可能累積多少？開始試算">
-            <span class="flow-step" aria-hidden="true">長期</span>
-            <span class="flow-card-content">
-              <span class="card-topline"><span class="category-tag">理財</span><span class="level-tag">複利觀念</span></span>
-              <span class="card-title">ETF 長期投資可能累積多少？</span>
-              <span class="card-description">輸入一次投入、每月定期投入與假設年化報酬率，看看不同年限的試算差異。</span>
-              <span class="card-action">試算長期複利</span>
-            </span>
-          </a>
-        </div>
-      </section>
-
-      <div class="finder-privacy">
-        <span aria-hidden="true">🔒</span>
-        <span><strong>安心試算：</strong>輸入數字只在你的裝置上運算，不會上傳或收集個人資料。所有結果均為情境估算，請勿視為銀行核貸或投資報酬保證。</span>
-      </div>
+    <section class="section-group secondary-group" data-group="homebuying-other" aria-labelledby="homebuying-other-title">
+      <h3 id="homebuying-other-title">其他房產情境</h3>
+      <div class="cards two-col" id="homebuying-other-cards"></div>
     </section>
 
-    <section class="calculator-section" id="calculator" aria-labelledby="calculator-title">
-      <a class="back-overview" href="#tools-overview">← 回工具總覽</a>
-      <div class="calculator-heading">
-        <p class="eyebrow">房產首購工具</p>
-        <h2 id="calculator-title">買得起嗎？</h2>
-        <p>可以從房屋總價估算月付，也可以從頭期款與收入反推可負擔總價。</p>
+    <section class="section-group" data-group="finance" aria-labelledby="finance-title">
+      <div class="section-head">
+        <div>
+          <h2 id="finance-title">理財｜先算長期累積，再看自己能不能持續</h2>
+          <p>如果你想從投資習慣切入，先從複利工具開始。</p>
+        </div>
       </div>
-
-      <div class="mode-switch" role="group" aria-label="選擇試算方式">
-        <button class="mode-button" type="button" data-mode="A" aria-pressed="true">A｜用總價估月付</button>
-        <button class="mode-button" type="button" data-mode="B" aria-pressed="false">B｜反推可負擔總價</button>
-      </div>
-
-      <form id="form-a" class="mode-panel" novalidate>
-        <h3 class="mode-title">模式 A｜用總價估月付</h3>
-        <p class="mode-intro">已經有想看的房屋總價？輸入條件，估算貸款、自備款與每月月付金。</p>
-
-        <div class="field-grid two-columns">
-          <div class="field">
-            <label for="a-price">房屋總價（萬元）</label>
-            <input id="a-price" name="price" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 1200" autocomplete="off" aria-describedby="a-price-help a-price-error">
-            <small class="field-help" id="a-price-help">例如 1,200 代表房屋總價 1,200 萬元；請填大於 0 的數字。</small>
-            <p class="field-error" id="a-price-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="a-ratio">貸款成數（%）</label>
-            <input id="a-ratio" name="ratio" type="number" inputmode="decimal" min="1" max="100" step="0.1" value="80" autocomplete="off" aria-describedby="a-ratio-help a-ratio-error">
-            <small class="field-help" id="a-ratio-help">銀行貸款占房屋總價的比例；80% 代表貸款八成。</small>
-            <p class="field-error" id="a-ratio-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="a-rate">年利率（%）</label>
-            <input id="a-rate" name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="2.5" autocomplete="off" aria-describedby="a-rate-help a-rate-error">
-            <small class="field-help" id="a-rate-help">填寫年利率，例如 2.5；若要測試零利率，可填 0%。</small>
-            <p class="field-error" id="a-rate-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="a-years">貸款年期（年）</label>
-            <input id="a-years" name="years" type="number" inputmode="numeric" min="1" max="40" step="1" value="30" autocomplete="off" aria-describedby="a-years-help a-years-error">
-            <small class="field-help" id="a-years-help">例如 30 年；本工具可試算 1–40 年。</small>
-            <p class="field-error" id="a-years-error" aria-live="polite"></p>
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button class="primary-button" id="calculate-a" type="button">開始試算</button>
-          <p class="form-status" id="status-a" role="status" aria-live="polite"></p>
-        </div>
-      </form>
-
-      <form id="form-b" class="mode-panel" hidden novalidate>
-        <h3 class="mode-title">模式 B｜用頭期款＋月收入反推總價</h3>
-        <p class="mode-intro">還沒有鎖定房子？用已準備的頭期款與每月收入，估算較適合自己的總價範圍。</p>
-
-        <div class="field-grid two-columns">
-          <div class="field">
-            <label for="b-down">已準備頭期款（萬元）</label>
-            <input id="b-down" name="down" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 200" autocomplete="off" aria-describedby="b-down-help b-down-error">
-            <small class="field-help" id="b-down-help">指預計拿來支付房價、不是向銀行借來的自備資金；請填大於 0 的金額。</small>
-            <p class="field-error" id="b-down-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="b-income">每月收入（元）</label>
-            <input id="b-income" name="income" type="number" inputmode="numeric" min="0" step="1" placeholder="例如 80000" autocomplete="off" aria-describedby="b-income-help b-income-error">
-            <small class="field-help" id="b-income-help">以每月可穩定取得的收入估算；請填大於 0 的金額。</small>
-            <p class="field-error" id="b-income-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="b-ratio">貸款成數（%）</label>
-            <input id="b-ratio" name="ratio" type="number" inputmode="decimal" min="1" max="100" step="0.1" value="80" autocomplete="off" aria-describedby="b-ratio-help b-ratio-error">
-            <small class="field-help" id="b-ratio-help">貸款占房屋總價的比例；80% 代表貸款八成。</small>
-            <p class="field-error" id="b-ratio-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="b-rate">年利率（%）</label>
-            <input id="b-rate" name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="2.5" autocomplete="off" aria-describedby="b-rate-help b-rate-error">
-            <small class="field-help" id="b-rate-help">填寫年利率，例如 2.5；可填 0% 測試零利率。</small>
-            <p class="field-error" id="b-rate-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="b-years">貸款年期（年）</label>
-            <input id="b-years" name="years" type="number" inputmode="numeric" min="1" max="40" step="1" value="30" autocomplete="off" aria-describedby="b-years-help b-years-error">
-            <small class="field-help" id="b-years-help">例如 30 年；本工具可試算 1–40 年。</small>
-            <p class="field-error" id="b-years-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="b-burden">每月房貸占收入比例（%）</label>
-            <input id="b-burden" name="burden" type="number" inputmode="decimal" min="1" max="100" step="0.1" value="33" autocomplete="off" aria-describedby="b-burden-help b-burden-error">
-            <small class="field-help" id="b-burden-help">這是你自己設定的每月房貸負擔上限，不是銀行標準；預設 33%，可依生活開銷調整。</small>
-            <p class="field-error" id="b-burden-error" aria-live="polite"></p>
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button class="primary-button" id="calculate-b" type="button">反推可負擔總價</button>
-          <p class="form-status" id="status-b" role="status" aria-live="polite"></p>
-        </div>
-      </form>
-
-      <section class="result-panel" id="result-panel" hidden aria-labelledby="result-title" aria-live="polite">
-        <h3 class="result-heading" id="result-title">你的試算結果</h3>
-        <div class="result-hero">
-          <p class="result-hero-label" id="main-label">每月預估房貸月付</p>
-          <p class="result-main-value" id="main-value">—</p>
-          <p class="result-subvalue" id="main-subvalue"></p>
-        </div>
-
-        <div class="metric-grid two-columns" id="metric-grid">
-          <div class="metric" id="metric-1">
-            <p class="metric-label" id="metric-label-1">貸款金額</p>
-            <p class="metric-value" id="metric-value-1">—</p>
-          </div>
-          <div class="metric" id="metric-2">
-            <p class="metric-label" id="metric-label-2">頭期款（自備款）</p>
-            <p class="metric-value" id="metric-value-2">—</p>
-          </div>
-          <div class="metric" id="metric-3">
-            <p class="metric-label" id="metric-label-3">總利息</p>
-            <p class="metric-value" id="metric-value-3">—</p>
-          </div>
-          <div class="metric" id="metric-4">
-            <p class="metric-label" id="metric-label-4">總還款金額</p>
-            <p class="metric-value" id="metric-value-4">—</p>
-          </div>
-        </div>
-
-        <div class="result-note">
-          <h4>結果怎麼看</h4>
-          <p id="interpretation"></p>
-        </div>
-        <div class="result-note">
-          <h4>這次使用的條件</h4>
-          <p id="conditions"></p>
-        </div>
-        <div class="result-note warning">
-          <h4>別忘了預留其他購屋支出</h4>
-          <p>這次試算尚未包含契稅、代書費、保險、管理費、裝潢與搬家等費用。實際購屋前，請另外保留一筆資金，不要把所有存款都當成頭期款。</p>
-        </div>
-        <div class="result-note">
-          <h4>下一步可以做什麼？</h4>
-          <p id="next-step"></p>
-        </div>
-      </section>
-
-      <div class="disclaimer">
-        <strong>試算提醒</strong>
-        本試算為初步估算，不代表銀行核貸結果；實際貸款成數、利率與核貸與否，由銀行依個人信用、收入穩定度、物件條件等因素評估。試算採等額本息（本息平均攤還）方式，實際還款仍以銀行核定條件與契約為準。
-      </div>
-      <p class="privacy-note">🔒 隱私說明：試算只在使用者瀏覽器內運算，輸入資料不會傳送或儲存。</p>
+      <div class="cards two-col" id="finance-cards"></div>
     </section>
 
-    <section class="calculator-section mortgage-calculator" id="mortgage-calculator" aria-labelledby="mortgage-title">
-      <a class="back-overview" href="#tools-overview">← 回工具總覽</a>
-      <div class="calculator-heading">
-        <p class="eyebrow">房產首購工具</p>
-        <h2 id="mortgage-title">房貸月付金計算機</h2>
-        <p>輸入貸款金額、年限與利率，即時比較兩種還款方式，以及寬限期前後的月付差異。</p>
-      </div>
-      <p class="mortgage-intro">以下以固定年利率估算，寬限期內只繳利息、不償還本金。</p>
+    <div class="helper-note">之後工具變多時，會繼續沿用這個結構往下加：先用分類縮小範圍，再用情境卡片幫你對號入座。</div>
 
-      <div class="mortgage-input-grid">
-        <div class="mortgage-field">
-          <label for="mortgage-amount">貸款金額</label>
-          <div class="input-with-unit">
-            <input id="mortgage-amount" type="number" inputmode="decimal" min="0.01" max="100000" step="any" value="960" autocomplete="off" aria-describedby="mortgage-amount-help mortgage-amount-error">
-            <span class="input-unit">萬元</span>
-          </div>
-          <small class="mortgage-field-help" id="mortgage-amount-help">請填向銀行借款的金額，不是房屋總價；預設 960 萬元。</small>
-          <p class="mortgage-field-error" id="mortgage-amount-error" aria-live="polite"></p>
-        </div>
-
-        <div class="mortgage-field">
-          <label for="mortgage-years">貸款年限</label>
-          <div class="input-with-unit">
-            <input id="mortgage-years" type="number" inputmode="numeric" min="1" max="50" step="1" value="30" autocomplete="off" aria-describedby="mortgage-years-help mortgage-years-error">
-            <span class="input-unit">年</span>
-          </div>
-          <div class="quick-options" role="group" aria-label="貸款年限快選">
-            <button class="quick-button" type="button" data-mortgage-years="20" aria-pressed="false">20 年</button>
-            <button class="quick-button" type="button" data-mortgage-years="30" aria-pressed="true">30 年</button>
-            <button class="quick-button" type="button" data-mortgage-years="40" aria-pressed="false">40 年</button>
-          </div>
-          <small class="mortgage-field-help" id="mortgage-years-help">可使用快選，也可自行輸入 1～50 年的整數。</small>
-          <p class="mortgage-field-error" id="mortgage-years-error" aria-live="polite"></p>
-        </div>
-
-        <div class="mortgage-field">
-          <label for="mortgage-rate">年利率</label>
-          <div class="input-with-unit">
-            <input id="mortgage-rate" type="number" inputmode="decimal" min="0" max="20" step="0.001" value="2.5" autocomplete="off" aria-describedby="mortgage-rate-help mortgage-rate-error">
-            <span class="input-unit">%</span>
-          </div>
-          <div class="quick-options" role="group" aria-label="年利率快選">
-            <button class="quick-button" type="button" data-mortgage-rate="2" aria-pressed="false">2.0%</button>
-            <button class="quick-button" type="button" data-mortgage-rate="2.25" aria-pressed="false">2.25%</button>
-            <button class="quick-button" type="button" data-mortgage-rate="2.5" aria-pressed="true">2.5%</button>
-            <button class="quick-button" type="button" data-mortgage-rate="2.75" aria-pressed="false">2.75%</button>
-            <button class="quick-button" type="button" data-mortgage-rate="3" aria-pressed="false">3.0%</button>
-          </div>
-          <small class="mortgage-field-help" id="mortgage-rate-help">可選常用利率，也可自行輸入；允許 0%，最高 20%。</small>
-          <p class="mortgage-field-error" id="mortgage-rate-error" aria-live="polite"></p>
-        </div>
-
-        <div class="mortgage-field">
-          <label for="mortgage-grace">寬限期</label>
-          <div class="input-with-unit">
-            <select id="mortgage-grace" aria-describedby="mortgage-grace-help mortgage-grace-error">
-              <option value="0" selected>0 年（無寬限期）</option>
-              <option value="1">1 年</option>
-              <option value="2">2 年</option>
-              <option value="3">3 年</option>
-              <option value="4">4 年</option>
-              <option value="5">5 年</option>
-            </select>
-            <span class="input-unit">0～5 年</span>
-          </div>
-          <small class="mortgage-field-help" id="mortgage-grace-help">寬限期內只繳利息、不還本金；寬限期不可大於或等於貸款年限。</small>
-          <p class="mortgage-field-error" id="mortgage-grace-error" aria-live="polite"></p>
-        </div>
-      </div>
-
-      <p class="mortgage-status" id="mortgage-status" role="status" aria-live="polite"></p>
-
-      <section class="mortgage-results" id="mortgage-results" aria-labelledby="mortgage-results-title">
-        <h3 class="result-heading" id="mortgage-results-title">兩種還款方式比較</h3>
-        <div class="result-hero">
-          <p class="result-hero-label">目前條件下，兩種方式的總利息差額</p>
-          <p class="result-main-value" id="mortgage-interest-difference">—</p>
-          <p class="result-subvalue" id="mortgage-interest-difference-note"></p>
-        </div>
-
-        <div class="comparison-grid" style="margin-top:13px">
-          <article class="comparison-card" aria-labelledby="annuity-title">
-            <h3 id="annuity-title">本利均攤</h3>
-            <p class="comparison-subtitle">寬限期後，每月本息固定</p>
-            <div class="comparison-metrics">
-              <div class="comparison-metric">
-                <span>寬限期月付</span>
-                <strong id="annuity-grace-payment">—</strong>
-              </div>
-              <div class="comparison-metric emphasis">
-                <span>寬限後每月月付</span>
-                <strong id="annuity-after-payment">—</strong>
-              </div>
-              <div class="comparison-metric">
-                <span>總利息</span>
-                <strong id="annuity-total-interest">—</strong>
-              </div>
-              <div class="comparison-metric">
-                <span>總還款</span>
-                <strong id="annuity-total-repayment">—</strong>
-              </div>
-            </div>
-            <p class="comparison-footnote" id="annuity-payment-note">每月月付固定，較容易安排固定預算。</p>
-          </article>
-
-          <article class="comparison-card" aria-labelledby="equal-principal-title">
-            <h3 id="equal-principal-title">本金均攤</h3>
-            <p class="comparison-subtitle">每月償還固定本金，月付逐期下降</p>
-            <div class="comparison-metrics">
-              <div class="comparison-metric">
-                <span>寬限期月付</span>
-                <strong id="principal-grace-payment">—</strong>
-              </div>
-              <div class="comparison-metric emphasis">
-                <span>寬限後首期月付</span>
-                <strong id="principal-first-payment">—</strong>
-              </div>
-              <div class="comparison-metric">
-                <span>寬限後末期月付</span>
-                <strong id="principal-last-payment">—</strong>
-              </div>
-              <div class="comparison-metric">
-                <span>總利息</span>
-                <strong id="principal-total-interest">—</strong>
-              </div>
-              <div class="comparison-metric">
-                <span>總還款</span>
-                <strong id="principal-total-repayment">—</strong>
-              </div>
-            </div>
-            <p class="comparison-footnote">前期月付較高，之後隨利息減少而逐月下降。</p>
-          </article>
-        </div>
-
-        <div class="chart-section">
-          <h3>還款變化圖</h3>
-          <p class="chart-description">切換還款方式與圖表，即可查看每期月付組成或剩餘本金變化。</p>
-          <div class="chart-controls" role="group" aria-label="選擇圖表還款方式">
-            <button class="chart-scheme-button" type="button" data-chart-scheme="annuity" aria-pressed="true">本利均攤</button>
-            <button class="chart-scheme-button" type="button" data-chart-scheme="principal" aria-pressed="false">本金均攤</button>
-          </div>
-          <div class="chart-controls" role="group" aria-label="選擇圖表內容">
-            <button class="chart-tab" type="button" data-chart-view="payment" aria-pressed="true">每月月付與組成</button>
-            <button class="chart-tab" type="button" data-chart-view="balance" aria-pressed="false">剩餘本金</button>
-          </div>
-          <div class="chart-shell">
-            <svg class="mortgage-chart" id="mortgage-chart" viewBox="0 0 420 300" role="img" aria-label="房貸每月還款變化圖"></svg>
-          </div>
-          <div class="chart-legend" id="mortgage-chart-legend" aria-label="圖表圖例"></div>
-          <p class="chart-caption" id="mortgage-chart-caption"></p>
-        </div>
-
-        <div class="mortgage-explanation">
-          <h4>兩種還款方式怎麼選？</h4>
-          <p id="mortgage-method-explanation"></p>
-        </div>
-        <div class="mortgage-explanation">
-          <h4>寬限期會帶來什麼影響？</h4>
-          <p id="mortgage-grace-explanation"></p>
-        </div>
-        <div class="mortgage-explanation">
-          <h4>這次使用的條件</h4>
-          <p id="mortgage-conditions"></p>
-        </div>
-        <div class="mortgage-disclaimer">
-          <strong>試算提醒</strong>
-          本試算僅供參考，不代表銀行核貸結果，實際利率、額度與條件以銀行審核為準。
-        </div>
-        <p class="mortgage-privacy">🔒 隱私說明：試算只在使用者瀏覽器內運算，輸入資料不會傳送或儲存。</p>
-      </section>
-    </section>
+    <div class="footer-actions">
+      <a class="footer-btn primary" href="https://038school.com">看完整課表</a>
+      <a class="footer-btn line" href="https://line.me/R/ti/p/@bmo9009b">加入 LINE 官方</a>
+    </div>
+    <p class="site-footer">學校學不到的事｜0.38</p>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <p class="footer-title">想繼續學習或取得課程資訊？</p>
-      <nav class="footer-links" aria-label="課程與聯絡方式">
-        <a class="footer-link primary" href="https://038school.com">完整課表</a>
-        <a class="footer-link" href="https://line.me/R/ti/p/@bmo9009b">LINE 官方</a>
-      </nav>
-      <p class="footer-message" id="footer-message" role="status" aria-live="polite"></p>
-      <p class="copyright">學校學不到的事｜實用小工具</p>
-    </div>
-  </footer>
-
   <script>
-    "use strict";
-
-    /*
-      未來擴充資料結構：
-      五大分類固定定義於此，但目前只有實際上架的工具會顯示在畫面上。
-      新增工具時，新增 TOOL_CATALOG 項目與對應工具卡（data-tool-id）；分類按鈕會依實際上架數量自動產生。
-    */
-    const TOOL_CATEGORIES = [
-      { id: "homebuying", name: "房產首購" },
-      { id: "finance", name: "理財" },
-      { id: "ai", name: "AI" },
-      { id: "career", name: "生涯" },
-      { id: "learning", name: "學習" }
+    const categories = [
+      { id: 'all', label: '全部工具' },
+      { id: 'homebuying', label: '房產首購' },
+      { id: 'finance', label: '理財' }
     ];
 
-    const TOOL_CATALOG = [
-      { id: "can-i-afford-it", categoryId: "homebuying", name: "我買得起嗎？", path: "#calculator" },
-      { id: "mortgage-monthly-payment", categoryId: "homebuying", name: "每個月房貸要繳多少？", path: "#mortgage-calculator" },
-      { id: "qing-an-3", categoryId: "homebuying", name: "我能用新青安貸多少？", path: "qing-an-3-calculator.html" },
-      { id: "grace-period", categoryId: "homebuying", name: "房貸寬限期划不划算？", path: "grace-period-comparison.html" },
-      { id: "move-house", categoryId: "homebuying", name: "換屋要先買還是先賣？", path: "move-house-dual-mortgage.html" },
-      { id: "etf-compound", categoryId: "finance", name: "ETF 長期投資可能累積多少？", path: "etf-compound-calculator.html" }
+    const tools = [
+      {
+        id: 'afford',
+        category: 'homebuying',
+        group: 'homebuying-seq',
+        order: '01',
+        tags: ['房產首購', '先抓預算'],
+        title: '我買得起嗎？',
+        desc: '正在看房，卻不知道自己到底該看哪個總價帶。怕看太高白忙一場，或看太低錯過真正適合的房子。',
+        cta: '開始試算',
+        href: 'can-i-afford.html',
+        image: 'tool-afford.jpg'
+      },
+      {
+        id: 'monthly',
+        category: 'homebuying',
+        group: 'homebuying-seq',
+        order: '02',
+        tags: ['房產首購', '看每月負擔'],
+        title: '每個月房貸要繳多少？',
+        desc: '房子喜歡，但一想到房貸月付就開始緊張。怕每月帳單一來，生活被壓得喘不過氣。',
+        cta: '開始試算',
+        href: 'mortgage-monthly-payment.html',
+        image: 'tool-monthly.jpg'
+      },
+      {
+        id: 'qingan',
+        category: 'homebuying',
+        group: 'homebuying-seq',
+        order: '03',
+        tags: ['房產首購', '新青安'],
+        title: '我能用新青安貸多少？',
+        desc: '一直聽到新青安很划算，卻搞不懂自己到底能用多少。怕以為可以省很多，結果條件一算根本不是那樣。',
+        cta: '開始試算',
+        href: 'qing-an-3-calculator.html',
+        image: 'tool-qingan.jpg'
+      },
+      {
+        id: 'grace',
+        category: 'homebuying',
+        group: 'homebuying-seq',
+        order: '04',
+        tags: ['房產首購', '理解寬限期'],
+        title: '房貸寬限期划不划算？',
+        desc: '仲介推薦寬限期，前幾年看起來真的比較輕鬆。可是又怕現在輕鬆一點，後面月付反而繳不起。',
+        cta: '開始試算',
+        href: 'grace-period-comparison.html',
+        image: 'tool-grace.jpg'
+      },
+      {
+        id: 'move',
+        category: 'homebuying',
+        group: 'homebuying-other',
+        order: '',
+        tags: ['房產首購', '換屋情境'],
+        title: '先買新家還是先賣舊家？',
+        desc: '想換房，卻卡在不知道該先買新家還是先賣舊家。怕順序選錯，資金、時間和雙房貸一起卡住。',
+        cta: '開始試算',
+        href: 'move-house-dual-mortgage.html',
+        image: 'tool-move.jpg'
+      },
+      {
+        id: 'etf',
+        category: 'finance',
+        group: 'finance',
+        order: '',
+        tags: ['理財', '長期投資'],
+        title: 'ETF 長期複利可能累積多少？',
+        desc: '想開始長期投資，但對複利的感覺很模糊。怕現在看起來差不多，久了才發現時間其實差很多。',
+        cta: '開始試算',
+        href: 'etf-compound-calculator.html',
+        image: 'tool-etf.jpg'
+      }
     ];
 
-    // 分類按鈕只顯示目前確實有上架工具的分類；未來新增工具時不會出現空分類。
-    const toolFilterRoot = document.getElementById("tool-filters");
-    const toolFilterStatus = document.getElementById("filter-status");
-    const toolCardElements = [...document.querySelectorAll("[data-tool-id]")];
-    const toolCatalogById = new Map(TOOL_CATALOG.map((tool) => [tool.id, tool]));
+    const cardRoots = {
+      'homebuying-seq': document.getElementById('homebuying-seq-cards'),
+      'homebuying-other': document.getElementById('homebuying-other-cards'),
+      'finance': document.getElementById('finance-cards')
+    };
 
-    function applyToolFilter(categoryId = "all") {
-      let visibleCount = 0;
-      toolCardElements.forEach((card) => {
-        const tool = toolCatalogById.get(card.dataset.toolId);
-        const visible = Boolean(tool) && (categoryId === "all" || tool.categoryId === categoryId);
-        card.hidden = !visible;
-        if (visible) visibleCount += 1;
-      });
-
-      document.querySelectorAll("[data-tool-group]").forEach((group) => {
-        const hasVisibleCard = [...group.querySelectorAll("[data-tool-id]")].some((card) => !card.hidden);
-        group.hidden = !hasVisibleCard;
-      });
-
-      toolFilterRoot.querySelectorAll("button[data-category]").forEach((button) => {
-        button.setAttribute("aria-pressed", button.dataset.category === categoryId ? "true" : "false");
-      });
-
-      const selectedName = categoryId === "all"
-        ? "全部分類"
-        : TOOL_CATEGORIES.find((category) => category.id === categoryId)?.name || "目前分類";
-      toolFilterStatus.textContent = `目前顯示${selectedName} ${visibleCount} 項工具。`;
+    function createCard(tool) {
+      const card = document.createElement('a');
+      card.className = 'tool-card';
+      card.href = tool.href;
+      card.dataset.category = tool.category;
+      card.dataset.group = tool.group;
+      card.innerHTML = `
+        <div class="card-media">
+          <img src="${tool.image}" alt="${tool.title}情境插圖" loading="lazy" width="960" height="540">
+          ${tool.order ? `<span class="step-badge" aria-hidden="true">${tool.order}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <div class="tag-row">${tool.tags.map((tag, index) => `<span class="tag${index === 1 ? ' alt' : ''}">${tag}</span>`).join('')}</div>
+          <h3 class="card-title">${tool.title}</h3>
+          <p class="card-desc">${tool.desc}</p>
+          <span class="card-cta">${tool.cta}<span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      `;
+      return card;
     }
 
-    function buildToolFilters() {
-      const availableCategories = TOOL_CATEGORIES
-        .map((category) => ({
-          ...category,
-          count: TOOL_CATALOG.filter((tool) => tool.categoryId === category.id && document.querySelector(`[data-tool-id="${tool.id}"]`)).length
-        }))
-        .filter((category) => category.count > 0);
-      const total = availableCategories.reduce((sum, category) => sum + category.count, 0);
-
-      const allButton = document.createElement("button");
-      allButton.type = "button";
-      allButton.className = "filter-chip";
-      allButton.dataset.category = "all";
-      allButton.setAttribute("aria-pressed", "true");
-      allButton.innerHTML = `全部工具 <span class="filter-count">${total}</span>`;
-      allButton.addEventListener("click", () => applyToolFilter("all"));
-      toolFilterRoot.appendChild(allButton);
-
-      availableCategories.forEach((category) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "filter-chip";
-        button.dataset.category = category.id;
-        button.setAttribute("aria-pressed", "false");
-        button.innerHTML = `${category.name} <span class="filter-count">${category.count}</span>`;
-        button.addEventListener("click", () => applyToolFilter(category.id));
-        toolFilterRoot.appendChild(button);
-      });
-
-      applyToolFilter("all");
+    function renderCards() {
+      Object.values(cardRoots).forEach(root => root.innerHTML = '');
+      tools.forEach(tool => cardRoots[tool.group].appendChild(createCard(tool)));
     }
 
-    buildToolFilters();
-
-    const numberFormatter = new Intl.NumberFormat("zh-TW", {
-      maximumFractionDigits: 0
-    });
-
-    const money = (value) => `${numberFormatter.format(Math.round(value))} 元`;
-    const percent = (value) => `${Number(value).toLocaleString("zh-TW", { maximumFractionDigits: 2 })}%`;
-    const tenThousands = (value) =>
-      `${(value / 10000).toLocaleString("zh-TW", { maximumFractionDigits: 1 })} 萬元`;
-
-    function monthlyPaymentFactor(annualRatePercent, years) {
-      const months = years * 12;
-      const monthlyRate = annualRatePercent / 100 / 12;
-
-      // 年利率為 0 時，採本金平均分攤，避免年金公式除以 0。
-      if (monthlyRate === 0) return 1 / months;
-
-      return monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+    function countsFor(categoryId) {
+      return categoryId === 'all' ? tools.length : tools.filter(tool => tool.category === categoryId).length;
     }
 
-    function monthlyPayment(principal, annualRatePercent, years) {
-      const months = years * 12;
-      return principal * monthlyPaymentFactor(annualRatePercent, years);
-    }
+    let activeCategory = 'all';
 
-    function setFieldError(id, message) {
-      const input = document.getElementById(id);
-      const error = document.getElementById(`${id}-error`);
-      if (!input || !error) return;
-      input.setAttribute("aria-invalid", message ? "true" : "false");
-      if (!message) input.removeAttribute("aria-invalid");
-      error.textContent = message || "";
-    }
-
-    function clearFormErrors(form) {
-      form.querySelectorAll(".field-error").forEach((node) => { node.textContent = ""; });
-      form.querySelectorAll("input").forEach((input) => input.removeAttribute("aria-invalid"));
-    }
-
-    function readFields(rules) {
-      const values = {};
-      let firstInvalid = null;
-
-      rules.forEach((rule) => {
-        const input = document.getElementById(rule.id);
-        const raw = input.value.trim();
-        let message = "";
-
-        if (raw === "") {
-          message = rule.emptyMessage || "請填寫這個欄位。";
-        } else {
-          const value = Number(raw);
-          if (!Number.isFinite(value)) {
-            message = "請輸入有效數字。";
-          } else if (rule.minExclusive !== undefined && value <= rule.minExclusive) {
-            message = rule.minMessage;
-          } else if (rule.min !== undefined && value < rule.min) {
-            message = rule.minMessage;
-          } else if (rule.max !== undefined && value > rule.max) {
-            message = rule.maxMessage;
-          } else if (rule.integer && !Number.isInteger(value)) {
-            message = "請輸入整數，例如 30 年。";
-          } else {
-            values[rule.key] = value;
-          }
-        }
-
-        setFieldError(rule.id, message);
-        if (message && !firstInvalid) firstInvalid = input;
-      });
-
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return null;
-      }
-      return values;
-    }
-
-    function showResult(data) {
-      const panel = document.getElementById("result-panel");
-      // 明確移除 hidden 屬性，避免預覽容器或樣式狀態讓結果持續隱藏。
-      panel.hidden = false;
-      panel.removeAttribute("hidden");
-
-      document.getElementById("main-label").textContent = data.mainLabel;
-      document.getElementById("main-value").textContent = data.mainValue;
-      document.getElementById("main-subvalue").textContent = data.mainSubvalue || "";
-
-      for (let i = 1; i <= 4; i += 1) {
-        const metric = data.metrics[i - 1];
-        const wrapper = document.getElementById(`metric-${i}`);
-        if (!metric) {
-          wrapper.hidden = true;
-          continue;
-        }
-        wrapper.hidden = false;
-        document.getElementById(`metric-label-${i}`).textContent = metric.label;
-        document.getElementById(`metric-value-${i}`).textContent = metric.value;
-      }
-
-      document.getElementById("interpretation").textContent = data.interpretation;
-      document.getElementById("conditions").textContent = data.conditions;
-      document.getElementById("next-step").textContent = data.nextStep;
-
-      // 結果已先顯示，再嘗試捲動；若嵌入式預覽不支援捲動 API，也不影響結果呈現。
-      try {
-        if (typeof panel.scrollIntoView === "function") {
-          panel.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      } catch (error) {
-        // 捲動失敗不應阻止試算結果顯示。
-      }
-    }
-
-    function invalidateResult(formId) {
-      const panel = document.getElementById("result-panel");
-      if (!panel.hidden) {
-        panel.hidden = true;
-        document.getElementById(`status-${formId}`).textContent = "資料已變更，請重新試算。";
-      }
-    }
-
-    const rulesA = [
-      { id: "a-price", key: "priceWan", minExclusive: 0, minMessage: "房屋總價需大於 0，請輸入例如 1200（萬元）。" },
-      { id: "a-ratio", key: "loanPercent", min: 1, max: 100, minMessage: "貸款成數請填 1%–100%。", maxMessage: "貸款成數不可超過 100%。" },
-      { id: "a-rate", key: "rate", min: 0, max: 20, minMessage: "年利率不可小於 0%。", maxMessage: "年利率請填 0%–20% 之間的數字。" },
-      { id: "a-years", key: "years", min: 1, max: 40, integer: true, minMessage: "貸款年期至少 1 年。", maxMessage: "貸款年期最多 40 年。" }
-    ];
-
-    const rulesB = [
-      { id: "b-down", key: "downWan", minExclusive: 0, minMessage: "頭期款需大於 0，請填入已準備的金額（萬元）。" },
-      { id: "b-income", key: "income", minExclusive: 0, minMessage: "每月收入需大於 0，請填入每月收入（元）。" },
-      { id: "b-ratio", key: "loanPercent", min: 1, max: 100, minMessage: "貸款成數請填 1%–100%。", maxMessage: "貸款成數不可超過 100%。" },
-      { id: "b-rate", key: "rate", min: 0, max: 20, minMessage: "年利率不可小於 0%。", maxMessage: "年利率請填 0%–20% 之間的數字。" },
-      { id: "b-years", key: "years", min: 1, max: 40, integer: true, minMessage: "貸款年期至少 1 年。", maxMessage: "貸款年期最多 40 年。" },
-      { id: "b-burden", key: "burdenPercent", min: 1, max: 100, minMessage: "自訂負擔比例請填 1%–100%。", maxMessage: "自訂負擔比例不可超過 100%。" }
-    ];
-
-    function calculateA() {
-      const form = document.getElementById("form-a");
-      clearFormErrors(form);
-      const values = readFields(rulesA);
-      if (!values) return;
-
-      const totalPrice = values.priceWan * 10000;
-      const loanRatio = values.loanPercent / 100;
-      const principal = totalPrice * loanRatio;
-      const downPayment = totalPrice - principal;
-      const payment = monthlyPayment(principal, values.rate, values.years);
-      const totalRepayment = payment * values.years * 12;
-      const totalInterest = totalRepayment - principal;
-
-      showResult({
-        mainLabel: "每月預估房貸月付",
-        mainValue: money(payment),
-        mainSubvalue: `以等額本息估算，約 ${values.years * 12} 期`,
-        metrics: [
-          { label: "貸款金額", value: money(principal) },
-          { label: "頭期款（自備款）", value: money(downPayment) },
-          { label: "總利息（估算）", value: money(totalInterest) },
-          { label: "總還款金額（估算）", value: money(totalRepayment) }
-        ],
-        interpretation: `以總價 ${values.priceWan.toLocaleString("zh-TW")} 萬元、貸款 ${percent(values.loanPercent)} 估算，貸款本金約 ${money(principal)}，頭期款約 ${money(downPayment)}。每月約需支付 ${money(payment)}；這是依目前利率與年期推算的固定月付估值。`,
-        conditions: `房屋總價 ${values.priceWan.toLocaleString("zh-TW")} 萬元｜貸款成數 ${percent(values.loanPercent)}｜年利率 ${percent(values.rate)}｜貸款年期 ${values.years} 年｜還款方式：等額本息。`,
-        nextStep: "除了確認月付是否在自己的負擔範圍，也請把頭期款以外的稅費、代書費、保險、管理費、裝潢與搬家費用列入預算。接著可拿這組條件向銀行或專業房貸人員確認實際可貸成數與利率。"
-      });
-      document.getElementById("status-a").textContent = "試算完成。";
-    }
-
-    function calculateB() {
-      const form = document.getElementById("form-b");
-      clearFormErrors(form);
-      const values = readFields(rulesB);
-      if (!values) return;
-
-      const downPaymentAvailable = values.downWan * 10000;
-      const loanRatio = values.loanPercent / 100;
-      const monthlyBudget = values.income * values.burdenPercent / 100;
-      const factor = monthlyPaymentFactor(values.rate, values.years);
-
-      // 頭期款上限：若貸款成數為 100%，自備款不構成總價上限。
-      const priceCapByDownPayment = loanRatio < 1
-        ? downPaymentAvailable / (1 - loanRatio)
-        : Infinity;
-
-      // 月付上限：先反推可貸金額，再除以貸款成數換算總價。
-      const loanCapByIncome = monthlyBudget / factor;
-      const priceCapByIncome = loanCapByIncome / loanRatio;
-      const affordablePrice = Math.min(priceCapByDownPayment, priceCapByIncome);
-
-      if (!Number.isFinite(affordablePrice) || affordablePrice <= 0) {
-        document.getElementById("status-b").textContent = "目前條件無法完成試算，請檢查輸入資料。";
-        return;
-      }
-
-      const principal = affordablePrice * loanRatio;
-      const requiredDownPayment = affordablePrice * (1 - loanRatio);
-      const payment = monthlyPayment(principal, values.rate, values.years);
-
-      const difference = Math.abs(priceCapByDownPayment - priceCapByIncome);
-      const tolerance = Math.max(1, Math.min(priceCapByDownPayment, priceCapByIncome)) * 1e-9;
-      let limitingText = "";
-      let nextStep = "";
-
-      if (difference <= tolerance) {
-        limitingText = "目前頭期款與每月房貸負擔兩個上限接近，兩者都會影響可負擔總價。";
-        nextStep = "可以同時檢視可動用自備款與每月生活支出，保留緊急預備金，再用不同總價測試月付變化。";
-      } else if (priceCapByDownPayment < priceCapByIncome) {
-        limitingText = `目前主要受「頭期款」限制。依你準備的 ${money(downPaymentAvailable)} 與貸款成數，頭期款可支持的總價上限約 ${money(priceCapByDownPayment)}；收入條件推算的上限較高。`;
-        nextStep = "若希望提高總價範圍，可以先評估增加可動用自備款，或重新檢視貸款成數假設；但請保留其他購屋成本與緊急預備金，不要把所有存款都投入頭期款。";
-      } else {
-        limitingText = `目前主要受「每月房貸負擔」限制。你設定的月付上限是 ${money(monthlyBudget)}，依此反推的總價上限約 ${money(priceCapByIncome)}；目前準備的頭期款足以支應這個試算總價。`;
-        nextStep = "可先以這個總價範圍找房，並確認扣除生活費、其他貸款與固定支出後，月付仍然舒服。若想提高總價，應先檢視收入與支出結構，不建議只為買更貴的房子而任意拉高負擔比例。";
-      }
-
-      showResult({
-        mainLabel: "目前估算可負擔總價",
-        mainValue: money(affordablePrice),
-        mainSubvalue: `約 ${tenThousands(affordablePrice)}｜由頭期款與月付兩個上限取較小值`,
-        metrics: [
-          { label: "對應貸款金額", value: money(principal) },
-          { label: "需要準備的頭期款", value: money(requiredDownPayment) },
-          { label: "預估每月月付金", value: money(payment) }
-        ],
-        interpretation: `${limitingText} 以這個總價估算，貸款約 ${money(principal)}、需要頭期款約 ${money(requiredDownPayment)}，每月房貸約 ${money(payment)}。你目前準備的頭期款約 ${money(downPaymentAvailable)}，自訂月付上限約 ${money(monthlyBudget)}。`,
-        conditions: `已準備頭期款 ${values.downWan.toLocaleString("zh-TW")} 萬元｜每月收入 ${money(values.income)}｜貸款成數 ${percent(values.loanPercent)}｜年利率 ${percent(values.rate)}｜年期 ${values.years} 年｜自訂月付占收入比例 ${percent(values.burdenPercent)}（不是銀行標準）。`,
-        nextStep
-      });
-      document.getElementById("status-b").textContent = "試算完成。";
-    }
-
-    const modeButtons = document.querySelectorAll("[data-mode]");
-    modeButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const selectedMode = button.dataset.mode;
-        modeButtons.forEach((item) => {
-          item.setAttribute("aria-pressed", item === button ? "true" : "false");
+    function renderFilters() {
+      const root = document.getElementById('filters');
+      root.innerHTML = '';
+      categories.forEach(category => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'filter-btn';
+        button.dataset.filter = category.id;
+        button.setAttribute('aria-pressed', String(category.id === activeCategory));
+        button.innerHTML = `${category.label}<span class="filter-count">${countsFor(category.id)}</span>`;
+        button.addEventListener('click', () => {
+          activeCategory = category.id;
+          renderFilters();
+          updateVisibility();
         });
-
-        document.getElementById("form-a").hidden = selectedMode !== "A";
-        document.getElementById("form-b").hidden = selectedMode !== "B";
-        document.getElementById("result-panel").hidden = true;
-        document.getElementById("status-a").textContent = "";
-        document.getElementById("status-b").textContent = "";
-        clearFormErrors(document.getElementById("form-a"));
-        clearFormErrors(document.getElementById("form-b"));
-      });
-    });
-
-    // 試算不依賴 form submit：部分嵌入式預覽 iframe 會限制表單提交。
-    // 改由明確的 type="button" + click 事件執行，file:// 與一般網站也可使用。
-    function runCalculationSafely(mode) {
-      const status = document.getElementById(`status-${mode.toLowerCase()}`);
-      try {
-        if (mode === "A") calculateA();
-        else calculateB();
-      } catch (error) {
-        console.error("試算發生錯誤：", error);
-        status.textContent = "試算時發生問題，請確認輸入資料後再試一次。若問題持續，請重新載入頁面。";
-      }
-    }
-
-    document.getElementById("calculate-a").addEventListener("click", () => {
-      runCalculationSafely("A");
-    });
-
-    document.getElementById("calculate-b").addEventListener("click", () => {
-      runCalculationSafely("B");
-    });
-
-    // 保留鍵盤操作便利性：在欄位按 Enter，等同點擊目前模式的試算按鈕。
-    document.getElementById("form-a").addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && event.target.matches("input")) {
-        event.preventDefault();
-        document.getElementById("calculate-a").click();
-      }
-    });
-
-    document.getElementById("form-b").addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && event.target.matches("input")) {
-        event.preventDefault();
-        document.getElementById("calculate-b").click();
-      }
-    });
-
-    // 修改任一欄位後，隱藏舊結果，避免學生誤把舊數字當成新條件的結果。
-    document.querySelectorAll(".mode-panel input").forEach((input) => {
-      input.addEventListener("input", () => {
-        setFieldError(input.id, "");
-        const activeForm = input.closest("form");
-        invalidateResult(activeForm.id === "form-a" ? "a" : "b");
-      });
-    });
-
-    // 尚未填入正式網址的 TODO 連結不跳回頁首，改顯示清楚提醒。
-    document.querySelectorAll("a[data-todo-link]").forEach((link) => {
-      link.addEventListener("click", (event) => {
-        if (link.getAttribute("href") === "#") {
-          event.preventDefault();
-          document.getElementById("footer-message").textContent =
-            "這個連結尚未設定，請先替換 tools.html 最上方註解標示的正式網址。";
-        }
-      });
-    });
-
-    /*
-     * 房貸月付金計算機
-     * 使用獨立 mortgage* 命名，避免與原有「買得起嗎」函式及欄位衝突。
-     */
-    const mortgageMoneyFormatter = new Intl.NumberFormat("zh-TW", {
-      maximumFractionDigits: 0
-    });
-
-    function mortgageFormatMoney(value) {
-      if (!Number.isFinite(value)) return "—";
-      return `NT$ ${mortgageMoneyFormatter.format(Math.round(value))}`;
-    }
-
-    function mortgageSetError(fieldId, message) {
-      const input = document.getElementById(`mortgage-${fieldId}`);
-      const error = document.getElementById(`mortgage-${fieldId}-error`);
-      if (!input || !error) return;
-      if (message) input.setAttribute("aria-invalid", "true");
-      else input.removeAttribute("aria-invalid");
-      error.textContent = message || "";
-    }
-
-    function mortgageReadInputs() {
-      const amountInput = document.getElementById("mortgage-amount");
-      const yearsInput = document.getElementById("mortgage-years");
-      const rateInput = document.getElementById("mortgage-rate");
-      const graceInput = document.getElementById("mortgage-grace");
-
-      const raw = {
-        amount: amountInput.value.trim(),
-        years: yearsInput.value.trim(),
-        rate: rateInput.value.trim(),
-        grace: graceInput.value.trim()
-      };
-      const values = {
-        amountWan: Number(raw.amount),
-        years: Number(raw.years),
-        ratePercent: Number(raw.rate),
-        graceYears: Number(raw.grace)
-      };
-
-      const errors = { amount: "", years: "", rate: "", grace: "" };
-
-      if (!raw.amount) errors.amount = "請填寫貸款金額。";
-      else if (!Number.isFinite(values.amountWan) || values.amountWan <= 0) errors.amount = "貸款金額必須是大於 0 的有效數字。";
-      else if (values.amountWan > 100000) errors.amount = "貸款金額請勿超過 100,000 萬元。";
-
-      if (!raw.years) errors.years = "請填寫貸款年限。";
-      else if (!Number.isFinite(values.years) || !Number.isInteger(values.years) || values.years <= 0) errors.years = "貸款年限必須是大於 0 的整數。";
-      else if (values.years > 50) errors.years = "貸款年限最多 50 年。";
-
-      if (!raw.rate) errors.rate = "請填寫年利率。";
-      else if (!Number.isFinite(values.ratePercent) || values.ratePercent < 0) errors.rate = "年利率不可小於 0%。";
-      else if (values.ratePercent > 20) errors.rate = "年利率請勿超過 20%。";
-
-      if (!raw.grace || !Number.isFinite(values.graceYears) || !Number.isInteger(values.graceYears) || values.graceYears < 0 || values.graceYears > 5) {
-        errors.grace = "寬限期請選擇 0～5 年。";
-      } else if (Number.isFinite(values.years) && values.graceYears >= values.years) {
-        errors.grace = "寬限期不可大於或等於貸款年限。";
-      }
-
-      Object.entries(errors).forEach(([key, message]) => mortgageSetError(key, message));
-      const firstError = Object.keys(errors).find((key) => errors[key]);
-      if (firstError) {
-        document.getElementById("mortgage-results").hidden = true;
-        document.getElementById("mortgage-status").textContent = "請修正上方欄位後，系統就會重新試算。";
-        return null;
-      }
-
-      document.getElementById("mortgage-status").textContent = "";
-      return values;
-    }
-
-    function mortgageBuildSchedule(principal, monthlyRate, totalMonths, graceMonths, method) {
-      const amortMonths = totalMonths - graceMonths;
-      if (!(principal > 0) || !(amortMonths > 0) || !Number.isFinite(monthlyRate)) {
-        throw new Error("無效的房貸試算條件。");
-      }
-
-      const gracePayment = principal * monthlyRate;
-      let balance = principal;
-      let totalInterest = 0;
-      const schedule = [];
-
-      for (let month = 1; month <= graceMonths; month += 1) {
-        const interest = balance * monthlyRate;
-        totalInterest += interest;
-        schedule.push({
-          month,
-          principal: 0,
-          interest,
-          payment: interest,
-          balance
-        });
-      }
-
-      let annuityPayment = 0;
-      if (method === "annuity") {
-        if (monthlyRate === 0) {
-          annuityPayment = principal / amortMonths;
-        } else {
-          const growth = Math.pow(1 + monthlyRate, amortMonths);
-          annuityPayment = principal * monthlyRate * growth / (growth - 1);
-        }
-      }
-
-      let firstPayment = 0;
-      let lastPayment = 0;
-      const fixedPrincipal = principal / amortMonths;
-
-      for (let period = 1; period <= amortMonths; period += 1) {
-        const month = graceMonths + period;
-        const interest = balance * monthlyRate;
-        let principalPaid;
-        let payment;
-
-        if (method === "annuity") {
-          principalPaid = period === amortMonths ? balance : annuityPayment - interest;
-          payment = principalPaid + interest;
-        } else {
-          principalPaid = period === amortMonths ? balance : fixedPrincipal;
-          payment = principalPaid + interest;
-        }
-
-        if (!Number.isFinite(principalPaid) || !Number.isFinite(payment) || principalPaid < 0 || payment < 0) {
-          throw new Error("試算數值超出可計算範圍，請調整輸入條件。");
-        }
-
-        balance = Math.max(0, balance - principalPaid);
-        totalInterest += interest;
-        schedule.push({
-          month,
-          principal: principalPaid,
-          interest,
-          payment,
-          balance
-        });
-
-        if (period === 1) firstPayment = payment;
-        if (period === amortMonths) lastPayment = payment;
-      }
-
-      const totalRepayment = principal + totalInterest;
-      if (![totalInterest, totalRepayment, firstPayment, lastPayment, gracePayment].every(Number.isFinite)) {
-        throw new Error("試算結果超出可顯示範圍，請調整輸入條件。");
-      }
-
-      return {
-        gracePayment,
-        firstPayment,
-        lastPayment,
-        totalInterest,
-        totalRepayment,
-        schedule
-      };
-    }
-
-    function mortgageSetQuickButtons(selector, value) {
-      document.querySelectorAll(selector).forEach((button) => {
-        const buttonValue = Number(button.dataset.mortgageYears ?? button.dataset.mortgageRate);
-        button.setAttribute("aria-pressed", buttonValue === value ? "true" : "false");
+        root.appendChild(button);
       });
     }
 
-    function mortgageChartShortMoney(value) {
-      if (value >= 10000) {
-        const tenThousandsValue = value / 10000;
-        const digits = tenThousandsValue >= 100 || Math.abs(tenThousandsValue - Math.round(tenThousandsValue)) < 0.05 ? 0 : 1;
-        return `${tenThousandsValue.toFixed(digits)}萬`;
-      }
-      return mortgageMoneyFormatter.format(Math.round(value));
+    function updateVisibility() {
+      const showAll = activeCategory === 'all';
+      document.querySelectorAll('.tool-card').forEach(card => {
+        const match = showAll || card.dataset.category === activeCategory;
+        card.hidden = !match;
+      });
+
+      document.querySelectorAll('[data-group]').forEach(section => {
+        const visibleCards = Array.from(section.querySelectorAll('.tool-card')).filter(card => !card.hidden);
+        section.hidden = visibleCards.length === 0;
+      });
+
+      const labelMap = { all: '全部 6 項工具', homebuying: '房產首購 5 項工具', finance: '理財 1 項工具' };
+      document.getElementById('filterStatus').textContent = `目前顯示${labelMap[activeCategory]}。`;
     }
 
-    function mortgageSampleSchedule(schedule, maxPoints) {
-      if (schedule.length <= maxPoints) return schedule;
-      const sampled = [];
-      const lastIndex = schedule.length - 1;
-      const count = maxPoints - 1;
-      for (let i = 0; i <= count; i += 1) {
-        sampled.push(schedule[Math.round(i * lastIndex / count)]);
-      }
-      return sampled;
-    }
-
-    function mortgageRenderChart(result, method, view, principal, totalMonths, years) {
-      const svg = document.getElementById("mortgage-chart");
-      const legend = document.getElementById("mortgage-chart-legend");
-      const caption = document.getElementById("mortgage-chart-caption");
-      const data = result.schedule;
-      let sampled = mortgageSampleSchedule(data, 100);
-      const compactChart = window.matchMedia("(max-width: 420px)").matches;
-      const width = compactChart ? 260 : 420;
-      const height = 300;
-      const left = compactChart ? 52 : 60;
-      const right = compactChart ? 8 : 12;
-      const top = 18;
-      const bottom = 48;
-      const plotWidth = width - left - right;
-      const plotHeight = height - top - bottom;
-
-      let series;
-      let maxValue;
-      let labels;
-
-      if (view === "payment") {
-        series = [
-          { key: "payment", label: "每月月付", color: "#285966", width: 3 },
-          { key: "principal", label: "償還本金", color: "#8CB8AC", width: 2.5 },
-          { key: "interest", label: "當期利息", color: "#E88973", width: 2.5 }
-        ];
-        maxValue = Math.max(...sampled.map((item) => item.payment), 1);
-        labels = series;
-        caption.textContent = method === "annuity"
-          ? "本利均攤：寬限期後每月本息大致固定；其中本金占比逐漸增加、利息占比逐漸下降。"
-          : "本金均攤：每月償還本金固定，利息逐月下降，因此每月總月付也會逐期減少。";
-      } else {
-        const balancePoints = [{ month: 0, balance: principal }, ...sampled];
-        series = [{ key: "balance", label: "剩餘本金", color: "#285966", width: 3 }];
-        maxValue = principal;
-        labels = series;
-        // 保留完整逐月資料的期數座標，圖上以抽樣點呈現。
-        sampled = balancePoints;
-        caption.textContent = "剩餘本金曲線：寬限期內本金維持不變；開始攤還後，隨每期償還本金而逐漸下降。";
-      }
-
-      const rawMax = Math.max(maxValue, 1);
-      const roughStep = rawMax / 4;
-      const magnitude = Math.pow(10, Math.floor(Math.log10(roughStep || 1)));
-      const step = Math.max(magnitude, Math.ceil(roughStep / magnitude) * magnitude);
-      const axisMax = step * 4;
-      const x = (month) => left + (month / totalMonths) * plotWidth;
-      const y = (value) => top + plotHeight - (value / axisMax) * plotHeight;
-
-      let markup = "";
-      for (let tick = 0; tick <= 4; tick += 1) {
-        const value = step * tick;
-        const yy = y(value);
-        markup += `<line x1="${left}" y1="${yy}" x2="${width - right}" y2="${yy}" stroke="#E5ECE8" stroke-width="1"/>`;
-        markup += `<text x="${left - 9}" y="${yy + 4}" text-anchor="end" fill="#68777A" font-size="12">${mortgageChartShortMoney(value)}</text>`;
-      }
-
-      const xTicks = [0, 0.25, 0.5, 0.75, 1];
-      xTicks.forEach((fraction) => {
-        const xx = left + fraction * plotWidth;
-        const yearLabel = years * fraction;
-        const displayYear = Number.isInteger(yearLabel) ? String(yearLabel) : yearLabel.toFixed(1);
-        markup += `<line x1="${xx}" y1="${top}" x2="${xx}" y2="${top + plotHeight}" stroke="#F0F3F1" stroke-width="1"/>`;
-        markup += `<text x="${xx}" y="${height - 20}" text-anchor="middle" fill="#68777A" font-size="12">${displayYear}年</text>`;
-      });
-
-      markup += `<line x1="${left}" y1="${top}" x2="${left}" y2="${top + plotHeight}" stroke="#AEBDB6" stroke-width="1.3"/>`;
-      markup += `<line x1="${left}" y1="${top + plotHeight}" x2="${width - right}" y2="${top + plotHeight}" stroke="#AEBDB6" stroke-width="1.3"/>`;
-      markup += `<text x="${(left + width - right) / 2}" y="${height - 2}" text-anchor="middle" fill="#68777A" font-size="12">貸款時間（年）</text>`;
-      markup += `<text x="17" y="${top + plotHeight / 2}" text-anchor="middle" fill="#68777A" font-size="12" transform="rotate(-90 17 ${top + plotHeight / 2})">金額（元）</text>`;
-
-      series.forEach((item) => {
-        const points = sampled.map((record) => {
-          const value = view === "balance" ? record.balance : record[item.key];
-          return `${x(record.month)},${y(value)}`;
-        }).join(" ");
-        markup += `<polyline points="${points}" fill="none" stroke="${item.color}" stroke-width="${item.width}" stroke-linecap="round" stroke-linejoin="round"/>`;
-      });
-
-      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-      svg.innerHTML = markup;
-      svg.setAttribute("aria-label", view === "payment"
-        ? `${method === "annuity" ? "本利均攤" : "本金均攤"}每月月付、償還本金與利息變化圖`
-        : `${method === "annuity" ? "本利均攤" : "本金均攤"}剩餘本金變化圖`);
-
-      legend.innerHTML = labels.map((item) =>
-        `<span class="legend-item"><span class="legend-dot" style="background:${item.color}"></span>${item.label}</span>`
-      ).join("");
-    }
-
-    let mortgageLatestResults = null;
-    let mortgageChartMethod = "annuity";
-    let mortgageChartView = "payment";
-
-    function mortgageRenderResults(values) {
-      const principal = values.amountWan * 10000;
-      const totalMonths = values.years * 12;
-      const graceMonths = values.graceYears * 12;
-      const monthlyRate = values.ratePercent / 100 / 12;
-
-      const annuity = mortgageBuildSchedule(principal, monthlyRate, totalMonths, graceMonths, "annuity");
-      const equalPrincipal = mortgageBuildSchedule(principal, monthlyRate, totalMonths, graceMonths, "principal");
-
-      document.getElementById("mortgage-results").hidden = false;
-
-      const interestDifference = Math.abs(annuity.totalInterest - equalPrincipal.totalInterest);
-      const lowerInterestMethod = annuity.totalInterest <= equalPrincipal.totalInterest ? "本利均攤" : "本金均攤";
-      document.getElementById("mortgage-interest-difference").textContent = mortgageFormatMoney(interestDifference);
-      document.getElementById("mortgage-interest-difference-note").textContent =
-        `${lowerInterestMethod}的總利息較少；以上以相同貸款金額、利率、年限及寬限期比較。`;
-
-      const graceText = values.graceYears === 0 ? "無寬限期" : `${mortgageFormatMoney(annuity.gracePayment)}／月`;
-      document.getElementById("annuity-grace-payment").textContent = graceText;
-      document.getElementById("principal-grace-payment").textContent = graceText;
-      document.getElementById("annuity-after-payment").textContent = `${mortgageFormatMoney(annuity.firstPayment)}／月`;
-      document.getElementById("principal-first-payment").textContent = `${mortgageFormatMoney(equalPrincipal.firstPayment)}／月`;
-      document.getElementById("principal-last-payment").textContent = `${mortgageFormatMoney(equalPrincipal.lastPayment)}／月`;
-      document.getElementById("annuity-total-interest").textContent = mortgageFormatMoney(annuity.totalInterest);
-      document.getElementById("principal-total-interest").textContent = mortgageFormatMoney(equalPrincipal.totalInterest);
-      document.getElementById("annuity-total-repayment").textContent = mortgageFormatMoney(annuity.totalRepayment);
-      document.getElementById("principal-total-repayment").textContent = mortgageFormatMoney(equalPrincipal.totalRepayment);
-
-      document.getElementById("annuity-payment-note").textContent = values.graceYears > 0
-        ? `寬限期每月只繳利息；寬限期結束後，剩餘 ${totalMonths - graceMonths} 期固定月付。`
-        : `沒有寬限期，從第一期開始攤還本金；之後每月本息固定。`;
-
-      const methodExplanation = interestDifference < 0.5
-        ? "以這組條件來看，兩種方式的總利息相同（或差異小於 1 元）。本利均攤在寬限期結束後維持固定月付，較容易安排每月預算；本金均攤前期月付較高、之後逐月下降，適合前期現金流較充裕的人。"
-        : lowerInterestMethod === "本金均攤"
-          ? `以這組條件來看，本金均攤的總利息較少，約比本利均攤少 ${mortgageFormatMoney(interestDifference)}。本金均攤每月償還固定本金，所以前期月付較高、之後逐月下降，適合前期現金流較充裕、希望減少總利息的人。本利均攤則在寬限期結束後維持固定月付，較容易安排每月預算，適合重視現金流穩定的人。`
-          : `以這組條件來看，本利均攤的總利息較少，約比本金均攤少 ${mortgageFormatMoney(interestDifference)}。本利均攤在寬限期結束後維持固定月付，較容易安排每月預算；本金均攤前期月付較高、之後逐月下降，適合前期現金流較充裕、希望減少總利息的人。`;
-      document.getElementById("mortgage-method-explanation").textContent = methodExplanation;
-
-      const graceExplanation = values.graceYears === 0
-        ? "目前設定為 0 年，沒有寬限期，從第一期就開始償還本金。若改用寬限期，前幾年每月支出會先降低，但本金在寬限期內不會減少。"
-        : `目前設定 ${values.graceYears} 年寬限期，這段期間每月只繳約 ${mortgageFormatMoney(annuity.gracePayment)} 利息，本金仍維持 ${mortgageFormatMoney(principal)}。寬限期結束後，剩餘 ${values.years - values.graceYears} 年要攤還全部本金，月付會比一開始就還本金時高；通常也會增加總利息。${values.ratePercent === 0 ? "目前利率為 0%，因此寬限期不會產生利息，但仍會縮短後續還本時間。" : ""}`;
-      document.getElementById("mortgage-grace-explanation").textContent = graceExplanation;
-
-      document.getElementById("mortgage-conditions").textContent =
-        `貸款金額 ${values.amountWan.toLocaleString("zh-TW")} 萬元｜年利率 ${values.ratePercent.toLocaleString("zh-TW", { maximumFractionDigits: 3 })}%｜貸款年限 ${values.years} 年（${totalMonths} 期）｜寬限期 ${values.graceYears} 年｜寬限後攤還 ${totalMonths - graceMonths} 期。`;
-
-      mortgageLatestResults = { annuity, principal: equalPrincipal, principalAmount: principal, totalMonths, years: values.years };
-      mortgageRenderActiveChart();
-    }
-
-    function mortgageRenderActiveChart() {
-      if (!mortgageLatestResults) return;
-      document.querySelectorAll("[data-chart-scheme]").forEach((button) => {
-        button.setAttribute("aria-pressed", button.dataset.chartScheme === mortgageChartMethod ? "true" : "false");
-      });
-      document.querySelectorAll("[data-chart-view]").forEach((button) => {
-        button.setAttribute("aria-pressed", button.dataset.chartView === mortgageChartView ? "true" : "false");
-      });
-      const result = mortgageChartMethod === "annuity" ? mortgageLatestResults.annuity : mortgageLatestResults.principal;
-      mortgageRenderChart(
-        result,
-        mortgageChartMethod,
-        mortgageChartView,
-        mortgageLatestResults.principalAmount,
-        mortgageLatestResults.totalMonths,
-        mortgageLatestResults.years
-      );
-    }
-
-    function mortgageUpdateCalculator() {
-      const values = mortgageReadInputs();
-      if (!values) return;
-      mortgageSetQuickButtons("[data-mortgage-years]", values.years);
-      mortgageSetQuickButtons("[data-mortgage-rate]", values.ratePercent);
-      try {
-        mortgageRenderResults(values);
-        document.getElementById("mortgage-status").textContent = "已依目前輸入條件即時更新。";
-      } catch (error) {
-        console.error("房貸月付金試算發生錯誤：", error);
-        document.getElementById("mortgage-results").hidden = true;
-        document.getElementById("mortgage-status").textContent = "目前條件無法完成試算，請檢查輸入數字或調整貸款年限。";
-      }
-    }
-
-    ["mortgage-amount", "mortgage-years", "mortgage-rate", "mortgage-grace"].forEach((id) => {
-      const input = document.getElementById(id);
-      input.addEventListener("input", mortgageUpdateCalculator);
-      input.addEventListener("change", mortgageUpdateCalculator);
-    });
-
-    document.querySelectorAll("[data-mortgage-years]").forEach((button) => {
-      button.addEventListener("click", () => {
-        document.getElementById("mortgage-years").value = button.dataset.mortgageYears;
-        mortgageUpdateCalculator();
-      });
-    });
-
-    document.querySelectorAll("[data-mortgage-rate]").forEach((button) => {
-      button.addEventListener("click", () => {
-        document.getElementById("mortgage-rate").value = button.dataset.mortgageRate;
-        mortgageUpdateCalculator();
-      });
-    });
-
-    document.querySelectorAll("[data-chart-scheme]").forEach((button) => {
-      button.addEventListener("click", () => {
-        mortgageChartMethod = button.dataset.chartScheme;
-        mortgageRenderActiveChart();
-      });
-    });
-
-    document.querySelectorAll("[data-chart-view]").forEach((button) => {
-      button.addEventListener("click", () => {
-        mortgageChartView = button.dataset.chartView;
-        mortgageRenderActiveChart();
-      });
-    });
-
-    // 頁面載入後，以預設條件顯示第一次試算結果。
-    mortgageUpdateCalculator();
-
+    renderCards();
+    renderFilters();
+    updateVisibility();
   </script>
 </body>
 </html>
