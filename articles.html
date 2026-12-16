@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>文章區｜房產首購・AI科技・理財規劃｜學校學不到的事</title>
+  <meta name="description" content="整理房產首購、AI科技、理財規劃、生涯探索與高效學習的實用文章，陪你一起學習與成長。">
+  <link rel="canonical" href="https://038school.com/articles.html">
+  <meta property="og:title" content="文章區｜房產首購・AI科技・理財規劃｜學校學不到的事">
+  <meta property="og:description" content="整理房產首購、AI科技、理財規劃、生涯探索與高效學習的實用文章，陪你一起學習與成長。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://038school.com/articles.html">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #fbf8f1;
+      --paper: #fffdf8;
+      --paper-strong: #ffffff;
+      --ink: #292b2a;
+      --muted: #73756f;
+      --line: #e9e2d6;
+      --green: #496b5a;
+      --green-dark: #355342;
+      --green-soft: #e8f0e9;
+      --coral: #d87965;
+      --shadow: 0 12px 34px rgba(61, 52, 39, .07);
+      --radius: 22px;
+      --bottom-space: 100px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 calc(var(--bottom-space) + env(safe-area-inset-bottom, 0px));
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 92% 8%, rgba(226, 207, 175, .20), transparent 24rem),
+        var(--page);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+
+    .site-header {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(221, 213, 199, .75);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    /* 頁首吉祥物預留固定尺寸；圖片失敗時切換 SVG，不讓品牌列跳動。 */
+    .brand-mascot {
+      position: relative;
+      display: grid;
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #f1e8d8;
+    }
+
+    .brand-mascot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .brand-mascot .mascot-fallback {
+      display: none;
+      position: absolute;
+      inset: 4px;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+    }
+
+    .brand-mascot.is-fallback img { display: none; }
+    .brand-mascot.is-fallback .mascot-fallback { display: block; }
+
+    .brand-copy { min-width: 0; }
+    .brand-name {
+      display: block;
+      color: #30352f;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .brand-tagline {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid #dcd6ca;
+      border-radius: 999px;
+      color: #4e5d50;
+      background: rgba(255, 253, 248, .8);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .back-link:hover { background: #fff; border-color: #b9c8b9; transform: translateY(-1px); }
+
+    main {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 30px 0 26px;
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid rgba(229, 220, 204, .85);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255,255,255,.9) 0 4px, transparent 5px),
+        radial-gradient(circle at 92% 27%, rgba(255,255,255,.75) 0 3px, transparent 4px),
+        linear-gradient(120deg, #f1eee2 0%, #f8f1e6 52%, #edf2e9 100%);
+      box-shadow: 0 10px 30px rgba(73, 69, 53, .045);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -78px;
+      bottom: -112px;
+      border-radius: 50%;
+      border: 1px solid rgba(115, 139, 117, .22);
+      box-shadow: 0 0 0 18px rgba(115, 139, 117, .045), 0 0 0 38px rgba(115, 139, 117, .035);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: #91a58e;
+    }
+
+    h1 {
+      margin: 0;
+      color: #2e332e;
+      font-size: clamp(30px, 5.2vw, 48px);
+      line-height: 1.2;
+      letter-spacing: .025em;
+      font-weight: 850;
+    }
+
+    .hero-description {
+      max-width: 620px;
+      margin: 14px 0 0;
+      color: #60675e;
+      font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.85;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 19px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: #586d5b;
+      background: rgba(255, 255, 255, .64);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      margin: 0 0 24px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 248, .92);
+      box-shadow: 0 8px 24px rgba(61, 52, 39, .035);
+    }
+
+    .search-label {
+      display: block;
+      margin: 0 0 8px;
+      color: #444a43;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .search-wrap { position: relative; }
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      width: 19px;
+      height: 19px;
+      color: #879084;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .search-input {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px 12px 46px;
+      border: 1px solid #ded9ce;
+      border-radius: 14px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      font-size: 16px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .search-input::placeholder { color: #999b94; }
+    .search-input:focus {
+      border-color: #7d9a82;
+      box-shadow: 0 0 0 4px rgba(110, 145, 117, .16);
+    }
+
+    .filter-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 9px;
+    }
+    .filter-heading strong {
+      color: #444a43;
+      font-size: 14px;
+    }
+    .result-count {
+      color: #777a72;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .result-count strong {
+      color: var(--green-dark);
+      font-size: 15px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 1px 5px;
+      scrollbar-width: thin;
+      scrollbar-color: #d4d8ce transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid #e1ddd3;
+      border-radius: 999px;
+      color: #62665e;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .chip:hover { border-color: #aab9a9; color: var(--green-dark); }
+    .chip[aria-pressed="true"] {
+      border-color: var(--green);
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 4px 10px rgba(73, 107, 90, .16);
+    }
+    .chip:focus-visible, .back-link:focus-visible, .article-card:focus-visible,
+    .bottom-cta a:focus-visible, .clear-button:focus-visible {
+      outline: 3px solid #d18b76;
+      outline-offset: 3px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 2px 14px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      color: #333a33;
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: .015em;
+    }
+    .section-heading p {
+      margin: 0;
+      color: #85867e;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 17px;
+    }
+
+    .article-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e9e2d7;
+      border-radius: 21px;
+      background: var(--paper-strong);
+      box-shadow: 0 7px 22px rgba(56, 49, 39, .045);
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-3px);
+      border-color: #d7ddcf;
+      box-shadow: var(--shadow);
+    }
+
+    .card-art {
+      position: relative;
+      display: grid;
+      min-height: 150px;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .card-art::before, .card-art::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.42);
+    }
+    .card-art::before { width: 180px; height: 180px; right: -30px; top: -92px; }
+    .card-art::after { width: 120px; height: 120px; left: -46px; bottom: -65px; }
+    .art-property { background: linear-gradient(135deg, #e9d9c6, #f5eee3 54%, #d9e4d9); }
+    .art-ai { background: linear-gradient(135deg, #dce7ee, #e9e8f3 55%, #d8e7e0); }
+    .art-finance { background: linear-gradient(135deg, #f2e3c8, #f8f0df 52%, #dce8d9); }
+    .art-career { background: linear-gradient(135deg, #eadce6, #f6e9e2 54%, #e0e9df); }
+    .art-learning { background: linear-gradient(135deg, #dce8df, #f2eddf 55%, #e4e2ef); }
+
+    .art-illustration {
+      width: 118px;
+      height: 104px;
+      filter: drop-shadow(0 8px 9px rgba(58, 55, 43, .12));
+    }
+
+    .art-caption {
+      position: absolute;
+      right: 13px;
+      bottom: 11px;
+      padding: 4px 9px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 999px;
+      color: rgba(55, 64, 55, .78);
+      background: rgba(255,255,255,.55);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .05em;
+    }
+
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 17px 18px 18px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .category-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #526b57;
+      background: #edf3eb;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .category-tag.ai { color: #53677b; background: #edf1f7; }
+    .category-tag.finance { color: #8a6a37; background: #f8f1e2; }
+    .category-tag.career { color: #806071; background: #f5edf2; }
+    .category-tag.learning { color: #52716c; background: #eaf3f0; }
+
+    .sample-tag {
+      color: #a07855;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .article-card h3 {
+      margin: 0;
+      color: #303630;
+      font-size: 18px;
+      font-weight: 850;
+      line-height: 1.48;
+      letter-spacing: .005em;
+    }
+
+    .pain-point {
+      margin: 8px 0 16px;
+      color: #74766f;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #f0ece5;
+      color: #8a8b83;
+      font-size: 12px;
+    }
+    .read-time { display: inline-flex; align-items: center; gap: 6px; }
+    .read-time svg { width: 15px; height: 15px; }
+    .read-more {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 38px 18px;
+      border: 1px dashed #d8d7ca;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, .78);
+      text-align: center;
+    }
+    .empty-state.is-visible { display: block; }
+    .empty-icon {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      place-items: center;
+      border-radius: 18px;
+      color: #6b806d;
+      background: #edf2e9;
+      font-size: 25px;
+    }
+    .empty-state h3 { margin: 0; color: #3c463c; font-size: 18px; }
+    .empty-state p { margin: 7px 0 17px; color: #777a72; font-size: 14px; }
+    .clear-button {
+      min-height: 44px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--green);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .clear-button:hover { background: var(--green-dark); }
+
+    .site-footer {
+      margin: 40px 0 8px;
+      padding: 23px 12px 5px;
+      border-top: 1px solid #e7e0d5;
+      color: #777a72;
+      text-align: center;
+      font-size: 13px;
+    }
+    .site-footer strong { display: block; margin-bottom: 4px; color: #4e5e50; font-size: 14px; }
+    .site-footer p { margin: 0; }
+
+    .bottom-cta {
+      position: fixed;
+      z-index: 20;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 10px max(14px, calc((100vw - 1120px) / 2)) calc(10px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(224, 217, 204, .9);
+      background: rgba(255, 253, 248, .94);
+      box-shadow: 0 -8px 24px rgba(55, 49, 40, .07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .bottom-cta a {
+      display: flex;
+      min-width: 0;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1px;
+      padding: 7px 9px;
+      border-radius: 14px;
+      color: #fff;
+      background: var(--green);
+      text-align: center;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .bottom-cta a:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .bottom-cta a.secondary { color: #fff; background: #bd705d; }
+    .bottom-cta a.secondary:hover { background: #a95e4c; }
+    .cta-title { display: block; font-size: 13px; font-weight: 850; }
+    .cta-subtitle { display: block; font-size: 10px; opacity: .92; }
+
+    .toast {
+      position: fixed;
+      z-index: 30;
+      right: 50%;
+      bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+      max-width: calc(100% - 36px);
+      padding: 10px 15px;
+      border-radius: 12px;
+      color: #fff;
+      background: #343c35;
+      box-shadow: 0 8px 22px rgba(0,0,0,.18);
+      font-size: 13px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(50%, 8px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(50%, 0); }
+
+    @media (min-width: 620px) {
+      .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .card-art { min-height: 170px; }
+      .toolbar { padding: 23px 25px; }
+    }
+
+    @media (min-width: 920px) {
+      .article-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+      .hero { margin-top: 38px; }
+      .bottom-cta { gap: 12px; }
+      .bottom-cta a { min-height: 62px; }
+      .cta-title { font-size: 14px; }
+      .cta-subtitle { font-size: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .site-header, main { width: min(100% - 26px, 1120px); }
+      .brand-mascot { width: 48px; height: 48px; flex-basis: 48px; }
+      .brand-name { font-size: 15px; }
+      .brand-tagline { font-size: 11px; }
+      .back-link { padding: 0 11px; font-size: 13px; }
+      .bottom-cta { gap: 7px; padding-right: 9px; padding-left: 9px; }
+      .bottom-cta a { min-height: 56px; padding-right: 5px; padding-left: 5px; }
+      .cta-title { font-size: 12px; }
+      .cta-subtitle { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="https://038school.com/" aria-label="學校學不到的事，回到官網首頁">
+      <span class="brand-mascot" role="img" aria-label="小黑貓貓">
+        <img src="https://038school.com/mascot.png?v=29" alt="小黑貓貓" width="58" height="58"
+             onerror="this.onerror=null; this.parentElement.classList.add('is-fallback');">
+        <svg class="mascot-fallback" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <circle cx="50" cy="50" r="49" fill="#f1e8d8"/>
+          <path d="M17 43 19 17q1-7 8-2l17 15q6-2 12-2t12 2L85 15q7-5 8 3l-1 27q5 8 5 18 0 27-47 29Q4 91 4 63q0-12 13-20Z" fill="#242526"/>
+          <path d="M24 24 26 43 41 32Z" fill="#d98f91"/>
+          <path d="m76 24-2 19-15-11Z" fill="#d98f91"/>
+          <path d="M24 54q8-10 18 0-1 13-9 13-9 0-9-13Zm34 0q10-10 18 0-1 13-9 13-8 0-9-13Z" fill="#d9a94f"/>
+          <ellipse cx="34" cy="57" rx="3.5" ry="6" fill="#282522"/>
+          <ellipse cx="66" cy="57" rx="3.5" ry="6" fill="#282522"/>
+          <circle cx="27" cy="73" r="6" fill="#e9a0a0" opacity=".9"/>
+          <circle cx="73" cy="73" r="6" fill="#e9a0a0" opacity=".9"/>
+          <path d="m46 70 4 3 4-3q-1 7-4 7t-4-7Z" fill="#d98f91"/>
+          <path d="M50 77q-5 7-11 1m11-1q5 7 11 1" fill="none" stroke="#f3d8c9" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">學校學不到的事</span>
+        <span class="brand-tagline">陪你一起學習與成長</span>
+      </span>
+    </a>
+    <a class="back-link" href="https://038school.com/">回官網 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">學校學不到的事・文章區</p>
+      <h1 id="page-title">把學到的事，<br>變成生活用得上的知識。</h1>
+      <p class="hero-description">
+        從買房、AI 到理財與自我成長，整理值得收藏的實用觀念。
+        讓每一次閱讀，都成為下一步行動的小幫手。
+      </p>
+      <span class="hero-note"><span aria-hidden="true">✦</span> 小黑貓貓陪你慢慢讀、一起學</span>
+    </section>
+
+    <section class="toolbar" aria-label="搜尋與文章分類">
+      <label class="search-label" for="article-search">搜尋文章</label>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <input
+          class="search-input"
+          id="article-search"
+          type="search"
+          placeholder="搜尋文章關鍵字，例如：頭期款、ChatGPT"
+          autocomplete="off"
+          aria-describedby="result-count"
+        >
+      </div>
+
+      <div class="filter-heading">
+        <strong>依主題找文章</strong>
+        <span class="result-count" id="result-count" aria-live="polite">目前找到 <strong>10</strong> 篇</span>
+      </div>
+      <div class="chips" id="category-chips" role="group" aria-label="文章分類篩選">
+        <button class="chip" type="button" data-category="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-category="property" aria-pressed="false">房產首購</button>
+        <button class="chip" type="button" data-category="ai" aria-pressed="false">AI科技</button>
+        <button class="chip" type="button" data-category="finance" aria-pressed="false">理財規劃</button>
+        <button class="chip" type="button" data-category="career" aria-pressed="false">生涯探索</button>
+        <button class="chip" type="button" data-category="learning" aria-pressed="false">高效學習</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="article-list-title">
+      <div class="section-heading">
+        <h2 id="article-list-title">文章慢慢上架中</h2>
+        <p>先看看未來文章的樣子</p>
+      </div>
+
+      <div class="article-grid" id="article-grid" aria-live="polite">
+        <!-- 文章卡片由下方 JavaScript 的 articles 陣列產生。 -->
+      </div>
+
+      <div class="empty-state" id="empty-state" role="status" aria-live="polite">
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3>還沒找到符合的文章</h3>
+        <p>換個關鍵字試試看，或清除搜尋條件重新瀏覽。</p>
+        <button class="clear-button" id="clear-search" type="button">清除搜尋</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>學校學不到的事｜陪你一起學習與成長</strong>
+      <p>把知識帶進生活，讓每一步都更有方向。</p>
+    </footer>
+  </main>
+
+  <nav class="bottom-cta" aria-label="快速連結">
+    <a href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener" aria-label="加入 LINE 官方，掌握最新課表">
+      <span class="cta-title">加入 LINE 官方</span>
+      <span class="cta-subtitle">掌握最新課表</span>
+    </a>
+    <a class="secondary" href="https://meet.google.com/ctk-bmjk-rfb" target="_blank" rel="noopener" aria-label="上課連結，免費講座由此進入">
+      <span class="cta-title">▶ 上課連結</span>
+      <span class="cta-subtitle">免費講座由此進入</span>
+    </a>
+  </nav>
+
+  <div class="toast" id="placeholder-toast" role="status" aria-live="polite">
+    這是版面範例，正式文章上線後就能閱讀囉！
+  </div>
+
+  <script>
+    /*
+      【非工程師維護說明｜新增或替換文章卡片】
+      1. 找到下方 articles 陣列；每一組 { ... } 就是一張文章卡片。
+      2. 新增文章：複製一組物件，貼在陣列內，並修改以下欄位：
+         - category：分類代碼，只能使用 property / ai / finance / career / learning
+         - categoryLabel：卡片顯示的分類名稱
+         - title：文章標題
+         - pain：標題下方的一句痛點描述
+         - minutes：閱讀時間（只填數字，例如 5，畫面會顯示「約 5 分鐘」）
+         - theme：卡片插圖配色，請與 category 使用相同代碼
+         - illustration：插圖代碼，可選 house / key / robot / workflow / wallet / reserve /
+                        path / compass / book / notes；也可重複使用。
+         - url：正式文章網址。上線後把 '#' 改成真正的文章網址。
+      3. 替換文章：直接修改該組物件的 title、pain、minutes、url 等欄位即可。
+      4. 卡片上的「範例」標籤會在正式文章上線後自動隱藏；
+         將 sample 改成 false，即可表示正式文章。
+      5. 文章卡片連結目前統一使用 href="#" 作為預覽占位；正式上線時請填入 url。
+    */
+
+    const articles = [
+      {
+        category: "property", categoryLabel: "房產首購",
+        title: "第一次看房，先看地點還是屋況？",
+        pain: "資訊太多、每間都不一樣，不知道該從哪一項開始判斷。",
+        minutes: 5, theme: "property", illustration: "house", sample: true, url: "#"
+      },
+      {
+        category: "property", categoryLabel: "房產首購",
+        title: "頭期款準備好了，還有哪些買房成本？",
+        pain: "只算了頭期款，簽約後才發現還有一筆筆支出。",
+        minutes: 6, theme: "property", illustration: "key", sample: true, url: "#"
+      },
+      {
+        category: "ai", categoryLabel: "AI科技",
+        title: "不知道怎麼問 AI？先把任務說清楚",
+        pain: "想請 AI 幫忙，卻常常得到不著邊際的答案。",
+        minutes: 4, theme: "ai", illustration: "robot", sample: true, url: "#"
+      },
+      {
+        category: "ai", categoryLabel: "AI科技",
+        title: "讓 AI 幫你整理資料，先建立簡單流程",
+        pain: "資料散在各處，每次要用都得重新搜尋、重新整理。",
+        minutes: 7, theme: "ai", illustration: "workflow", sample: true, url: "#"
+      },
+      {
+        category: "finance", categoryLabel: "理財規劃",
+        title: "每月收入不低，為什麼還是存不到錢？",
+        pain: "帳單、生活費和儲蓄目標混在一起，錢總是不知不覺花掉。",
+        minutes: 5, theme: "finance", illustration: "wallet", sample: true, url: "#"
+      },
+      {
+        category: "finance", categoryLabel: "理財規劃",
+        title: "買房前，緊急預備金應該留多少？",
+        pain: "擔心頭期款準備太多，買房後手上反而沒有周轉空間。",
+        minutes: 6, theme: "finance", illustration: "reserve", sample: true, url: "#"
+      },
+      {
+        category: "career", categoryLabel: "生涯探索",
+        title: "想轉職，卻不知道自己還能做什麼？",
+        pain: "一份工作做了好幾年，卻開始看不見下一條路。",
+        minutes: 5, theme: "career", illustration: "path", sample: true, url: "#"
+      },
+      {
+        category: "career", categoryLabel: "生涯探索",
+        title: "不想只靠一份工作，第二曲線怎麼開始？",
+        pain: "心裡有很多想法，卻不知道怎麼從小地方試起。",
+        minutes: 7, theme: "career", illustration: "compass", sample: true, url: "#"
+      },
+      {
+        category: "learning", categoryLabel: "高效學習",
+        title: "下班後很想進步，卻總是沒有時間？",
+        pain: "收藏了很多課程和文章，真正開始的卻沒有幾個。",
+        minutes: 4, theme: "learning", illustration: "book", sample: true, url: "#"
+      },
+      {
+        category: "learning", categoryLabel: "高效學習",
+        title: "學過的內容總是記不住？試試這種整理法",
+        pain: "筆記做了不少，真的遇到問題時還是想不起來。",
+        minutes: 6, theme: "learning", illustration: "notes", sample: true, url: "#"
+      }
+    ];
+
+    const illustrations = {
+      house: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <path d="M25 54 70 19l45 35" fill="none" stroke="#718b76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 51v48h68V51L70 26 36 51Z" fill="#fffaf0" stroke="#718b76" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="61" y="67" width="19" height="32" rx="3" fill="#c98e70"/>
+          <rect x="44" y="60" width="12" height="13" rx="2" fill="#c6d9d2"/>
+          <rect x="85" y="60" width="12" height="13" rx="2" fill="#c6d9d2"/>
+          <path d="M18 101h104" stroke="#a4b59e" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="28" r="8" fill="#f3c77d"/>
+        </svg>`,
+      key: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <circle cx="49" cy="48" r="25" fill="#fff9ed" stroke="#bd9061" stroke-width="8"/>
+          <circle cx="49" cy="48" r="8" fill="#e9d8bd"/>
+          <path d="M68 65 105 102m-9-9 11-11m-21 1 11-11" stroke="#bd9061" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 87c-8 2-13 7-15 15" stroke="#8ca18b" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="104" cy="25" r="10" fill="#e6b9a9"/>
+        </svg>`,
+      robot: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <path d="M70 18v12" stroke="#718ba0" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="70" cy="14" r="6" fill="#d98c79"/>
+          <rect x="34" y="31" width="72" height="59" rx="17" fill="#fffdf8" stroke="#718ba0" stroke-width="4"/>
+          <rect x="45" y="43" width="50" height="26" rx="10" fill="#dbe8ef"/>
+          <circle cx="59" cy="56" r="4" fill="#526e83"/><circle cx="81" cy="56" r="4" fill="#526e83"/>
+          <path d="M59 78q11 9 22 0" fill="none" stroke="#d98c79" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M34 52H22m84 0h12M48 91l-7 12m51-12 7 12" stroke="#718ba0" stroke-width="5" stroke-linecap="round"/>
+        </svg>`,
+      workflow: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <rect x="18" y="27" width="34" height="29" rx="8" fill="#fffdf8" stroke="#748d9c" stroke-width="3"/>
+          <rect x="88" y="27" width="34" height="29" rx="8" fill="#fffdf8" stroke="#748d9c" stroke-width="3"/>
+          <rect x="53" y="77" width="34" height="25" rx="8" fill="#fffdf8" stroke="#748d9c" stroke-width="3"/>
+          <path d="M52 41h17m0 0-6-6m6 6-6 6M105 56v9q0 7-7 7H70v5m0 0-6-6m6 6 6-6" fill="none" stroke="#8c9e89" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="35" cy="41" r="5" fill="#d8a28d"/><path d="M98 40h14m-14 7h9" stroke="#8ba5b3" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      wallet: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <rect x="25" y="36" width="91" height="61" rx="13" fill="#fffaf0" stroke="#b58c56" stroke-width="4"/>
+          <path d="M29 45h78a10 10 0 0 1 10 10v9H87a12 12 0 0 0 0 24h30v-5" fill="#e9d8b7" stroke="#b58c56" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="91" cy="76" r="4" fill="#a77b45"/>
+          <path d="M43 27c8-12 22-15 34-9" fill="none" stroke="#82977d" stroke-width="4" stroke-linecap="round"/>
+          <path d="m72 12 7 7-9 2" fill="none" stroke="#82977d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+      reserve: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <path d="M70 16 111 32v27c0 25-17 39-41 49C46 98 29 84 29 59V32L70 16Z" fill="#fffaf0" stroke="#829a7e" stroke-width="4" stroke-linejoin="round"/>
+          <path d="m49 58 14 14 29-31" fill="none" stroke="#b78d54" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="111" cy="20" r="8" fill="#e6b99b"/>
+          <path d="M16 92h22" stroke="#b7a17b" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+      path: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <path d="M24 96c24-8 17-30 38-39s20-30 54-42" fill="none" stroke="#8b9d86" stroke-width="12" stroke-linecap="round"/>
+          <path d="M24 96c24-8 17-30 38-39s20-30 54-42" fill="none" stroke="#fff9f1" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/>
+          <circle cx="24" cy="96" r="9" fill="#d98e79"/><circle cx="116" cy="15" r="9" fill="#d8b36f"/>
+          <path d="m101 18 15-3-4 15" fill="none" stroke="#728d79" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+      compass: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <circle cx="70" cy="59" r="43" fill="#fffaf3" stroke="#a17f91" stroke-width="4"/>
+          <circle cx="70" cy="59" r="32" fill="#f7eaf0" stroke="#d5b7c5" stroke-width="2"/>
+          <path d="m84 42-9 24-22 11 9-24 22-11Z" fill="#d98a79" stroke="#9f6f77" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m84 42-13 17 4 7 9-24Z" fill="#fff7ec"/>
+          <path d="M70 8v9m0 84v8m-62-50h9m106 0h9" stroke="#a17f91" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+      book: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <path d="M19 34q27-11 51 5v59q-24-16-51-5V34Z" fill="#fffdf7" stroke="#78947e" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M121 34q-27-11-51 5v59q24-16 51-5V34Z" fill="#f7eee0" stroke="#78947e" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M70 39v58M31 49q12-3 25 3m-25 9q12-3 25 3m28-12q12-6 25-3m-25 18q12-6 25-3" fill="none" stroke="#b6c4b2" stroke-width="3" stroke-linecap="round"/>
+          <path d="m105 18 5-8 5 8 8 2-8 5-5 8-5-8-8-5 8-2Z" fill="#d9b36f"/>
+        </svg>`,
+      notes: `
+        <svg viewBox="0 0 140 116" class="art-illustration" aria-hidden="true">
+          <rect x="34" y="16" width="73" height="88" rx="9" fill="#fffdf8" stroke="#80958a" stroke-width="3.5"/>
+          <rect x="48" y="10" width="45" height="14" rx="6" fill="#d8e4d9" stroke="#80958a" stroke-width="3"/>
+          <path d="M49 44h42M49 59h42M49 74h31" stroke="#b4c0b0" stroke-width="4" stroke-linecap="round"/>
+          <path d="m48 88 7 7 13-15" fill="none" stroke="#d18b76" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="112" cy="29" r="8" fill="#e5c17e"/>
+        </svg>`
+    };
+
+    const grid = document.getElementById("article-grid");
+    const searchInput = document.getElementById("article-search");
+    const count = document.getElementById("result-count");
+    const emptyState = document.getElementById("empty-state");
+    const clearSearch = document.getElementById("clear-search");
+    const chips = Array.from(document.querySelectorAll(".chip"));
+    const toast = document.getElementById("placeholder-toast");
+    let activeCategory = "all";
+    let toastTimer;
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderCard(article) {
+      const categoryClass = article.category === "property" ? "" : article.category;
+      const safeTitle = escapeHTML(article.title);
+      const safePain = escapeHTML(article.pain);
+      const safeCategory = escapeHTML(article.categoryLabel);
+      const safeUrl = escapeHTML(article.url || "#");
+      const icon = illustrations[article.illustration] || illustrations.book;
+
+      return `
+        <a class="article-card" href="${safeUrl}" data-placeholder="${article.url === "#" ? "true" : "false"}"
+           aria-label="${safeTitle}，${safeCategory}，約 ${Number(article.minutes)} 分鐘閱讀">
+          <div class="card-art art-${escapeHTML(article.theme)}">
+            ${icon}
+            <span class="art-caption">學校學不到的事</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="category-tag ${categoryClass}">${safeCategory}</span>
+              ${article.sample ? '<span class="sample-tag">✦ 範例文章</span>' : ""}
+            </div>
+            <h3>${safeTitle}</h3>
+            <p class="pain-point">${safePain}</p>
+            <div class="card-footer">
+              <span class="read-time">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M10 5.8v4.5l3 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                約 ${Number(article.minutes)} 分鐘
+              </span>
+              <span class="read-more">即將推出　↗</span>
+            </div>
+          </div>
+        </a>`;
+    }
+
+    function updateArticles() {
+      const keyword = searchInput.value.trim().toLocaleLowerCase();
+      const filtered = articles.filter((article) => {
+        const categoryMatch = activeCategory === "all" || article.category === activeCategory;
+        const searchable = [
+          article.title, article.pain, article.categoryLabel
+        ].join(" ").toLocaleLowerCase();
+        return categoryMatch && (!keyword || searchable.includes(keyword));
+      });
+
+      grid.innerHTML = filtered.map(renderCard).join("");
+      count.innerHTML = `目前找到 <strong>${filtered.length}</strong> 篇`;
+      emptyState.classList.toggle("is-visible", filtered.length === 0);
+      grid.hidden = filtered.length === 0;
+
+      grid.querySelectorAll('a[data-placeholder="true"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          showToast();
+        });
+      });
+    }
+
+    function showToast() {
+      window.clearTimeout(toastTimer);
+      toast.classList.add("is-visible");
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
+    }
+
+    searchInput.addEventListener("input", updateArticles);
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        activeCategory = chip.dataset.category;
+        chips.forEach((item) => item.setAttribute("aria-pressed", String(item === chip)));
+        updateArticles();
+      });
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      updateArticles();
+      searchInput.focus();
+    });
+
+    updateArticles();
+  </script>
+</body>
+</html>
