@@ -412,7 +412,7 @@
         card.hidden = !match;
       });
 
-      document.querySelectorAll('[data-group]').forEach(section => {
+      document.querySelectorAll('.section-group[data-group]').forEach(section => {
         const visibleCards = Array.from(section.querySelectorAll('.tool-card')).filter(card => !card.hidden);
         section.hidden = visibleCards.length === 0;
       });
