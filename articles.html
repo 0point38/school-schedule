@@ -763,7 +763,7 @@
         category: "property", categoryLabel: "房產首購",
         title: "月薪5萬、存款200萬，買房第一步竟然不是看房？",
         pain: "第一次買房不知道從哪開始？跟著6個步驟建立判斷能力。",
-        minutes: 6, theme: "property", illustration: "house", sample: false, url: "articles/first-home-buying-guide.html"
+        minutes: 6, theme: "property", illustration: "house", sample: false, url: "articles/first-home-buying-guide.html", cover: "articles/img/01-cover.webp"
       }
     ];
 
@@ -879,7 +879,7 @@
         <a class="article-card" href="${safeUrl}" data-placeholder="${article.url === "#" ? "true" : "false"}"
            aria-label="${safeTitle}，${safeCategory}，約 ${Number(article.minutes)} 分鐘閱讀">
           <div class="card-art art-${escapeHTML(article.theme)}">
-            ${icon}
+            ${article.cover ? `<img src="${escapeHTML(article.cover)}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block">` : icon}
             <span class="art-caption">學校學不到的事</span>
           </div>
           <div class="card-body">
