@@ -12,14 +12,15 @@
 <meta property="og:image" content="https://038school.com/home-hero.webp">
 <link rel="icon" href="favicon.png">
 <link rel="preload" as="image" href="home-hero.webp" fetchpriority="high">
+<script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"學校學不到的事 0.38","url":"https://038school.com/home.html","logo":"https://038school.com/mascot-small.png","sameAs":["https://line.me/R/ti/p/@bmo9009b"]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SY52DQJ8B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2SY52DQJ8B');
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.href||'';if(h.indexOf('line.me')>-1)gtag('event','line_click',{link_url:h,page:'home'});else if(h.indexOf('index.html')>-1||h.endsWith('038school.com/'))gtag('event','schedule_click',{link_url:h,page:'home'});});</script>
 <style>
-:root{--ink:#2b3440;--muted:#66717e;--cream:#fff7ec;--card:#fff;--blue:#245e89;--green:#06a94d;--pink:#fdeef2;--sky:#e8f2fa;--mint:#e7f6ec;--sand:#fdf0d9;--radius:20px}
+:root{--ink:#2b3440;--muted:#66717e;--cream:#fff7ec;--card:#fff;--blue:#245e89;--green:#06a94d;--pink:#fdeef2;--sky:#e8f2fa;--mint:#e7f6ec;--sand:#fdf0d9;--radius:20px;--bg:#fff7ec;--rise:28px;--dur:.8s}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);transition:background-color 1.2s ease;color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}
 .wrap{width:min(100% - 32px,880px);margin-inline:auto}
 .top{position:sticky;top:0;z-index:20;background:rgba(255,247,236,.94);backdrop-filter:blur(8px)}
@@ -31,33 +32,39 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:999px;font-weight:900;font-size:16px}
 .btn-line{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(6,169,77,.25)}
 .btn-ghost{background:#fff;color:var(--blue);border:2px solid #cfe0ee}
-.hero{padding:28px 0 8px;text-align:center}
+.hero{padding:44px 0 8px;text-align:center}
 .eyebrow{display:inline-block;background:var(--sand);color:#8a5a12;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px}
-h1{font-size:clamp(30px,8vw,48px);line-height:1.3;margin:16px 0 12px;font-weight:900}
+h1{font-size:clamp(32px,8.5vw,52px);line-height:1.3;margin:16px 0 12px;font-weight:900}
 .lead{color:var(--muted);max-width:640px;margin:0 auto}
-.hero img{border-radius:24px;margin:22px auto 6px;width:100%}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0 6px}
 .micro{font-size:13px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:26px 0 6px}
-.stat{background:var(--card);border-radius:var(--radius);padding:16px 10px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--blue);line-height:1.2}
-.stat span{font-size:13px;color:var(--muted);font-weight:700}
-section{padding:34px 0 6px}
+.scroll-cue{display:inline-block;margin:20px 0 4px;color:var(--blue);font-weight:800;font-size:14px}
+.js .scroll-cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+section{padding:40px 0 6px}
 h2{font-size:clamp(23px,6vw,32px);line-height:1.4;margin:0 0 10px;font-weight:900}
+h3{font-size:19px}
 .sub{color:var(--muted);margin:0 0 18px}
-.topics{display:grid;grid-template-columns:1fr;gap:12px}
-.topic{border-radius:var(--radius);padding:20px}
-.topic h3{margin:0 0 6px;font-size:19px}
-.topic p{margin:0;color:#47525e}
-.topic a{display:inline-block;margin-top:6px;padding:8px 0;font-weight:900;color:var(--blue)}a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
-.t1{background:var(--sky)}.t2{background:var(--mint)}.t3{background:var(--pink)}.t4{background:var(--sand)}
+.chapter{margin:0 0 26px}
+.chapter .kicker{color:var(--blue);font-weight:900;font-size:13px;letter-spacing:.12em;margin:0 0 4px}
+.chapter h3{margin:0 0 8px;font-size:21px}
+.chapter p{margin:0 0 14px}
+.story .sign{font-weight:800;color:var(--blue)}
 .panel{background:var(--card);border-radius:24px;padding:24px 20px}
-.panel img{border-radius:18px;margin:0 0 18px;width:100%}
 .checks{list-style:none;padding:0;margin:14px 0}
 .checks li{padding:6px 0 6px 30px;position:relative}
 .checks li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:900}
-.story p{margin:0 0 16px}
-.story .sign{font-weight:800;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 6px}
+.stat{background:var(--card);border-radius:var(--radius);padding:18px 10px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--blue);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.topics{display:grid;grid-template-columns:1fr;gap:12px}
+.topic{border-radius:var(--radius);padding:20px}
+.topic h3{margin:0 0 6px}
+.topic p{margin:0;color:#47525e}
+.topic a{display:inline-block;margin-top:6px;padding:8px 0;font-weight:900;color:var(--blue)}
+a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
+.t1{background:var(--sky)}.t2{background:var(--mint)}.t3{background:var(--pink)}.t4{background:var(--sand)}
 .cards{display:grid;grid-template-columns:1fr;gap:12px}
 .card{background:var(--card);border-radius:var(--radius);padding:20px}
 .card h3{margin:0 0 6px;font-size:18px}
@@ -71,12 +78,36 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
 footer a{font-weight:700;color:var(--blue)}
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
 .bottom .btn{min-height:50px;padding:10px 8px;font-size:15px}
+/* 捲動顯現：淡入上移（僅 JS 啟用時先隱藏，無 JS 直接顯示） */
+.js .reveal{opacity:0;transform:translateY(var(--rise));transition:opacity var(--dur) ease,transform var(--dur) cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+/* 圖片揭開：由下往上 clip + 微縮放 */
+.img-reveal{border-radius:24px;overflow:hidden;margin:22px auto 6px}
+.img-reveal img{width:100%}
+.js .img-reveal{clip-path:inset(12% 0 0 0 round 24px);opacity:0;transition:clip-path 1s cubic-bezier(.22,.61,.36,1),opacity .7s ease}
+.js .img-reveal img{transform:scale(1.06);transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.js .img-reveal.in{clip-path:inset(0 0 0 0 round 24px);opacity:1}
+.js .img-reveal.in img{transform:scale(1)}
+.panel .img-reveal{margin:0 0 18px;border-radius:18px}
 @media(min-width:700px){
  .stats{grid-template-columns:repeat(4,1fr)}
  .topics,.cards{grid-template-columns:1fr 1fr}
  .bottom{display:none}body{padding-bottom:0}
 }
-@media(max-width:560px){.nav a.hide-s{display:none}}
+@media(max-width:560px){
+ .nav a.hide-s{display:none}
+ /* 手機動畫減半：位移與時間都縮短 */
+ :root{--rise:14px;--dur:.45s}
+ .js .img-reveal{transition-duration:.55s,.4s}
+ .js .img-reveal img{transition-duration:.6s}
+ section{padding:30px 0 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .reveal,.js .img-reveal{opacity:1;transform:none;clip-path:none}
+ .js .img-reveal img{transform:none}
+}
 </style></head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -91,41 +122,94 @@ footer a{font-weight:700;color:var(--blue)}
 </div></header>
 
 <main class="wrap">
-<div class="hero">
-<span class="eyebrow">八年平台 × 60+ 位講師 × 每月約 10 場免費講座</span>
-<h1>學校沒教的<br>我們下班後一起學</h1>
-<p class="lead">英文考 0.38 分的人，辦了 600 多場講座。八年來陪上萬人次的上班族，下班後探索房產、理財、AI 與生涯——更認識自己，知道自己想去哪。</p>
-<div class="cta-row">
-<a class="btn btn-line" href="https://line.me/R/ti/p/@bmo9009b">加入 LINE，講座資訊不遺漏</a>
-<a class="btn btn-ghost" href="index.html">先看免費講座</a>
-</div>
-<p class="micro">免費加入｜即時索取課程資訊｜加入學習社群</p>
-<img src="home-hero.webp" alt="小黑貓貓下班後在燈下學習" width="1200" height="675" fetchpriority="high">
-<div class="stats">
-<div class="stat"><b>8 年</b><span>平台經營</span></div>
-<div class="stat"><b>600+</b><span>場講座</span></div>
-<div class="stat"><b>60+</b><span>位受邀講師</span></div>
-<div class="stat"><b>破萬</b><span>學員人次</span></div>
-</div>
-<p class="micro" style="margin-top:12px">FB 社團 7,000+ 人｜活動通追蹤 6,000+｜LINE 好友約 2,700</p>
+
+<!-- 1 首屏懸念：先勾起好奇，課程資訊往後放 -->
+<div class="hero" data-bg="#fff7ec">
+<span class="eyebrow reveal">學校學不到的事 0.38</span>
+<h1 class="reveal" style="--d:.08s">英文考 0.38 分的人<br>後來怎麼了？</h1>
+<p class="lead reveal" style="--d:.16s">他不喜歡念書，做什麼業績都很差。八年後，他辦了 600 多場講座，陪上萬人次的上班族下班後一起學。這是他的故事，也是這個平台的故事。</p>
+<div class="img-reveal reveal"><img src="home-hero.webp" alt="小黑貓貓下班後在燈下學習" width="1200" height="675" fetchpriority="high"></div>
+<a class="scroll-cue" href="#story">往下滑，看他的故事 <span aria-hidden="true">↓</span></a>
 </div>
 
-<section>
-<h2>你下班後，想先補哪一課？</h2>
-<p class="sub">白天把時間給工作，晚上把時間留給自己。選一個你現在最有感覺的主題，先從一場免費講座開始。</p>
-<div class="topics">
-<div class="topic t1"><h3>🏠 房產</h3><p>想買房、怕買錯？先聽懂市場與貸款，再做決定。</p><a href="index.html">看免費講座 →</a></div>
-<div class="topic t2"><h3>💰 理財</h3><p>薪水進來又出去？先建立自己的金錢秩序。</p><a href="index.html">看免費講座 →</a></div>
-<div class="topic t3"><h3>🤖 AI</h3><p>怕被時代丟下？先學會讓工具幫你省時間。</p><a href="index.html">看免費講座 →</a></div>
-<div class="topic t4"><h3>🧭 生涯</h3><p>工作穩定，卻不知道自己想去哪？先認識自己，再談下一步。</p><a href="index.html">看免費講座 →</a></div>
+<!-- 2 故事章節 -->
+<section class="story" id="story" data-bg="#fdf3e3">
+<h2 class="reveal">先說我的故事</h2>
+<div class="img-reveal reveal"><img src="home-story.webp" alt="不喜歡念英文的小黑貓貓看著 0.38 分的考卷" width="1200" height="675" loading="lazy"></div>
+
+<div class="chapter reveal">
+<p class="kicker">第一章</p><h3>我不是會念書的人</h3>
+<p>高中考大學那年，我的英文只有 0.38 分。我不喜歡念書，也一度以為自己就是不適合學習的人。0.38 這個數字後來變成品牌名字的一部分，不是因為它光榮，而是因為它誠實。</p>
+</div>
+
+<div class="chapter reveal">
+<p class="kicker">第二章</p><h3>出社會後，做什麼都很差</h3>
+<p>我做房仲 2 年，業績很差。我是一個唯唯諾諾的業務，客戶要什麼就給什麼，每天從早上八九點忙到凌晨一兩點，業績還是很爛，最後離開。去銀行做貸款，一樣業績很差。再去做保險，第一年年收入只有 14 萬，第二年 20 萬，吃土、欠款、負債，到現在都還在租房子。</p>
+</div>
+
+<div class="chapter reveal">
+<p class="kicker">第三章</p><h3>走投無路時，我發現自己喜歡教學</h3>
+<p>退伍後走投無路，但我很喜歡教學、喜歡看別人成長。所以在保險業的時候，我用下班和假日時間，無償免費教想買房的人：不要被騙、不要買貴、不要違約賠款。就算只有一兩個人，我都教，一次就 4 小時，實體的。</p>
+<p>就這樣教了一年、兩年、五年、八年，教到現在，開了「學校學不到的事」這個平台。看著學生成長，覺得很開心。儘管我自己還是買不起房，也沒關係，我還在努力、還在嘗試變現中。</p>
 </div>
 </section>
 
-<section>
-<div class="panel">
-<img src="home-line.webp" alt="小黑貓貓拿手機收到講座通知" width="1200" height="676" loading="lazy">
+<!-- 3 為什麼做 -->
+<section data-bg="#eef5fb">
+<h2 class="reveal">為什麼要做這件事？</h2>
+<div class="chapter reveal">
+<p>老實說，我一路走來，自己也是迷路、迷惘的人，到現在也還在學習、還在認識自己。我不希望我的學生像我一樣，過了十幾年，還不確定自己想去哪裡。</p>
+<p>如果人生像在迷霧裡航海，我希望這個平台能像一盞明燈、一套導航，讓你在探索自己的路上，看得到方向。我走過的路這麼痛苦，我不希望你走一樣的老路；但如果真的碰到了，我希望可以幫你一把。所以這些年，我不斷掏自己的口袋、花自己的錢，養著這個平台。</p>
+<p>現在的我，白天是代課老師，晚上是教育平台經營者，也是房產理財顧問與培訓講師。先認識自己，再決定要去哪裡——這是我還在學，也想陪你一起學的事。</p>
+<p class="sign">——「學校學不到的事 0.38」創辦人</p>
+</div>
+</section>
+
+<!-- 4 事跡數字 -->
+<section data-bg="#eaf6ee">
+<h2 class="reveal">八年，我們一起走到了這裡</h2>
+<p class="sub reveal">不是一夜之間，是一場一場講座、一個一個學生，慢慢累積出來的。</p>
+<div class="stats">
+<div class="stat reveal"><b><span data-count="8">8</span> 年</b><span>平台經營</span></div>
+<div class="stat reveal" style="--d:.08s"><b><span data-count="600" data-suffix="+">600+</span></b><span>場講座</span></div>
+<div class="stat reveal" style="--d:.16s"><b><span data-count="60" data-suffix="+">60+</span></b><span>位受邀講師</span></div>
+<div class="stat reveal" style="--d:.24s"><b>破<span data-count="10000" data-format="wan">萬</span></b><span>學員人次</span></div>
+</div>
+<p class="micro reveal" style="margin-top:12px;text-align:center">FB 社團 7,000+ 人｜活動通追蹤 6,000+｜LINE 好友約 2,700｜自己累積一兩百套課程</p>
+</section>
+
+<!-- 5 講師聯盟 -->
+<section data-bg="#fdf0f4">
+<div class="panel reveal">
+<div class="img-reveal"><img src="home-teachers.webp" alt="小黑貓貓和講師聯盟的老師們" width="1200" height="675" loading="lazy"></div>
+<h2>一個人懂的有限，所以我們邀請了 60 多位講師</h2>
+<p class="sub">房產、理財、AI、生涯，沒有人能全部精通。八年來，我們邀請各領域真正在第一線實作的講師來分享——你聽到的不是課本，而是他們走過的路。</p>
+<a class="btn btn-ghost" href="teachers.html">認識全部講師 →</a>
+</div>
+</section>
+
+<!-- 6 主題 + 免費講座（故事說完，課程才登場） -->
+<section data-bg="#fff7ec">
+<h2 class="reveal">學校沒教的，我們下班後一起學</h2>
+<p class="sub reveal">白天把時間給工作，晚上把時間留給自己。每月約 10 場免費講座、不同講師、不同主題，線上直播 19:30–21:00。選一個你現在最有感覺的主題，先從一場開始。</p>
+<div class="topics">
+<div class="topic t1 reveal"><h3>🏠 房產</h3><p>想買房、怕買錯？先聽懂市場與貸款，再做決定。</p><a href="index.html">看免費講座 →</a></div>
+<div class="topic t2 reveal" style="--d:.08s"><h3>💰 理財</h3><p>薪水進來又出去？先建立自己的金錢秩序。</p><a href="index.html">看免費講座 →</a></div>
+<div class="topic t3 reveal"><h3>🤖 AI</h3><p>怕被時代丟下？先學會讓工具幫你省時間。</p><a href="index.html">看免費講座 →</a></div>
+<div class="topic t4 reveal" style="--d:.08s"><h3>🧭 生涯</h3><p>工作穩定，卻不知道自己想去哪？先認識自己，再談下一步。</p><a href="index.html">看免費講座 →</a></div>
+</div>
+<div class="cards" style="margin-top:12px">
+<div class="card reveal"><h3>📅 完整課表</h3><p>依月份看近期免費講座與課程，點進去就能報名。</p><a href="index.html">看總課表 →</a></div>
+<div class="card reveal" style="--d:.08s"><h3>🎓 課程詳情</h3><p>每堂課的講師、內容與適合誰，一次看清楚。</p><a href="courses.html">看課程詳情 →</a></div>
+</div>
+</section>
+
+<!-- 7 LINE -->
+<section data-bg="#eaf6ee">
+<div class="panel reveal">
+<div class="img-reveal"><img src="home-line.webp" alt="小黑貓貓拿手機收到講座通知" width="1200" height="676" loading="lazy"></div>
 <h2>好講座，不該因為沒看到就錯過</h2>
-<p class="sub">每月約 10 場免費講座、不同講師、不同主題，資訊散在各處很容易漏。加入 LINE 官方，即時索取課程資訊，不遺漏。</p>
+<p class="sub">每月約 10 場免費講座，資訊散在各處很容易漏。加入 LINE 官方，即時索取課程資訊，不遺漏。</p>
 <ul class="checks">
 <li>每月免費講座資訊即時通知</li>
 <li>加入學習社群，和一群下班後還想成長的人一起</li>
@@ -137,60 +221,26 @@ footer a{font-weight:700;color:var(--blue)}
 </div>
 </section>
 
-<section class="story">
-<h2>英文考 0.38 分的人，辦了 600 場講座</h2>
-<img src="home-story.webp" alt="不喜歡念英文的小黑貓貓看著 0.38 分的考卷" width="1200" height="675" loading="lazy" style="border-radius:18px;margin-bottom:18px;width:100%">
-<p>高中考大學那年，我的英文只有 0.38 分。我不喜歡念書，也一度以為自己就是不適合學習的人。</p>
-<p>出社會後，我做房仲 2 年，業績很差。我是一個唯唯諾諾的業務，客戶要什麼就給什麼，每天從早上八九點忙到凌晨一兩點，業績還是很爛，最後離開。去銀行做貸款，一樣業績很差。再去做保險，第一年年收入只有 14 萬，第二年 20 萬，吃土、欠款、負債，到現在都還在租房子。</p>
-<p>退伍後走投無路，但我很喜歡教學、喜歡看別人成長。所以在保險業的時候，我用下班和假日時間，無償免費教想買房的人：不要被騙、不要買貴、不要違約賠款。就算只有一兩個人，我都教，一次就 4 小時，實體的。</p>
-<p>就這樣教了一年、兩年、五年、八年，教到現在，開了「學校學不到的事」這個平台。看著學生成長，覺得很開心。儘管我自己還是買不起房，也沒關係，我還在努力、還在嘗試變現中。</p>
-<p>老實說，我一路走來，自己也是迷路、迷惘的人，到現在也還在學習、還在認識自己。我不希望我的學生像我一樣，過了十幾年，還不確定自己想去哪裡。</p>
-<p>如果人生像在迷霧裡航海，我希望這個平台能像一盞明燈、一套導航，讓你在探索自己的路上，看得到方向。我走過的路這麼痛苦，我不希望你走一樣的老路；但如果真的碰到了，我希望可以幫你一把。所以這些年，我不斷掏自己的口袋、花自己的錢，養著這個平台。</p>
-<p>現在的我，白天是代課老師，晚上是教育平台經營者，也是房產理財顧問與培訓講師。先認識自己，再決定要去哪裡——這是我還在學，也想陪你一起學的事。</p>
-<p class="sign">——「學校學不到的事 0.38」創辦人</p>
-<div class="cta-row" style="justify-content:flex-start">
-<a class="btn btn-line" href="https://line.me/R/ti/p/@bmo9009b">加入 LINE，和我們一起學</a>
-<a class="btn btn-ghost" href="teachers.html">認識講師聯盟</a>
-</div>
-</section>
-
-<section>
-<div class="panel">
-<img src="home-teachers.webp" alt="小黑貓貓和講師聯盟的老師們" width="1200" height="675" loading="lazy">
-<h2>一個人懂的有限，所以我們邀請了 60 多位講師</h2>
-<p class="sub">房產、理財、AI、生涯，沒有人能全部精通。八年來，我們邀請各領域真正在第一線實作的講師來分享——你聽到的不是課本，而是他們走過的路。</p>
-<a class="btn btn-ghost" href="teachers.html">認識全部講師 →</a>
-</div>
-</section>
-
-<section>
-<h2>這個月，下班後給自己一場免費講座</h2>
-<p class="sub">每月約 10 場、不同講師、不同主題，線上直播 19:30–21:00。不用先想清楚人生方向，先來聽一場，拓展認知邊界，慢慢知道自己想去哪。</p>
+<!-- 8 文章工具 -->
+<section data-bg="#eef5fb">
+<h2 class="reveal">還沒準備好上課？先從一篇文章、一個工具開始</h2>
 <div class="cards">
-<div class="card"><h3>📅 完整課表</h3><p>依月份看近期免費講座與課程，點進去就能報名。</p><a href="index.html">看總課表 →</a></div>
-<div class="card"><h3>🎓 課程詳情</h3><p>每堂課的講師、內容與適合誰，一次看清楚。</p><a href="courses.html">看課程詳情 →</a></div>
-</div>
-<p class="sub" style="margin-top:14px">這次時間對不上？加入 LINE，下個月的講座我們第一時間通知你。</p>
-</section>
-
-<section>
-<h2>還沒準備好上課？先從一篇文章、一個工具開始</h2>
-<div class="cards">
-<div class="card"><h3>📚 文章專區</h3><p>房產、理財、AI 的實用文章，每天更新，陪你慢慢補齊學校沒教的事。</p><a href="articles.html">看文章 →</a></div>
-<div class="card"><h3>🧰 線上工具</h3><p>買得起嗎、房貸月付金、新青安、ETF 複利，先算清楚再做決定。</p><a href="tools.html">用工具 →</a></div>
+<div class="card reveal"><h3>📚 文章專區</h3><p>房產、理財、AI 的實用文章，每天更新，陪你慢慢補齊學校沒教的事。</p><a href="articles.html">看文章 →</a></div>
+<div class="card reveal" style="--d:.08s"><h3>🧰 線上工具</h3><p>買得起嗎、房貸月付金、新青安、ETF 複利，先算清楚再做決定。</p><a href="tools.html">用工具 →</a></div>
 </div>
 </section>
 
-<section>
-<h2>常見問題</h2>
-<details><summary>加入 LINE 會收到什麼？</summary><p>即時索取課程資訊不遺漏：每月約 10 場免費講座通知、新講師新課程消息，也能加入學習社群。點選單「最新課表」隨時看完整課表。</p></details>
-<details><summary>免費講座真的免費嗎？</summary><p>是的，每月約 10 場不同講師的免費線上講座，19:30–21:00，讓上班族下班後多元探索。部分進階課程為付費，會清楚標示。</p></details>
-<details><summary>我完全沒基礎，適合嗎？</summary><p>適合。我們辦講座的初衷，就是陪還在探索的人拓展認知邊界、認識自己，不需要先有專業背景。</p></details>
-<details><summary>0.38 是什麼意思？</summary><p>是創辦人高中考大學的英文分數。成績不好，不代表人生沒方向——這也是這個平台存在的原因。</p></details>
-<details><summary>會一直被推播打擾嗎？</summary><p>我們只傳學習相關資訊。若不符合需求，隨時可以封鎖或關閉通知。</p></details>
+<!-- 9 FAQ -->
+<section data-bg="#fff7ec">
+<h2 class="reveal">常見問題</h2>
+<details class="reveal"><summary>加入 LINE 會收到什麼？</summary><p>即時索取課程資訊不遺漏：每月約 10 場免費講座通知、新講師新課程消息，也能加入學習社群。點選單「最新課表」隨時看完整課表。</p></details>
+<details class="reveal"><summary>免費講座真的免費嗎？</summary><p>是的，每月約 10 場不同講師的免費線上講座，19:30–21:00，讓上班族下班後多元探索。部分進階課程為付費，會清楚標示。</p></details>
+<details class="reveal"><summary>我完全沒基礎，適合嗎？</summary><p>適合。我們辦講座的初衷，就是陪還在探索的人拓展認知邊界、認識自己，不需要先有專業背景。</p></details>
+<details class="reveal"><summary>0.38 是什麼意思？</summary><p>是創辦人高中考大學的英文分數。成績不好，不代表人生沒方向——這也是這個平台存在的原因。</p></details>
+<details class="reveal"><summary>會一直被推播打擾嗎？</summary><p>我們只傳學習相關資訊。若不符合需求，隨時可以封鎖或關閉通知。</p></details>
 </section>
 
-<div class="final">
+<div class="final reveal" data-bg="#e8f2fa">
 <h2>成績不好，不代表人生沒方向</h2>
 <p class="sub">人生像在迷霧裡航海，先找到一盞燈。白天把時間給工作，晚上把時間留給自己。加入 LINE，下個月的免費講座，我們通知你。</p>
 <div class="cta-row">
@@ -209,4 +259,54 @@ footer a{font-weight:700;color:var(--blue)}
 <a class="btn btn-line" href="https://line.me/R/ti/p/@bmo9009b">加入 LINE 官方</a>
 <a class="btn btn-ghost" href="index.html">免費講座</a>
 </div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = window.matchMedia('(max-width: 560px)').matches;
+
+  /* 數字計數：進入畫面時由 0 數到目標值 */
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var wan = el.getAttribute('data-format') === 'wan';
+    if (reduced || !target) { el.textContent = wan ? '萬' : target + suffix; return; }
+    var dur = mobile ? 700 : 1400, start = null;
+    function frame(t){
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var v = Math.round(target * eased);
+      el.textContent = wan ? (p === 1 ? '萬' : v.toLocaleString('zh-TW')) : v + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (!('IntersectionObserver' in window) || reduced) {
+    document.querySelectorAll('.reveal,.img-reveal').forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('[data-count]').forEach(countUp);
+    return;
+  }
+
+  /* 捲動淡入上移 + 圖片揭開 */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal,.img-reveal').forEach(function(el){ io.observe(el); });
+
+  /* 背景色隨章節漸變 */
+  var bgIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) document.body.style.setProperty('--bg', en.target.getAttribute('data-bg'));
+    });
+  }, { threshold: 0, rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('[data-bg]').forEach(function(el){ bgIO.observe(el); });
+})();
+</script>
 </body></html>
