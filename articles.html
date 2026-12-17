@@ -695,11 +695,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
       </div>
       <div class="chips" id="category-chips" role="group" aria-label="文章分類篩選">
         <button class="chip" type="button" data-category="all" aria-pressed="true">全部</button>
-        <button class="chip" type="button" data-category="property" aria-pressed="false">房產首購</button>
-        <button class="chip" type="button" data-category="ai" aria-pressed="false">AI科技</button>
-        <button class="chip" type="button" data-category="finance" aria-pressed="false">理財規劃</button>
-        <button class="chip" type="button" data-category="career" aria-pressed="false">生涯探索</button>
-        <button class="chip" type="button" data-category="learning" aria-pressed="false">高效學習</button>
+        <button class="chip" type="button" data-category="first" aria-pressed="false">房產首購</button>
+        <button class="chip" type="button" data-category="news" aria-pressed="false">房產時事</button>
       </div>
     </section>
 
@@ -764,13 +761,13 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
 
     const articles = [
       {
-        category: "property", categoryLabel: "房產時事",
+        category: "news", categoryLabel: "房產時事",
         title: "第二戶房貸鬆綁，換屋少備200萬？",
         pain: "央行升息半碼、第二戶取消上限，首購、換屋、多屋族一次看懂。",
         date: "2026-12-17", theme: "property", illustration: "house", sample: false, url: "articles/cbc-second-home-loan-2026.html", cover: "articles/img/cbc-01-cover.webp"
       },
       {
-        category: "property", categoryLabel: "房產首購",
+        category: "first", categoryLabel: "房產首購",
         title: "月薪5萬、存款200萬，第一次買房竟然不是先看房？",
         pain: "第一次買房不知道從哪開始？跟著6個步驟建立判斷能力。",
         date: "2026-12-17", theme: "property", illustration: "house", sample: false, url: "articles/first-home-buying-guide.html", cover: "articles/img/01-cover.webp"
