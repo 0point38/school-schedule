@@ -44,6 +44,7 @@ section{padding:40px 0 6px}h1{font-size:clamp(32px,8.5vw,50px);line-height:1.3;m
 .teacher .q{font-size:20px;font-weight:900}.teacher img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:10px}
 .icon{font-size:34px;margin-bottom:8px}
 .comic{display:grid;gap:12px}.comic .card img{border-radius:14px;margin-bottom:10px}
+.chain{display:grid;grid-template-columns:1fr 1fr;gap:12px}.step{background:#fff;border-radius:20px;padding:18px;position:relative}.step .icon{font-size:30px}.step h3{font-size:17px}.step p{margin:0;color:var(--muted);font-size:14px}.step .from{font-size:12px;font-weight:800;color:var(--blue);margin-bottom:6px}
 .namecard{display:flex;gap:16px;align-items:center;background:#fff;border-radius:20px;padding:18px;margin-top:14px}
 .namecard img{width:88px;height:110px;object-fit:cover;object-position:top;border-radius:14px}
 .chips span{background:var(--sky);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;margin-right:6px}
@@ -55,7 +56,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}f
 .js .reveal{opacity:0;transform:translateY(var(--rise));transition:opacity var(--dur),transform var(--dur) cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
 .js .reveal.in{opacity:1;transform:none}
 .img-reveal{border-radius:18px;overflow:hidden}.js .img-reveal{opacity:0;transition:opacity .7s}.js .img-reveal.in{opacity:1}
-@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.comic{grid-template-columns:repeat(3,1fr)}.bottom{display:none}body{padding-bottom:0}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}}
+@media(min-width:700px){.chain{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.comic{grid-template-columns:repeat(3,1fr)}.bottom{display:none}body{padding-bottom:0}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}}
 @media(max-width:560px){.nav a.hide-s{display:none}:root{--rise:14px;--dur:.45s}section{padding:30px 0 6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal,.js .img-reveal{opacity:1;transform:none}}
 </style></head><body>
@@ -144,6 +145,22 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}f
 </div>
 </section>
 
+<!-- 6.5 為了教而學 -->
+<section data-bg="#fff7ec">
+<h2 class="reveal">我的天賦，是為了教而學</h2>
+<p class="sub reveal">我本身不愛主動學習。學生卡在哪，我就去學什麼，再回來教。</p>
+<div class="chain">
+<div class="step reveal"><div class="icon">🏠</div><h3>先教房產</h3><p>陪學員買房，不被騙、不買貴。</p></div>
+<div class="step reveal"><div class="from">學員頭期款不足 ↓</div><div class="icon">💰</div><h3>去學理財</h3><p>再教理財、保險、貸款。</p></div>
+<div class="step reveal"><div class="from">同一套，不是人人做得到 ↓</div><div class="icon">🧬</div><h3>學天賦與 DISC</h3><p>天賦原動力、財富燈塔，看懂個性差異。</p></div>
+<div class="step reveal"><div class="from">學員問生涯，我不會 ↓</div><div class="icon">🧭</div><h3>進修生涯設計師</h3><p>陪學員認識自己、探索自己。</p></div>
+<div class="step reveal"><div class="from">探索還是會卡住 ↓</div><div class="icon">📚</div><h3>接觸心理學</h3><p>買課、看書，分享心理學說書。</p></div>
+<div class="step reveal"><div class="from">學了這麼多 ↓</div><div class="icon">🤖</div><h3>懶人高效學習</h3><p>教學生學得快，再搭 AI 工具。</p></div>
+<div class="step reveal"><div class="from">學生想當講師 ↓</div><div class="icon">🎤</div><h3>素人講師培訓</h3><p>開培訓班，帶出約 30 位講師。</p></div>
+<div class="step reveal" style="background:var(--sky)"><div class="icon">🐈‍⬛</div><h3>為了學生而教</h3><p>把教育做好，陪你在人生旅途中，找到自己。</p></div>
+</div>
+</section>
+
 <!-- 7 文章工具 -->
 <section data-bg="#eef5fb">
 <h2 class="reveal">還沒準備好上課？</h2>
@@ -169,6 +186,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}f
 <div class="final reveal">
 <img src="home-story-lighthouse.webp" alt="迷霧中的明燈" loading="lazy">
 <h2>成績不好，不代表人生沒方向</h2>
+<p class="sub">不用強迫自己變成更好的自己，把自己做更好就好。<br>每個人都是最好的自己。接納現在的樣子，就會越來越知道如何發光。</p>
 <p class="sub">如果人生像在迷霧裡航海，我希望這裡是一盞燈。</p>
 <a class="btn btn-line" href="https://line.me/R/ti/p/@bmo9009b">加入 LINE 官方</a>
 </div>
