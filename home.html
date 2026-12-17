@@ -56,8 +56,9 @@ h3{font-size:19px}
 .checks li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:900}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 6px}
 .stat{background:var(--card);border-radius:var(--radius);padding:18px 10px;text-align:center}
-.stat b{display:block;font-size:28px;color:var(--blue);line-height:1.2;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.stat b{display:flex;align-items:baseline;justify-content:center;gap:.08em;font-size:clamp(28px,6vw,40px);color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat b span{font-size:1em;color:inherit;font-weight:inherit}
+.stat>span{display:block;margin-top:6px;font-size:13px;color:var(--muted);font-weight:700}
 .topics{display:grid;grid-template-columns:1fr;gap:12px}
 .topic{border-radius:var(--radius);padding:20px}
 .topic h3{margin:0 0 6px}
@@ -122,7 +123,6 @@ footer a{font-weight:700;color:var(--blue)}
  .js .img-reveal img{transform:none}
 }
 .story-small{max-width:420px;margin:14px auto;border-radius:16px;overflow:hidden}.story-small img{width:100%;height:auto;display:block}
-.stat b{font-size:clamp(28px,6vw,40px);line-height:1.1;display:block}.stat b span{font-size:.55em;vertical-align:baseline}
 </style></head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -143,7 +143,7 @@ footer a{font-weight:700;color:var(--blue)}
 <div class="hero" data-bg="#fff7ec">
 <span class="eyebrow reveal">學校學不到的事 0.38</span>
 <h1 class="reveal" style="--d:.08s">英文考 0.38 分的人<br>後來怎麼了？</h1>
-<p class="lead reveal" style="--d:.16s">他不喜歡念書，做什麼業績都很差。八年後，他辦了 600 多場講座，陪上萬人次的上班族下班後一起學。這是他的故事，也是這個平台的故事。</p>
+<p class="lead reveal" style="--d:.16s">他不喜歡念書，做什麼業績都很差。八年後，他辦了 600 多場講座，陪上萬人次的上班族下班後一起學。這是他的故事，也是這個平台的故事。</p><p class="lead reveal" style="--d:.18s;font-weight:800;color:var(--blue);margin-top:10px">每月約 10 場免費線上講座，陪喜歡學習的你，下班後探索房產、理財、AI 與生涯。</p>
 <div class="founder reveal" style="--d:.2s">
 <img src="home-founder.webp" alt="創辦人 0.38" width="506" height="900" fetchpriority="high">
 <div><h2>我是 0.38</h2><p>白天是代課老師，晚上經營「學校學不到的事」。我不是站在終點教你的人，我是還在路上、陪你一起學的人。</p></div>
@@ -219,7 +219,14 @@ footer a{font-weight:700;color:var(--blue)}
 <p class="sub">房產、理財、AI、生涯，沒有人能全部精通。八年來，我們邀請各領域真正在第一線實作的講師來分享——你聽到的不是課本，而是他們走過的路。</p>
 <a class="btn btn-ghost" href="teachers.html">認識全部講師 →</a></div>
 </div>
-</section>
+<div class="cards" style="margin-top:14px">
+<div class="card reveal"><h3>廣澤</h3><p>房產大解密共同講師，陪你看懂買房實務。</p></div>
+<div class="card reveal"><h3>陳家庭</h3><p>全職占星師，從星盤認識自己。</p></div>
+<div class="card reveal"><h3>小樂</h3><p>個人品牌教練，讓專業被看見。</p></div>
+<div class="card reveal"><h3>閔之</h3><p>一人事業學院創辦人，陪上班族接案起步。</p></div>
+<div class="card reveal"><h3>梅爾 Merle</h3><p>下班後的人生實驗室，用 AI 儀表板把想做的事做得到。</p></div>
+<div class="card reveal"><h3>達特陳</h3><p>旺宅開運，陪你看懂居家風水。</p></div>
+</div></section>
 
 <!-- 6 主題 + 免費講座（故事說完，課程才登場） -->
 <section data-bg="#fff7ec">
@@ -234,8 +241,10 @@ footer a{font-weight:700;color:var(--blue)}
 <h2 class="reveal" style="margin-top:34px">免費講座，下班後一起學</h2>
 <p class="sub reveal">每月約 10 場、不同講師與主題，線上直播 19:30–21:00。白天把時間給工作，晚上把時間留給自己。</p>
 <div class="cards">
-<div class="card reveal"><h3>免費講座｜完整課表</h3><p>依月份看近期免費講座與課程，點進去就能報名。</p><a href="index.html">看總課表 →</a></div>
-<div class="card reveal" style="--d:.08s"><h3>課程詳情</h3><p>每堂課的講師、內容與適合誰，一次看清楚。</p><a href="courses.html">看課程詳情 →</a></div>
+<div class="card reveal"><h3>12/22（二）動口不動手！打造你的 AI 員工與 AI 秘書</h3><p>講師 0.38｜19:30–21:00 線上直播｜免費，新手限定</p><a href="https://www.accupass.com/event/2612111434421853109308">活動通報名 →</a></div>
+<div class="card reveal"><h3>12/28（一）從星盤認識人生｜占星新手入門分享</h3><p>講師 陳家庭｜19:30–21:00 線上直播｜免費</p><a href="https://www.accupass.com/event/2612111711371944518821">活動通報名 →</a></div>
+<div class="card reveal"><h3>12/29（二）打造個人品牌，讓專業被看見、機會找上門</h3><p>講師 小樂｜19:30–21:00 線上直播｜免費</p><a href="https://www.accupass.com/event/2612111720026268151010">活動通報名 →</a></div>
+<div class="card reveal"><h3>完整課表</h3><p>依月份看近期免費講座與課程。</p><a href="index.html">看總課表 →</a></div>
 </div>
 </section>
 
@@ -246,7 +255,7 @@ footer a{font-weight:700;color:var(--blue)}
 <div><h2>怕錯過下個月的講座？加入 LINE</h2>
 <p class="sub">每月約 10 場免費講座，資訊散在各處很容易漏。加入後，你會收到：</p>
 <ul class="checks">
-<li>每月免費講座資訊即時通知，不遺漏</li>
+<li>加入立即點選單「最新課表」，看本月講座月曆</li><li>每月免費講座資訊即時通知，不遺漏</li>
 <li>新講師、新課程消息</li>
 <li>點選單「最新課表」，隨時看完整課表</li>
 <li>加入學習社群，和下班後還想成長的人一起</li>
