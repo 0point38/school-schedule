@@ -767,13 +767,13 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
         category: "property", categoryLabel: "房產時事",
         title: "第二戶房貸鬆綁，換屋少備200萬？",
         pain: "央行升息半碼、第二戶取消上限，首購、換屋、多屋族一次看懂。",
-        minutes: 4, theme: "property", illustration: "house", sample: false, url: "articles/cbc-second-home-loan-2026.html", cover: "articles/img/cbc-01-cover.webp"
+        date: "2026-12-17", theme: "property", illustration: "house", sample: false, url: "articles/cbc-second-home-loan-2026.html", cover: "articles/img/cbc-01-cover.webp"
       },
       {
         category: "property", categoryLabel: "房產首購",
         title: "月薪5萬、存款200萬，第一次買房竟然不是先看房？",
         pain: "第一次買房不知道從哪開始？跟著6個步驟建立判斷能力。",
-        minutes: 6, theme: "property", illustration: "house", sample: false, url: "articles/first-home-buying-guide.html", cover: "articles/img/01-cover.webp"
+        date: "2026-12-17", theme: "property", illustration: "house", sample: false, url: "articles/first-home-buying-guide.html", cover: "articles/img/01-cover.webp"
       }
     ];
 
@@ -887,7 +887,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
 
       return `
         <a class="article-card" href="${safeUrl}" data-placeholder="${article.url === "#" ? "true" : "false"}"
-           aria-label="${safeTitle}，${safeCategory}，約 ${Number(article.minutes)} 分鐘閱讀">
+           aria-label="${safeTitle}，${safeCategory}，${article.date} 上架">
           <div class="card-art art-${escapeHTML(article.theme)}">
             ${article.cover ? `<img src="${escapeHTML(article.cover)}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block">` : icon}
             <span class="art-caption">學校學不到的事</span>
@@ -905,7 +905,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
                   <circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/>
                   <path d="M10 5.8v4.5l3 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
-                約 ${Number(article.minutes)} 分鐘
+                ${article.date}
               </span>
               <span class="read-more">${article.sample ? "即將推出" : "閱讀文章"}　↗</span>
             </div>
