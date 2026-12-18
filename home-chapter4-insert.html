@@ -1,0 +1,46 @@
+<!--
+套用方式（在還原版 home.html 上累加，不替換原本一至三章與「為什麼要做這件事」）：
+1. 把下方 <style> 內容貼到還原版 </style> 之前（照片縮小＋第四章樣式＋錨點修正）。
+2. 把下方第四章 <div class="chapter reveal"> 整段貼到第三章結束、故事 </section> 之前
+   （即「儘管我自己還是買不起房…嘗試變現中。</p>」之後的 </div> 後面）。
+3. 不需新增圖片檔；上傳覆蓋 home.html 後驗證 https://038school.com/home.html
+-->
+<style>
+/* 照片縮小：故事圖 420px→340px，手機不超過 78vw；首屏主圖不動 */
+.story-small{max-width:340px}
+section[id]{scroll-margin-top:76px}
+@media(max-width:560px){.story-small{max-width:min(78vw,300px)}}
+/* 第四章小卡 */
+.learn-chain{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.learn-chain .lc{background:var(--card);border-radius:16px;padding:14px 16px}
+.learn-chain .lc b{display:block;color:var(--blue);margin-bottom:4px}
+.learn-chain .lc p{margin:0;font-size:14px;color:#47525e}
+.topic-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.topic-tags span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--blue)}
+.curve{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.curve .cv{border-radius:16px;padding:16px}
+.curve .cv b{display:block;margin-bottom:4px}
+.curve .cv p{margin:0;font-size:14px;color:#47525e}
+.curve .c1{background:var(--sky)}.curve .c2{background:var(--sand)}
+@media(max-width:560px){.learn-chain,.curve{grid-template-columns:1fr}}
+</style>
+
+<div class="chapter reveal">
+<p class="kicker">第四章</p><h3>為了教，我才開始認真學</h3>
+<p>我本身不愛主動學習，我的天賦是為了教而學。學生卡在哪，我就先去學什麼，再回來教。教房產時，學員頭期款不足買不起房，我去學理財，再教理財、保險、貸款；發現同一套理財不是人人做得到，和天賦、個性有關，我去學天賦原動力、財富燈塔和 DISC；學員問生涯問題我不會，我去進修生涯設計師，陪他們認識自己；探索還是卡住，我接觸心理學、買課看書，分享心理學說書，一步一步陪他們認識自己。</p>
+<div class="learn-chain">
+<div class="lc"><b>🏠 房產 → 理財</b><p>頭期款不足，就學理財、保險、貸款再回來教。</p></div>
+<div class="lc"><b>🧬 天賦與 DISC</b><p>同一套方法不是人人適合，先看懂個性差異。</p></div>
+<div class="lc"><b>🧭 生涯設計師</b><p>學員問生涯，我去進修，陪他們探索自己。</p></div>
+<div class="lc"><b>📚 心理學說書</b><p>探索卡住時，陪他們一步一步認識自己。</p></div>
+<div class="lc"><b>🤖 懶人高效學習＋AI</b><p>學了這麼多，教學生學得快，再搭 AI 工具。</p></div>
+<div class="lc"><b>🎤 素人講師培訓</b><p>學生想當講師，開培訓班帶出約 30 位講師。</p></div>
+</div>
+<p>這些年我教過的面向，一步一步都是這樣長出來的。對外，大家最直觀認識我的是房產；對內，我是督導講師。</p>
+<div class="topic-tags"><span>房產</span><span>理財</span><span>保險</span><span>車險</span><span>貸款</span><span>格鬥</span><span>講師培訓</span><span>說書</span><span>心理學</span><span>生涯探索</span><span>DISC</span><span>天賦</span><span>懶人高效學習</span><span>AI</span></div>
+<div class="curve">
+<div class="cv c1"><b>第一曲線：工作</b><p>房仲、銀行、保險，業績都很差；現在白天是代課老師。</p></div>
+<div class="cv c2"><b>第二曲線：下班後</b><p>晚上經營平台、做顧問與培訓，慢慢培養斜槓與第二專長。</p></div>
+</div>
+<p>第二曲線不是辭職豪賭，是在還有一份工作時，下班後一點一點長出來的。希望你在人生旅途中找到自己、做自己——不用強迫自己變成更好的自己，把自己做更好就好。每個人都是最好的自己，接納現在的樣子，就會越來越知道如何發光。</p>
+</div>
