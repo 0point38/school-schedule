@@ -1,0 +1,43 @@
+name: Compress teacher photos
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compress and update home
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 <<'PY'
+          from PIL import Image, ImageOps
+          import os
+          pairs=[("image-299a37c3.png","teacher-sandy.jpg"),("image-4485792a.png","teacher-guangdao.jpg")]
+          for src,dst in pairs:
+              im=ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+              w,h=im.size
+              s=min(w,h)
+              left=(w-s)//2
+              top=0 if h>w else (h-s)//2
+              im=im.crop((left,top,left+s,top+s)).resize((480,480),Image.LANCZOS)
+              im.save(dst,quality=82,optimize=True,progressive=True)
+              print(dst,os.path.getsize(dst))
+          html=open("home.html",encoding="utf-8").read()
+          reps=[
+          ('.story-small{max-width:340px;margin:0 auto}','.story-small{max-width:280px;margin:0 auto}'),
+          ('@media(max-width:560px){.story-small{max-width:min(78vw,300px)}}','@media(max-width:560px){.story-small{max-width:min(78vw,240px)}}'),
+          ('<div class="teacher reveal"><div class="teacher-avatar" aria-hidden="true">🧭</div><h3>廣道</h3><p>生涯設計，陪你釐清方向、設計下一步。</p></div>','<div class="teacher reveal"><img src="teacher-guangdao.jpg" alt="廣道講師照片" width="480" height="480" loading="lazy"><h3>廣道</h3><p>筋膜，陪你照顧身體、放鬆日常。</p></div>'),
+          ('<div class="teacher reveal"><div class="teacher-avatar" aria-hidden="true">🧘</div><h3>Sandy</h3><p>筋膜，陪你照顧身體、放鬆日常。</p></div>','<div class="teacher reveal"><img src="teacher-sandy.jpg" alt="Sandy講師照片" width="480" height="480" loading="lazy"><h3>Sandy</h3><p>生涯設計，陪你釐清方向、設計下一步。</p></div>'),
+          ]
+          for old,new in reps:
+              assert html.count(old)==1, old
+              html=html.replace(old,new)
+          open("home.html","w",encoding="utf-8").write(html)
+          PY
+          rm image-299a37c3.png image-4485792a.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "home.html 五位講師全真人照片：Sandy生涯設計、廣道筋膜，照片壓縮480 JPG，故事圖片卡縮至280/240"
+          git push
