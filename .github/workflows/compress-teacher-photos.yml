@@ -25,10 +25,10 @@ jobs:
               print(dst,os.path.getsize(dst))
           html=open("home.html",encoding="utf-8").read()
           reps=[
-          ('.story-small{max-width:340px;margin:0 auto}','.story-small{max-width:280px;margin:0 auto}'),
+          ('.story-small{max-width:340px}','.story-small{max-width:280px}'),
           ('@media(max-width:560px){.story-small{max-width:min(78vw,300px)}}','@media(max-width:560px){.story-small{max-width:min(78vw,240px)}}'),
-          ('<div class="teacher reveal"><div class="teacher-avatar" aria-hidden="true">🧭</div><h3>廣道</h3><p>生涯設計，陪你釐清方向、設計下一步。</p></div>','<div class="teacher reveal"><img src="teacher-guangdao.jpg" alt="廣道講師照片" width="480" height="480" loading="lazy"><h3>廣道</h3><p>筋膜，陪你照顧身體、放鬆日常。</p></div>'),
-          ('<div class="teacher reveal"><div class="teacher-avatar" aria-hidden="true">🧘</div><h3>Sandy</h3><p>筋膜，陪你照顧身體、放鬆日常。</p></div>','<div class="teacher reveal"><img src="teacher-sandy.jpg" alt="Sandy講師照片" width="480" height="480" loading="lazy"><h3>Sandy</h3><p>生涯設計，陪你釐清方向、設計下一步。</p></div>'),
+          ('<div class="card reveal"><div aria-hidden="true" style="display:grid;place-items:center;height:200px;border-radius:16px;margin-bottom:12px;background:var(--mint);font-size:64px">🧭</div><h3>廣道</h3><p>生涯設計，陪你釐清方向、設計下一步。</p></div>','<div class="card reveal"><img src="teacher-guangdao.jpg" alt="廣道講師照片" loading="lazy" style="width:100%;height:200px;object-fit:cover;object-position:top;border-radius:16px;margin-bottom:12px"><h3>廣道</h3><p>筋膜，陪你照顧身體、放鬆日常。</p></div>'),
+          ('<div class="card reveal"><div aria-hidden="true" style="display:grid;place-items:center;height:200px;border-radius:16px;margin-bottom:12px;background:var(--pink);font-size:64px">🌿</div><h3>Sandy</h3><p>筋膜，陪你照顧身體、放鬆日常。</p></div>','<div class="card reveal"><img src="teacher-sandy.jpg" alt="Sandy講師照片" loading="lazy" style="width:100%;height:200px;object-fit:cover;object-position:top;border-radius:16px;margin-bottom:12px"><h3>Sandy</h3><p>生涯設計，陪你釐清方向、設計下一步。</p></div>'),
           ]
           for old,new in reps:
               assert html.count(old)==1, old
