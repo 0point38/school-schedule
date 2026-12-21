@@ -1,120 +1,33 @@
-# 官網交接清單 — 學校學不到的事 0.38
-
-> 給未來接手的新 AI / 新助理看。目的：就算 Muse 不能用了，也能照這份清單維護官網，不會把網站弄壞。
-> 本文件不含任何密碼、API 金鑰。帳號登入請用使用者自己的帳號，密碼由使用者本人保管，不要寫進任何檔案。
-
-最後更新：2026-12-19
-
----
-
-## 1. 官網基本資料
-
-- 官網網址：https://038school.com
-- 品牌首頁：https://038school.com/home.html
-- 總課表（根目錄首頁）：https://038school.com/index.html
-- 網域註冊商：Namecheap（038school.com 在 Namecheap 管理）
-- 重要警告：Namecheap 的 DNS 同時關係到 Gmail 信箱。DNS 不可亂動、不可刪除或修改 MX / SPF / DKIM / 驗證等紀錄，否則 Gmail 會收不到信。任何 DNS 變更前先問使用者，變更後確認 Gmail 正常。
-
-## 2. 網站放哪裡（最重要）
-
-- 網站檔案放在 GitHub repo：`0point38/school-schedule`
-- Repo 網址：https://github.com/0point38/school-schedule
-- 用 GitHub Pages 發布，分支 `main`，檔案放在 repo 根目錄。
-- 推送（commit）到 `main` 後，GitHub Pages 會自動部署，約 1 分鐘後 https://038school.com 才會變成新版。剛推送時看到舊版或 404 是部署還沒好，等一下重新整理，不要重複推送。
-- 這是純靜態網站（HTML/CSS/圖片），沒有後台、沒有資料庫、不用伺服器。改網站 = 改 repo 裡的檔案。
-
-## 3. 主要頁面一覽
-
-| 頁面 | 網址 | 用途 |
-|---|---|---|
-| 品牌首頁 | /home.html | 品牌故事、自我介紹卡、講師、FAQ；目標是加入 LINE 官方，其次報名免費講座，不直接賣課 |
-| 總課表 | /index.html | 根目錄首頁，顯示課程列表；已上活動通的課程是藍色可點，未上的是灰色不可點 |
-| 課程詳情 | /courses.html | 每堂課的詳細介紹；新增總課表課程時要同步這頁 |
-| 過去開課 | /past.html（以 repo 實際檔名為準） | 已結束課程紀錄 |
-| 合作推廣 | /partners.html | 只限合作過的講師申請 |
-| 講師介紹 | /teachers.html | 32 位講師，分類用大類，照片不要切頭 |
-| 許願池 | 以 repo 實際檔名為準 | 學員許願主題 |
-| 文章專區 | /articles.html，文章在 /articles/ 底下 | 每篇文章獨立網址，網址定好不要改，內容可以修 |
-| 線上工具 | /tools.html | 6 個工具：買得起嗎、房貸月付金、新青安3.0、寬限期比較、換屋雙房貸、ETF 複利 |
-| 隱私頁 / 404 | /privacy.html、/404.html | 已上線，不要刪 |
-| sitemap | /sitemap.xml | 給 Google 收錄用，新增頁面要補進去 |
-
-注意：`home.html`（品牌首頁）和 `index.html`（總課表）是兩個不同頁面。根目錄 https://038school.com 開的是總課表，不是品牌首頁。是否要把品牌首頁換成根目錄，使用者尚未決定，不要自行更換。
-
-## 4. 品牌首頁 home.html 現況（2026-12-18）
-
-- 已上線：品牌故事（四章）、自我介紹卡（真人照＋小黑貓＋八項數字）、五位精選講師真人照片（喬王、廣澤、瑜庭、Sandy、廣道，圓形小照）、「我可以怎麼幫你」四卡情境圖、文章/工具兩卡圖、局部小黑貓故事圖、FAQ 11 題。
-- 刻意不放「近期三場講座」區塊，避免課程結束還要更新首頁；只留完整課表連結。不要建議補具體場次。
-- 文案不要寫「免費加入，隨時可以封鎖」。
-- 手機主畫面圖示已設定：`manifest.webmanifest`、`icon-192.png`、`icon-512.png`、`apple-touch-icon.png`（小黑貓貓圖示），home.html head 有 manifest 與 apple-touch-icon 連結。用 Chrome 開 home.html「加到主畫面」就像 APP。不要刪這四個檔案。
-
-## 5. 圖片規則
-
-- 上傳官網的圖片一律先壓縮：轉 WebP、寬度上限 1200px、單張目標 150KB 以下，看得清楚就好。
-- 圖片直接放 GitHub repo，不另串後台。
-- 小黑貓貓形象：軟萌 Q 版、蓬鬆黑毛、超大琥珀色眼睛、粉色內耳/腮紅、金色項圈小鈴鐺。不要海報風，不要裝飾線（黃線、橘線都不要）。
-- 講師真人照片不可 AI 重繪臉，用本人原照。
-- 首頁配圖原則：局部小黑貓故事圖、一半圖一邊文字，不要整區大圖或懶人包；一區一區改，不要全部一次做。
-
-## 6. SEO / 分析
-
-- Google Search Console：已用 HTML 檔案驗證成功，sitemap.xml 已提交。2026-12-16 時網站尚未被 Google 收錄（site:038school.com 無結果），需要持續追蹤收錄進度。驗證檔案不要刪。
-- GA4：已建立（038school / Asia/Taipei / TWD），裝在全站 18 頁，含 LINE / 課程 / 工具點擊追蹤。改頁面時不要拿掉 GA4 追蹤碼。
-- robots.txt 已上線，不要刪。
-- 新增頁面後：補進 sitemap.xml，必要時到 Search Console 重新提交。
-
-## 7. LINE 官方與私域
-
-- LINE 官方帳號：@bmo9009b，連結 https://line.me/R/ti/p/@bmo9009b
-- 所有私域流量都在 LINE 官方；官網首頁主要目標就是引導加入 LINE。
-- LINE 六格選單：最新課表 / 精選課程 / 社群互動 / 諮詢服務 / 合作講師 / 更多課程。
-- 「最新課表」自動回覆有 500 字上限，格式已定版：開頭含時間與 Meet 上課連結、月份分段、每堂一行含講師名、結尾官網連結。字數不夠先拿 emoji，不要拿講師名、上課連結或分行。
-- 未讀聊天只看不自行回覆；有人真找使用者才回報。發推播/訊息給學生前一定要先問使用者。
-
-## 8. 更新網站的標準流程（照做就不會壞）
-
-1. **以遠端最新版為基底**：先從 GitHub repo `0point38/school-schedule` 的 `main` 取得最新檔案再改。
-   - 警告：本地 `~/workspace/school-schedule` 落後遠端且有未提交修改，**不要直接用本地版推送，會蓋掉現行首頁**（本地版還留著已移除的舊內容）。
-2. 只改需要改的頁面和新增的圖片，不要整包覆蓋其他檔案。
-3. 圖片先壓縮（WebP、寬 ≤1200px、≤150KB）。
-4. 推送到 `main`（commit 訊息寫清楚改了什麼）。
-5. 等約 1 分鐘部署後，**實際打開 https://038school.com 對應頁面檢查**：圖有沒有載入、排版有沒有跑掉、連結能不能點。不可只看推送成功就說完成。
-6. 新增課程：總課表和課程詳情要同步；已上活動通的換成藍色可點連結。
-
-## 9. 課程顏色分類（官網課表）
-
-- 藍：AI 科技
-- 橘：房產
-- 綠：事業變現
-- 紫：行銷・表達・生涯
-- 粉：身心靈・健康・親子
-
-## 10. 內容與文案紅線
-
-- 對學生一律稱 038school.com 為「官網」，不要只叫網站。
-- 文案不可出現「職涯」，一律改「生涯」。
-- 不可編造使用者沒教過的框架或講師經歷；資料少寧可簡短。
-- 使用者專業不含裝修、出租，宣傳不可列沒教的。
-- 買房框架是六步：看屋前（適合買房嗎／買多少安全）、看屋中（房子適合我嗎／銀行怎麼看）、看屋後（值多少怎麼談／合約交易風險）；AI 與防詐是額外章節。
-- 品牌故事是累積補充，不是替換；不要把故事整段換掉。
-- 花錢、刷卡、訂閱、寄信/傳訊息給學生，一律先問使用者。
-
-## 11. 其他重要連結
-
-- Hahow 課程《做出不後悔的買房決策》：https://hahow.in/cr/038house
-- AI 團隊總控台：https://0point38.github.io/ai-team-console/（repo：0point38/ai-team-console，公開）
-- 活動通主辦：0.38 學校學不到的事（追蹤約 6,000+）
-
-## 12. 備份習慣
-
-- 每週一早上約 10 點：備份交接說明與 sitemap 到 GitHub。
-- 備份不可放密碼 / API 金鑰。
-- 本交接清單同時存 Word 版（官網交接清單.docx）與 Markdown 版（HANDOVER.md），內容一致，更新時兩份一起改。
-
-## 13. 如果網站壞了，先檢查這幾件事
-
-1. GitHub repo `0point38/school-schedule` 的 `main` 最新 commit 是不是有問題的版本；需要的話回復到上一個正常 commit。
-2. GitHub Pages 部署是否完成（repo 的 Actions / Pages 狀態）。
-3. Namecheap DNS 有沒有被動過（尤其影響 Gmail 的紀錄）。
-4. 圖片路徑與檔名是否正確（大小寫要一致）。
-5. 不要慌著改 DNS；多數問題出在檔案或部署，不是網域。
+# 學校學不到的事官網交接說明
+最後檢查：2026-12-21（每週備份；本檔不放密碼／API 金鑰）
+官網 https://038school.com ，GitHub repo 0point38/school-schedule（main/root，GitHub Pages，自有網域，HTTPS）
+注意：038school.com 同時承載 Gmail，DNS 不可亂動，不可動 MX 與 Google 驗證 TXT。
+## 頁面
+- index.html 總課表、courses.html 課程詳情、archive.html 過去開課、partners.html 合作推廣、teachers.html 講師介紹（32 位）、wish.html 許願池
+- home.html 品牌首頁（獨立頁，尚未取代 index.html 課表首頁；目標主要加入 LINE 官方、次要報名免費講座、不直接賣課）
+- articles.html 文章區、tools.html 工具總覽、ai-buying-assistant.html 2027-01-27 實體課專屬頁
+- privacy.html、404.html
+- 導覽：六頁一排，下方「📚 文章專區｜🧰 線上工具」並列，不加第七分頁
+## 工具（6 個，tools.html 總覽）
+can-i-afford 買得起嗎、mortgage-monthly-payment 房貸月付金、qing-an-3-calculator 新青安 3.0、grace-period-comparison 寬限期比較、move-house-dual-mortgage 換屋雙房貸、etf-compound-calculator ETF 複利
+置產房貸配置不公開、留課堂。
+## 文章（截至 2026-12-21 線上 sitemap 8 篇）
+articles/first-home-buying-guide.html、cbc-second-home-loan-2026.html、calculate-home-buying-own-funds.html、mortgage-rate-hike-2026.html、home-viewing-checklist.html、breaking-thinking-patterns.html、youth-home-loan-interest-rate-2026.html、why-bank-wont-lend-80-percent.html
+文章網址定好不改、內容可修；卡片只顯示上架日期。
+## SEO／追蹤
+- sitemap.xml、robots.txt、google7fe0ee053bb45bed.html（Search Console 驗證檔勿刪）、feed.xml
+- 2026-12-21 線上 sitemap 實查 23 個網址，缺 home.html、privacy.html（待補，404 與驗證檔不列入）
+- GA4 已裝全站（含 LINE／課程／工具點擊追蹤）
+- 上傳圖片先壓縮：WebP、寬度上限 1200px、單張目標 150KB 以下
+## 課程狀態（引用前實查活動通／Notion）
+- 已上活動通的課「課程資訊」藍色可點、未上灰色不可點，新課上架換連結；新增總課表同步課程詳情
+- 免費講座原則上無回放、19:30–21:00；例外 2026-12-22 AI 講座有 2 週回放
+- 活動通介紹與票券說明不放外部連結（2026-12-20 定版）；公開文案不放 Meet 連結
+- 課程資料在 index.html 內陣列，新增課程加一筆（id/date/title/teacher/cover/description/url/theme/time/free/meet）
+## 規則
+- 手機優先；底部左 LINE 官方 https://line.me/R/ti/p/@bmo9009b
+- 更新後用 ?v=數字 防快取實際打開檢查，不要只看回報；本地副本可能落後遠端，改站以遠端最新版為基底
+- 講師照片 *-384.jpg 圓形頭像、不切頭；真人照片不可 AI 重繪臉；分類用大類
+- 小黑貓貓軟萌 Q 版：蓬鬆黑毛、大琥珀眼、粉腮紅、金項圈鈴鐺；不要黃色裝飾線條；叫 GPT 畫圖必附參考圖
+## 帳號（不含密碼）
+GitHub 0point38、活動通主辦「0.38學校學不到的事」、Notion hsinyulin 課表、LINE 官方 @bmo9009b
