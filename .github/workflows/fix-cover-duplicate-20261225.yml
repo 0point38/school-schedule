@@ -1,0 +1,31 @@
+name: Fix duplicate cover fields
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove empty duplicate cover and bump v31
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          for f in ["index.html", "courses.html", "archive.html"]:
+              s = open(f, encoding="utf-8").read()
+              for dst in ["cover-0106.webp", "cover-0113.webp", "cover-0114.webp"]:
+                  pat = re.compile(r'("cover": "' + re.escape(dst) + r'\?v=30",\n)[ \t]*"cover": "",\n')
+                  s, n = pat.subn(r'\1', s, count=1)
+                  print(f, dst, n)
+                  if n != 1:
+                      sys.exit("not found " + f + " " + dst)
+              s = s.replace("?v=30", "?v=31")
+              open(f, "w", encoding="utf-8").write(s)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "修復封面重複空欄位：1/6、1/13、1/14 同步三檔 v31"
+          git push
