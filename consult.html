@@ -316,6 +316,7 @@ p { margin: 0 0 1em; }
 .bottom .btn{min-height:50px;padding:10px 8px;font-size:15px}
 @media(max-width:699px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:700px){.bottom{display:none}}
+@media(max-width:699px){.site-nav .nav-line{display:none}}
 @media(max-width:560px){.top-in{gap:5px}.logo{gap:5px;font-size:13px;white-space:nowrap}.logo img{width:28px;height:28px}.site-nav{gap:7px;font-size:13px;flex-shrink:0}.site-nav a{padding:8px 0;white-space:nowrap}.site-nav .nav-line{padding:7px 9px}.site-nav a.hide-s{display:none}}
 @media(max-width:380px){.logo{gap:4px;font-size:12px}.logo img{width:26px;height:26px}.site-nav{gap:6px;font-size:12px}.site-nav .nav-line{padding:7px 8px}}
 a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
@@ -380,7 +381,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
 .plan__path ol{list-style:none;padding-left:0}
 .plan__path li{margin-bottom:.5em;line-height:1.55}
 .plan__cta-note{margin:auto 0 .35rem;padding-top:.6rem;text-align:center;font-size:.82rem;color:var(--muted)}
-.plan .btn{margin-top:0}
+.plan .btn{margin-top:auto}
 .plan__referral{margin:.7rem 0 0;text-align:center;font-size:.9rem;color:var(--muted)}
 .plan__referral a{color:var(--blue);font-weight:700;text-decoration:none}
 .plan__referral a:hover{text-decoration:underline}
@@ -395,6 +396,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
   .plan__free-cta{text-align:left}
   .bottom{grid-template-columns:1fr}
   .bottom .btn--ghost{display:none}
+  .site-nav .nav-line{display:none}
 }
 </style>
 </head>
@@ -437,33 +439,17 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
     <section class="section" id="entry">
       <div class="wrap">
         <h2 class="section__title">你現在卡在哪裡？</h2>
-        <p class="section__lead">兩個入口，選一個最有感覺的開始。加 LINE 後傳關鍵字，我就知道你想聊什麼。</p>
+        <p class="section__lead">選一個最像你現在的狀況，直接看適合的方案。</p>
         <div class="grid grid--2">
           <article class="card card--money">
-            <span class="entry__key">LINE 傳「理財」</span>
             <h3>錢卡住了</h3>
             <p>薪水進來又出去、債務不知道先還哪一筆、保單買了一堆卻看不懂。先把錢的全貌攤開，再決定下一步。</p>
-            <p class="card__sub">理財健檢包，一次看清錢的全貌</p>
-            <ul class="checks">
-              <li>財報分析診斷書：收支、資產、負債與理債順序</li>
-              <li>保單盤點書：手上的保單保了什麼</li>
-              <li>買房規劃統整書：買房資金與下一步規劃</li>
-              <li>90 天行動清單</li>
-            </ul>
-            <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 傳「理財」</a>
+            <a class="btn btn--line btn--block" href="#plans-money">看理財方案</a>
           </article>
           <article class="card card--house">
-            <span class="entry__key">LINE 傳「買房」</span>
             <h3>買房卡住了</h3>
             <p>怕買錯、怕買貴、怕簽約後才發現問題。我們照三個步驟走：先算出負擔得起的範圍，再看懂房子、理解銀行，最後做好價格與合約的準備。</p>
-            <p class="card__sub">買房諮詢會拿到</p>
-            <ul class="checks">
-              <li>負擔試算：買得起多少、月付多少</li>
-              <li>看屋清單與物件比較</li>
-              <li>房貸情境：不同條件下的月付差別</li>
-              <li>談價與合約問題清單</li>
-            </ul>
-            <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 傳「買房」</a>
+            <a class="btn btn--line btn--block" href="#plans-house">看買房方案</a>
           </article>
         </div>
       </div>
@@ -473,9 +459,9 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
     <section class="section section--tint" id="plans">
       <div class="wrap">
         <h2 class="section__title">方案與價格，照你的狀況選</h2>
-        <p class="section__lead">方案不用一次買到位。先找到最像你現在狀況的那一句，再看方案。</p>
+        <p class="section__lead">方案不用一次買到位。先找到最像你現在狀況的那一句，再看方案。所有預約都透過 LINE 進行。</p>
 
-        <div class="plan-group">
+        <div class="plan-group" id="plans-money">
           <h3 class="plan-group__title">我想先弄清楚</h3>
           <p class="plan-group__lead">先把卡住的地方看清楚，再決定下一步。</p>
           <div class="plans plans--2">
@@ -486,8 +472,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
               <p class="plan__solve"><strong>一起解決什麼：</strong>針對一個理財或買房問題，把選項、數字與風險攤開。</p>
               <p class="plan__solve"><strong>結束時，你會：</strong>想清楚下一步要怎麼做。</p>
               <p class="plan__flex">之後升級其他方案，這筆 NT$2,000 可以折抵。</p>
-              <p class="plan__cta-note">點擊後加 LINE</p>
-              <a class="btn btn--outline btn--block" href="https://line.me/R/ti/p/@bmo9009b">預約單次諮詢</a>
+              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">預約單次諮詢</a>
               <p class="plan__referral">問題一個牽一個？<a href="#plan-checkup">看理財健檢包</a></p>
             </article>
             <article class="plan" id="plan-checkup">
@@ -497,7 +482,6 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
               <p class="plan__solve"><strong>一起解決什麼：</strong>把收支、負債、保單與買房資金一次攤開看清楚。</p>
               <p class="plan__solve"><strong>結束時，你會知道：</strong>先處理哪一筆債、保單哪裡重複或不足、多少總價是安全的。</p>
               <p class="plan__flex">結論整理成書面紀錄：財報診斷書、保單盤點書、買房規劃統整書。</p>
-              <p class="plan__cta-note">點擊後加 LINE</p>
               <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">預約理財健檢</a>
               <p class="plan__referral">只有一個問題？<a href="#plan-single">單次諮詢就夠了</a></p>
             </article>
@@ -534,13 +518,12 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
               </div>
             </div>
               <p class="plan__flex">開班時間與形式加 LINE 了解。</p>
-              <p class="plan__cta-note">點擊後加 LINE</p>
-              <a class="btn btn--outline btn--block" href="https://line.me/R/ti/p/@bmo9009b">詢問開班時間</a>
+              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">詢問開班時間</a>
               <p class="plan__referral">已經要出價？<a href="#plan-month">看買房顧問包月</a></p>
             </article>
         </div>
 
-        <div class="plan-group">
+        <div class="plan-group" id="plans-house">
           <h3 class="plan-group__title">我準備要買房</h3>
           <p class="plan-group__lead">已經在看房，或需要一段時間慢慢推進，選適合你的節奏。</p>
           <div class="plans plans--2">
@@ -552,7 +535,6 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
               <p class="plan__solve">談價由你出面，我陪你準備。</p>
               <p class="plan__solve"><strong>結束時，你會：</strong>對手上的物件有明確的出價上限，知道該談還是該放手。</p>
               <p class="plan__flex"><strong>支援範圍：</strong>每月 4 次諮詢、檢視 3 個物件與 2 份文件；LINE 提問，工作日 24 小時內回覆。</p>
-              <p class="plan__cta-note">點擊後加 LINE</p>
               <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">預約買房包月</a>
               <p class="plan__referral">還沒開始看屋？<a href="#plan-3month">看三個月買房計畫</a></p>
             </article>
@@ -568,8 +550,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
               </ul>
               <p class="plan__solve"><strong>結束時，你會：</strong>清楚自己買什麼、最多出多少、什麼條件就放手。</p>
               <p class="plan__flex"><strong>支援範圍：</strong>諮詢次數與支援範圍，初談後會用文字列給你，確認後再付款。</p>
-              <p class="plan__cta-note">點擊後加 LINE</p>
-              <a class="btn btn--outline btn--block" href="https://line.me/R/ti/p/@bmo9009b">詢問三個月計畫</a>
+              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">詢問三個月計畫</a>
               <p class="plan__referral">已經有想出價的物件？<a href="#plan-month">看買房顧問包月</a></p>
             </article>
           </div>
@@ -581,7 +562,6 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
             <p>看完還是不確定選哪個？免費 15 分鐘聚焦釐清方向與適合的起點，非完整諮詢。初談後 24 小時內傳給你適合的方案建議。</p>
           </div>
           <div class="plan__free-cta">
-            <p class="plan__cta-note">點擊後加 LINE</p>
             <a class="btn btn--ghost" href="https://line.me/R/ti/p/@bmo9009b">幫我釐清方向</a>
           </div>
         </article>
@@ -596,7 +576,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
         <ol class="flow">
           <li><span>1</span><h3>加 LINE</h3><p>加入 LINE 官方帳號。</p></li>
           <li><span>2</span><h3>傳關鍵字</h3><p>傳「理財」或「買房」，簡單說一下你的狀況。</p></li>
-          <li><span>3</span><h3>15 分鐘需求釐清</h3><p>免費聊你卡在哪裡，僅做需求釐清，不推銷。</p></li>
+          <li><span>3</span><h3>確認方案與時間</h3><p>已經選好方案，直接約時間；還不確定，先用 15 分鐘釐清。</p></li>
           <li><span>4</span><h3>24 小時內給建議</h3><p>初談後 24 小時內，傳給你適合的方案建議。</p></li>
         </ol>
         <div class="center">
