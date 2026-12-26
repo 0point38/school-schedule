@@ -360,6 +360,42 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
 .plan--free-narrow p{margin:0}
 .plan--free-narrow .plan__price{font-size:1.15rem;color:var(--muted)}
 @media(max-width:760px){.plan__paths{grid-template-columns:1fr}.plan--free-narrow{grid-template-columns:1fr}.plan--free-narrow .btn{width:100%}}
+
+/* v4 排版修版：方案前移、卡內重排、按鈕降噪、手機收斂 */
+.btn--outline{background:#fff;color:var(--green-dark);border-color:var(--green);box-shadow:none}
+.btn--outline:hover{background:#e6f6ec}
+#plans{padding:56px 0}
+#plans .section__lead{margin-bottom:1rem}
+.plan-group{margin-top:1.9rem}
+.plan-group__title{margin-bottom:.2rem}
+.plans--2{margin-top:.9rem}
+.plan--wide{margin-top:.9rem}
+.plan h3{font-size:21px;overflow-wrap:anywhere}
+.plan__fit{margin:0 0 .9rem}
+.plan__price{overflow-wrap:anywhere;margin-bottom:.7rem}
+.plan__solve{margin:.2rem 0 .55rem}
+.plan__flex{color:var(--text);font-size:.98rem;margin:.4rem 0 .9rem}
+.plan__stages{margin:.1rem 0 .7rem;padding-left:1.3em}
+.plan__stages li{margin-bottom:.25em}
+.plan__path ol{list-style:none;padding-left:0}
+.plan__path li{margin-bottom:.5em;line-height:1.55}
+.plan__cta-note{margin:auto 0 .35rem;padding-top:.6rem;text-align:center;font-size:.82rem;color:var(--muted)}
+.plan .btn{margin-top:0}
+.plan__referral{margin:.7rem 0 0;text-align:center;font-size:.9rem;color:var(--muted)}
+.plan__referral a{color:var(--blue);font-weight:700;text-decoration:none}
+.plan__referral a:hover{text-decoration:underline}
+.plan--free-narrow{margin-top:1.9rem}
+.plan__free-cta{text-align:center}
+.plan__free-cta .plan__cta-note{margin:0 0 .35rem;padding-top:0}
+@media(max-width:760px){
+  #plans{padding:42px 0}
+  .plan-group{margin-top:1.5rem}
+  .plan--free-narrow{grid-template-columns:1fr}
+  .plan--free-narrow .btn{width:auto;justify-self:start}
+  .plan__free-cta{text-align:left}
+  .bottom{grid-template-columns:1fr}
+  .bottom .btn--ghost{display:none}
+}
 </style>
 </head>
 <body>
@@ -368,23 +404,23 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
 <a class="logo" href="home.html"><img src="mascot-small.png" alt="小黑貓貓">學校學不到的事 0.38</a>
 <nav class="site-nav" aria-label="主要選單">
 <a class="hide-s" href="home.html">品牌首頁</a>
-<a href="index.html">免費講座</a>
+<a class="hide-s" href="index.html">免費講座</a>
 <a class="hide-s" href="#scope">服務範圍</a>
-<a class="hide-s" href="#plans">方案</a>
+<a href="#plans">方案</a>
 <a class="nav-line" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 預約</a>
 </nav>
 </div></header>
 
 <main id="top">
 
-    <!-- ===== 首屏 ===== -->
+<!-- ===== 首屏 ===== -->
     <section class="hero">
       <div class="wrap hero__inner">
         <div class="hero__text">
           <span class="badge">房產講師・購屋與理財顧問</span>
           <h1>錢與房子的決定，<br>我陪你想清楚。</h1>
           <p class="hero__promise">不推銷・不代操</p>
-          <p class="lead">我是 0.38，「學校學不到的事 0.38」創辦人。做過房仲、銀行貸款和保險，辦過 600 多場講座。錢卡住了、買房卡住了，下面方案與價格都公開寫清楚，照你的狀況選。還不確定適不適合，可以先用免費 15 分鐘做需求釐清，買不買、做不做都沒關係。</p>
+          <p class="lead">我是 0.38，「學校學不到的事 0.38」創辦人。做過房仲、銀行貸款和保險，辦過 600 多場講座。錢卡住了、買房卡住了，下面方案與價格都公開寫清楚，照你的狀況選。</p>
           <div class="hero__cta">
             <a class="btn btn--line" href="#plans">看方案與價格</a>
             <a class="btn btn--ghost" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 傳「理財」或「買房」</a>
@@ -397,7 +433,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
       </div>
     </section>
 
-    <!-- ===== 兩個入口 ===== -->
+<!-- ===== 兩個入口 ===== -->
     <section class="section" id="entry">
       <div class="wrap">
         <h2 class="section__title">你現在卡在哪裡？</h2>
@@ -433,7 +469,143 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
       </div>
     </section>
 
-    <!-- ===== 經歷 ===== -->
+    <!-- ===== 方案 ===== -->
+    <section class="section section--tint" id="plans">
+      <div class="wrap">
+        <h2 class="section__title">方案與價格，照你的狀況選</h2>
+        <p class="section__lead">方案不用一次買到位。先找到最像你現在狀況的那一句，再看方案。</p>
+
+        <div class="plan-group">
+          <h3 class="plan-group__title">我想先弄清楚</h3>
+          <p class="plan-group__lead">先把卡住的地方看清楚，再決定下一步。</p>
+          <div class="plans plans--2">
+            <article class="plan" id="plan-single">
+              <p class="plan__fit">適合你：只有一個問題卡住，想先深入聊一次、聽聽不同角度再決定。</p>
+              <h3>單次諮詢</h3>
+              <p class="plan__price">NT$2,000<small>／60 分鐘</small></p>
+              <p class="plan__solve"><strong>一起解決什麼：</strong>針對一個理財或買房問題，把選項、數字與風險攤開。</p>
+              <p class="plan__solve"><strong>結束時，你會：</strong>想清楚下一步要怎麼做。</p>
+              <p class="plan__flex">之後升級其他方案，這筆 NT$2,000 可以折抵。</p>
+              <p class="plan__cta-note">點擊後加 LINE</p>
+              <a class="btn btn--outline btn--block" href="https://line.me/R/ti/p/@bmo9009b">預約單次諮詢</a>
+              <p class="plan__referral">問題一個牽一個？<a href="#plan-checkup">看理財健檢包</a></p>
+            </article>
+            <article class="plan" id="plan-checkup">
+              <p class="plan__fit">適合你：有存錢、有保單、有貸款，卻說不出自己能不能買房。</p>
+              <h3>理財健檢包</h3>
+              <p class="plan__price">NT$4,800<small>／3 小時或線上 3 次</small></p>
+              <p class="plan__solve"><strong>一起解決什麼：</strong>把收支、負債、保單與買房資金一次攤開看清楚。</p>
+              <p class="plan__solve"><strong>結束時，你會知道：</strong>先處理哪一筆債、保單哪裡重複或不足、多少總價是安全的。</p>
+              <p class="plan__flex">結論整理成書面紀錄：財報診斷書、保單盤點書、買房規劃統整書。</p>
+              <p class="plan__cta-note">點擊後加 LINE</p>
+              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">預約理財健檢</a>
+              <p class="plan__referral">只有一個問題？<a href="#plan-single">單次諮詢就夠了</a></p>
+            </article>
+          </div>
+        </div>
+
+        <div class="plan-group">
+          <h3 class="plan-group__title">我想自己學會</h3>
+          <p class="plan-group__lead">不是只聽一次答案，而是四週把自己的計畫一步一步做出來。</p>
+          <article class="plan plan--wide" id="plan-ai">
+              <p class="plan__fit">適合你：半年到一年內想行動，願意每週花時間，把自己的數字算清楚、學會自己判斷。</p>
+              <h3>AI 共學（房產／理財）</h3>
+              <p class="plan__price">每班 NT$6,000<small>／四週，每週 1.5 小時，房產班、理財班分開報名</small></p>
+              <p class="plan__solve"><strong>一起解決什麼：</strong>四週搭配簡單作業與 AI 實作，把自己的房產或理財計畫做出來。</p>
+              <p class="plan__solve">跟不上節奏也會協助調整。課程教你判斷方法，不逐一分析個別物件。</p>
+            <div class="plan__paths">
+              <div class="plan__path">
+                <h4>房產班</h4>
+                <ol>
+                  <li><strong>W1</strong> 看屋前｜資金貸款</li>
+                  <li><strong>W2</strong> 看屋中｜選屋評估</li>
+                  <li><strong>W3</strong> 看屋後｜成交區間</li>
+                  <li><strong>W4</strong> 出價｜談價策略</li>
+                </ol>
+              </div>
+              <div class="plan__path">
+                <h4>理財班</h4>
+                <ol>
+                  <li><strong>W1</strong> 財商財務思維</li>
+                  <li><strong>W2</strong> 貸款理債與資產活化</li>
+                  <li><strong>W3</strong> 保險思維與風險轉移</li>
+                  <li><strong>W4</strong> 遺贈稅與資產配置</li>
+                </ol>
+              </div>
+            </div>
+              <p class="plan__flex">開班時間與形式加 LINE 了解。</p>
+              <p class="plan__cta-note">點擊後加 LINE</p>
+              <a class="btn btn--outline btn--block" href="https://line.me/R/ti/p/@bmo9009b">詢問開班時間</a>
+              <p class="plan__referral">已經要出價？<a href="#plan-month">看買房顧問包月</a></p>
+            </article>
+        </div>
+
+        <div class="plan-group">
+          <h3 class="plan-group__title">我準備要買房</h3>
+          <p class="plan-group__lead">已經在看房，或需要一段時間慢慢推進，選適合你的節奏。</p>
+          <div class="plans plans--2">
+            <article class="plan plan--main" id="plan-month">
+              <p class="plan__fit">適合你：已經在看屋，或有想出價的物件，怕買貴，也怕被催著下決定。</p>
+              <h3>買房顧問包月</h3>
+              <p class="plan__price">NT$16,800<small>／一個月，短期密集</small></p>
+              <p class="plan__solve"><strong>一起解決什麼：</strong>一個月陪你走資金、貸款、行情、出價、談價到簽約前的準備。</p>
+              <p class="plan__solve">談價由你出面，我陪你準備。</p>
+              <p class="plan__solve"><strong>結束時，你會：</strong>對手上的物件有明確的出價上限，知道該談還是該放手。</p>
+              <p class="plan__flex"><strong>支援範圍：</strong>每月 4 次諮詢、檢視 3 個物件與 2 份文件；LINE 提問，工作日 24 小時內回覆。</p>
+              <p class="plan__cta-note">點擊後加 LINE</p>
+              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">預約買房包月</a>
+              <p class="plan__referral">還沒開始看屋？<a href="#plan-3month">看三個月買房計畫</a></p>
+            </article>
+            <article class="plan plan--main" id="plan-3month">
+              <p class="plan__fit">適合你：今年想買房，但還沒有鎖定物件，看了很多資訊還是不敢開始；或需要時間跟家人討論、累積自備款與看屋節奏。</p>
+              <h3>三個月買房計畫</h3>
+              <p class="plan__price">NT$26,800<small>／三個月，長期推進</small></p>
+              <p class="plan__solve"><strong>陪你走三個階段：</strong></p>
+              <ul class="plan__stages">
+                <li>定預算與貸款</li>
+                <li>看屋、建立自己的標準</li>
+                <li>選定物件、準備出價</li>
+              </ul>
+              <p class="plan__solve"><strong>結束時，你會：</strong>清楚自己買什麼、最多出多少、什麼條件就放手。</p>
+              <p class="plan__flex"><strong>支援範圍：</strong>諮詢次數與支援範圍，初談後會用文字列給你，確認後再付款。</p>
+              <p class="plan__cta-note">點擊後加 LINE</p>
+              <a class="btn btn--outline btn--block" href="https://line.me/R/ti/p/@bmo9009b">詢問三個月計畫</a>
+              <p class="plan__referral">已經有想出價的物件？<a href="#plan-month">看買房顧問包月</a></p>
+            </article>
+          </div>
+        </div>
+
+        <article class="plan plan--free-narrow" id="plan-free">
+          <div>
+            <h3>還不確定適不適合？免費初談 <span class="plan__price">免費／15 分鐘</span></h3>
+            <p>看完還是不確定選哪個？免費 15 分鐘聚焦釐清方向與適合的起點，非完整諮詢。初談後 24 小時內傳給你適合的方案建議。</p>
+          </div>
+          <div class="plan__free-cta">
+            <p class="plan__cta-note">點擊後加 LINE</p>
+            <a class="btn btn--ghost" href="https://line.me/R/ti/p/@bmo9009b">幫我釐清方向</a>
+          </div>
+        </article>
+        <p class="plans__note">企業、保經公司或社區想安排房產理財講座，也歡迎加 LINE 洽談。</p>
+      </div>
+    </section>
+
+<!-- ===== 諮詢流程 ===== -->
+    <section class="section" id="flow">
+      <div class="wrap">
+        <h2 class="section__title">諮詢怎麼開始</h2>
+        <ol class="flow">
+          <li><span>1</span><h3>加 LINE</h3><p>加入 LINE 官方帳號。</p></li>
+          <li><span>2</span><h3>傳關鍵字</h3><p>傳「理財」或「買房」，簡單說一下你的狀況。</p></li>
+          <li><span>3</span><h3>15 分鐘需求釐清</h3><p>免費聊你卡在哪裡，僅做需求釐清，不推銷。</p></li>
+          <li><span>4</span><h3>24 小時內給建議</h3><p>初談後 24 小時內，傳給你適合的方案建議。</p></li>
+        </ol>
+        <div class="center">
+          <a class="btn btn--line" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 傳「理財」或「買房」</a>
+        </div>
+      </div>
+    </section>
+
+<!-- ===== 經歷 ===== -->
     <section class="section section--tint" id="about">
       <div class="wrap about">
         <div class="about__intro">
@@ -471,7 +643,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
       </div>
     </section>
 
-    <!-- ===== 服務範圍與邊界 ===== -->
+<!-- ===== 服務範圍與邊界 ===== -->
     <section class="section" id="scope">
       <div class="wrap">
         <h2 class="section__title">我做什麼，也說清楚不做什麼</h2>
@@ -517,7 +689,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
       </div>
     </section>
 
-    <!-- ===== 實績 ===== -->
+<!-- ===== 實績 ===== -->
     <section class="section section--tint" id="record">
       <div class="wrap">
         <h2 class="section__title">八年，一場一場累積出來的</h2>
@@ -553,7 +725,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
       </div>
     </section>
 
-    <!-- ===== 課程與著作 ===== -->
+<!-- ===== 課程與著作 ===== -->
     <section class="section" id="works">
       <div class="wrap">
         <h2 class="section__title">想自己先學，可以從這裡開始</h2>
@@ -596,113 +768,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
       </div>
     </section>
 
-    <!-- ===== 方案 ===== -->
-    <section class="section section--tint" id="plans">
-      <div class="wrap">
-        <h2 class="section__title">方案與價格，照你的狀況選</h2>
-        <p class="section__lead">方案不用一次買到位。先找到最像你現在狀況的那一句，再看方案。</p>
-
-        <div class="plan-group">
-          <h3 class="plan-group__title">我想先弄清楚</h3>
-          <p class="plan-group__lead">先把卡住的地方看清楚，再決定下一步。</p>
-          <div class="plans plans--2">
-            <article class="plan">
-              <h3>單次諮詢</h3>
-              <p class="plan__price">NT$2,000<small>／60 分鐘</small></p>
-              <p class="plan__fit">適合你：只有一個問題卡住，想先深入聊一次、聽聽不同角度再決定。</p>
-              <p class="plan__solve"><strong>一起解決什麼：</strong>針對一個理財或買房問題，60 分鐘把選項、數字與風險攤開，陪你想清楚下一步。</p>
-              <p class="plan__flex">聊完覺得需要更完整的陪伴，之後升級其他方案時，這筆 NT$2,000 可以折抵。</p>
-              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 了解與預約單次諮詢</a>
-            </article>
-            <article class="plan">
-              <h3>理財健檢包</h3>
-              <p class="plan__price">NT$4,800<small>／3 小時或線上 3 次</small></p>
-              <p class="plan__fit">適合你：有存錢、有保單、有貸款，卻說不出自己能不能買房。</p>
-              <p class="plan__solve"><strong>結束時，你會知道：</strong>先處理哪一筆債、保單哪裡重複或不足、多少總價是安全的，下一步先做什麼。</p>
-              <p class="plan__flex">結論會整理成書面紀錄方便回頭看：財報診斷書、保單盤點書、買房規劃統整書。</p>
-              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 了解與預約理財健檢包</a>
-            </article>
-          </div>
-        </div>
-
-        <div class="plan-group">
-          <h3 class="plan-group__title">我想自己學會</h3>
-          <p class="plan-group__lead">不是只聽一次答案，而是四週把自己的計畫一步一步做出來。</p>
-          <article class="plan plan--wide">
-            <h3>AI 共學（房產／理財）</h3>
-            <p class="plan__price">每班 NT$6,000<small>／四週，每週 1.5 小時，房產班、理財班分開報名</small></p>
-            <p class="plan__fit">適合你：半年到一年內想行動，願意每週花時間，把自己的數字算清楚、學會自己判斷。</p>
-            <p class="plan__solve"><strong>一起解決什麼：</strong>四週搭配簡單作業與 AI 實作，把自己的房產或理財計畫做出來；跟不上節奏也會協助調整。課程教你判斷方法，不逐一分析個別物件。已經要出價？看買房顧問包月。</p>
-            <div class="plan__paths">
-              <div class="plan__path">
-                <h4>房產路徑</h4>
-                <ol>
-                  <li>W1 看屋前資金貸款 → W2 看屋中選屋評估 → W3 看屋後成交區間 → W4 談價策略</li>
-                </ol>
-              </div>
-              <div class="plan__path">
-                <h4>理財路徑</h4>
-                <ol>
-                  <li>W1 財商財務思維 → W2 貸款理債與資產活化 → W3 保險思維與風險轉移 → W4 遺贈稅與資產配置</li>
-                </ol>
-              </div>
-            </div>
-            <p class="plan__flex">開班時間與形式加 LINE 了解。</p>
-            <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 了解與預約 AI 共學</a>
-          </article>
-        </div>
-
-        <div class="plan-group">
-          <h3 class="plan-group__title">我準備要買房</h3>
-          <p class="plan-group__lead">已經在看房，或需要一段時間慢慢推進，選適合你的節奏。</p>
-          <div class="plans plans--2">
-            <article class="plan plan--main">
-              <h3>買房顧問包月</h3>
-              <p class="plan__price">NT$16,800<small>／一個月，短期密集</small></p>
-              <p class="plan__fit">適合你：已經在看屋，或有想出價的物件，怕買貴，也怕被催著下決定。</p>
-              <p class="plan__solve"><strong>結束時，你會：</strong>對手上的物件有明確的出價上限，知道該談還是該放手。一個月陪你走資金、貸款、行情、出價、談價到簽約前的準備；談價由你出面，我陪你準備。</p>
-              <p class="plan__flex">支援範圍：每月 4 次諮詢、檢視 3 個物件與 2 份文件；LINE 提問，工作日 24 小時內回覆。</p>
-              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 了解與預約買房顧問包月</a>
-            </article>
-            <article class="plan plan--main">
-              <h3>三個月買房計畫</h3>
-              <p class="plan__price">NT$26,800<small>／三個月，長期推進</small></p>
-              <p class="plan__fit">適合你：今年想買房，但還沒有鎖定物件，看了很多資訊還是不敢開始；或需要時間跟家人討論、累積自備款與看屋節奏。</p>
-              <p class="plan__solve"><strong>陪你走三個階段：</strong>定預算與貸款 → 看屋、建立自己的標準 → 選定物件、準備出價。結束時，你會清楚自己買什麼、最多出多少、什麼條件就放手。已經有想出價的物件？看買房顧問包月。</p>
-              <p class="plan__flex">諮詢次數與支援範圍，初談後會用文字列給你，確認後再付款。</p>
-              <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 了解與預約三個月買房計畫</a>
-            </article>
-          </div>
-        </div>
-
-        <article class="plan plan--free-narrow">
-          <div>
-            <h3>還不確定適不適合？免費初談 <span class="plan__price">免費／15 分鐘</span></h3>
-            <p>看完還是不確定選哪個？免費 15 分鐘聚焦釐清方向與適合的起點，非完整諮詢。初談後 24 小時內傳給你適合的方案建議。</p>
-          </div>
-          <a class="btn btn--ghost" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 了解與預約免費需求釐清</a>
-        </article>
-        <p class="plans__note">企業、保經公司或社區想安排房產理財講座，也歡迎加 LINE 洽談。</p>
-      </div>
-    </section>
-
-    <!-- ===== 諮詢流程 ===== -->
-    <section class="section" id="flow">
-      <div class="wrap">
-        <h2 class="section__title">諮詢怎麼開始</h2>
-        <ol class="flow">
-          <li><span>1</span><h3>加 LINE</h3><p>加入 LINE 官方帳號。</p></li>
-          <li><span>2</span><h3>傳關鍵字</h3><p>傳「理財」或「買房」，簡單說一下你的狀況。</p></li>
-          <li><span>3</span><h3>15 分鐘需求釐清</h3><p>免費聊你卡在哪裡，僅做需求釐清，不推銷。</p></li>
-          <li><span>4</span><h3>24 小時內給建議</h3><p>初談後 24 小時內，傳給你適合的方案建議。</p></li>
-        </ol>
-        <div class="center">
-          <a class="btn btn--line" href="https://line.me/R/ti/p/@bmo9009b">加 LINE 傳「理財」或「買房」</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 常見問題 ===== -->
+<!-- ===== 常見問題 ===== -->
     <section class="section section--tint" id="faq">
       <div class="wrap">
         <h2 class="section__title">常見問題</h2>
@@ -717,7 +783,7 @@ a:focus-visible{outline:3px solid #245e89;outline-offset:2px;border-radius:8px}
       </div>
     </section>
 
-    <!-- ===== 聯絡 ===== -->
+<!-- ===== 聯絡 ===== -->
     <section class="section section--cta" id="contact">
       <div class="wrap">
         <h2 class="section__title">認識自己、找自己、做自己</h2>
