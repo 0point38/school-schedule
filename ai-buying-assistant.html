@@ -292,6 +292,43 @@ p + p{margin-top:12px}
   #teacher .proof-grid dd{font-size:1.2rem}
   #teacher .proof-grid dt{font-size:.84rem}
 }
+
+/* V3 code fixes: fit-card visibility, compact hero, sticky/anchor safety */
+section[id]{scroll-margin-top:20px}
+.audience-fit .fit-card{opacity:1!important;visibility:visible!important;transform:none!important}
+@media(min-width:900px){
+ .audience-fit .fit-columns{align-items:start}
+ .audience-fit .fit-group{grid-row:auto;grid-template-rows:none}
+}
+.hero{padding:6px 0 26px}
+.site-header{padding:10px 0 6px}
+.brand-mark{width:44px;height:44px}
+.hero-card{padding:20px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.22;text-wrap:balance}
+.hero h1 .h1-line{display:block}
+.hero h1 .h1-accent{display:block;color:var(--blue)}
+.hero h1 .nowrap{white-space:nowrap}
+.hero-result{margin-top:8px;font-size:clamp(1.08rem,2.6vw,1.32rem)}
+.hero-copy{margin-top:8px;font-size:clamp(.98rem,2.2vw,1.08rem);line-height:1.55}
+.hero-meta{margin-top:11px}
+.hero-proof{margin-top:11px}
+.hero-proof>div{padding:7px 3px}
+.hero-card .note-box{margin-top:11px;padding:12px 14px}
+.hero-actions{margin-top:13px}
+.hero-cover{align-self:start}
+.footer{padding-bottom:calc(36px + var(--sticky-space) + env(safe-area-inset-bottom,0px))}
+.fixed-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){
+ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .hero{padding:10px 0 36px}
+ .hero-grid{align-items:start}
+}
+@media(max-width:759px){
+ .hero-cover{order:0}
+ .hero h1{font-size:clamp(1.62rem,6vw,2.05rem)}
+ .hero-card{padding:15px 14px}
+}
+@media(prefers-reduced-motion:reduce){.audience-fit .fit-card{transition:none!important;animation:none!important}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SY52DQJ8B"></script>
@@ -314,7 +351,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
     <div class="wrap hero-grid">
       <div class="hero-card">
         <span class="eyebrow">AI 買房助理｜初階班・新竹實體課程｜10人小班</span>
-        <h1>第一次買房，<span>先建立自己的 AI 買房助理</span></h1>
+        <h1><span class="h1-line">第一次買房，</span><span class="h1-accent">先建立自己的 <span class="nowrap">AI 買房助理</span></span></h1>
         <p class="hero-result">不必先成為房產專家，也能開始做出自己的買房判斷。</p>
         <p class="hero-copy"><strong>不知道買得起多少？看房不會比較？被催著出價又怕買貴？</strong>跟著 0.38，從預算、看房、行情到合約，練習用 ChatGPT 建立自己的買房判斷方法。</p>
         <div class="hero-meta">
@@ -322,6 +359,10 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
           <span class="tag">一心芳香趣</span>
           <span class="tag">1,600元（原價2,000元）</span>
           <span class="tag">講師 0.38</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="#register">保留席位／看報名步驟</a>
+          <a class="btn secondary" href="#curriculum">看課程內容</a>
         </div>
         <div class="hero-proof" aria-label="0.38 過往房產實務與教學成果">
           <div><strong>15<span>年</span></strong><small>房產實務</small></div>
@@ -332,13 +373,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
           <strong>上課前準備（實作必備）</strong>
           <p><span class="em">自備筆電 ＋ 已訂閱 ChatGPT Plus（約690元／月，另計）</span><br>已訂閱者本次新增支出 1,600 元；尚未訂閱者初期合計約 2,290 元。現場不提供無 Plus 的替代方案，請報名前確認筆電可上網、Plus 帳號可順利登入。</p>
         </aside>
-        <div class="hero-actions">
-          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc12ukrvqod3iIyHaIs9PMohGdCnZ0_LdhvG_7dmyRkyqs-xQ/viewform">立即報名</a>
-          <a class="btn secondary" href="#curriculum">看課程內容</a>
-        </div>
       </div>
       <figure class="hero-cover">
-        <img src="cover-0127.jpg" alt="AI 買房助理初階班課程海報，小黑貓助教與正在看房的學員" width="1672" height="941" fetchpriority="high">
+        <img src="cover-0127.jpg" alt="AI 買房助理初階班課程海報，小黑貓助教與正在看房的學員" width="1200" height="675" fetchpriority="high" decoding="async">
       </figure>
     </div>
   </section>
@@ -355,7 +392,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
           <p>到了看房現場，仲介或代銷一句「這間很多人在看，喜歡的話要快點決定」，你一邊緊張，一邊又不知道這個價格合不合理、現在到底該問什麼，怕錯過，也怕一衝動就買貴。</p>
         </div>
       </div>
-      <figure class="media"><img src="ai-home-pain.jpg" alt="買房新手面對預算、選屋與價格的不確定感" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
+      <figure class="media"><img src="ai-home-pain.jpg" width="1200" height="675" alt="買房新手面對預算、選屋與價格的不確定感" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
     </div>
   </section>
 
@@ -405,6 +442,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
         <article class="compare-row"><h3>04｜合約與違約風險</h3><div class="compare-pair"><div class="compare-side"><strong>上課前</strong><p>合約密密麻麻，不懂哪些條文重要，也不確定有什麼風險。</p></div><div class="compare-side after"><strong>上課後｜有 AI 協助</strong><p>拍下合約書，遮蔽個資後交給 AI 初步解讀，找出可能的違約風險與疑問。</p></div></div></article>
       </div>
       <p class="compare-note"><strong>重要提醒：</strong>AI 可能提供錯誤或過時的資料；估價與行情須核對實際來源，房貸以銀行審核為準，合約及違約問題應核對完整原文，必要時請專業人士確認。AI 是協助判斷的工具，重要決策仍由自己確認。</p>
+      <figure class="media" style="margin-top:22px"><img src="ai-toolbox.webp" width="1200" height="675" alt="我的 AI 買房工具箱示意圖：預算試算、物件比較、行情分析、風險檢查四張成果卡" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
+      <p class="compare-note">示意圖。實際成果依個人輸入與進度而異，不保證交付固定文件。</p>
     </div>
   </section>
 
@@ -417,7 +456,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
       </div>
       <div class="curriculum">
         <article class="stage">
-          <figure class="media"><img src="ai-home-before.jpg" alt="看房前：預算與房貸試算、需求整理" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
+          <figure class="media"><img src="ai-home-before.jpg" width="1200" height="675" alt="看房前：預算與房貸試算、需求整理" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
           <div class="stage-body">
             <p class="stage-label">階段 01</p>
             <h3>看房前</h3>
@@ -428,7 +467,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
           </div>
         </article>
         <article class="stage">
-          <figure class="media"><img src="ai-home-during.jpg" alt="看房中：物件優缺點分析、行情與估價" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
+          <figure class="media"><img src="ai-home-during.jpg" width="1200" height="676" alt="看房中：物件優缺點分析、行情與估價" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
           <div class="stage-body">
             <p class="stage-label">階段 02</p>
             <h3>看房中</h3>
@@ -439,7 +478,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
           </div>
         </article>
         <article class="stage">
-          <figure class="media"><img src="ai-home-after.jpg" alt="看房後：議價觀念、合約風險" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
+          <figure class="media"><img src="ai-home-after.jpg" width="1200" height="676" alt="看房後：議價觀念、合約風險" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
           <div class="stage-body">
             <p class="stage-label">階段 03</p>
             <h3>看房後</h3>
@@ -459,6 +498,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
       <div class="smallclass-copy">
         <span class="eyebrow">現場實作 · 當面交流</span>
         <h2 id="smallclass-title">為什麼只開 10 人？</h2>
+        <figure class="media" style="margin-top:14px"><img src="ai-classroom.webp" width="1200" height="675" alt="教學情境示意圖：十人小班學員操作筆電、講師到桌邊指導" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
         <p>因為這不是坐著聽完就離開的講座，而是要打開筆電、跟著老師親自操作的實作課。</p>
         <p>小班設計讓老師有更多機會了解大家的操作狀況，遇到不懂的地方可以當面詢問，練習把 AI 用在自己的買房問題上。</p>
       </div>
@@ -541,7 +581,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="process-title">
+  <section class="section alt" id="register" aria-labelledby="process-title">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">報名流程</span>
@@ -620,8 +660,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
     <div class="wrap">
       <h2 id="final-title">10 人小班，現場一起做出你的 AI 買房助理</h2>
       <p>AI 買房助理｜初階班 · 2027年1/27(三) 19:00–21:00 · 一心芳香趣（新竹）</p>
-      <figure class="media"><img src="ai-home-cta.jpg" alt="AI 買房助理初階班報名資訊，10人小班，課程費用1,600元" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc12ukrvqod3iIyHaIs9PMohGdCnZ0_LdhvG_7dmyRkyqs-xQ/viewform">立即報名</a>
+      <figure class="media"><img src="ai-home-cta.jpg" width="1200" height="676" alt="AI 買房助理初階班報名資訊，10人小班，課程費用1,600元" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></figure>
+      <a class="btn" href="#register">保留席位／看報名步驟</a>
       <p>這次時間搭不上？加 LINE 官方 <a href="https://line.me/R/ti/p/@bmo9009b" target="_blank" rel="noopener noreferrer">@bmo9009b</a> 留言「下一梯」，開課時先通知你。</p>
     </div>
   </section>
